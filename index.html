@@ -13,59 +13,142 @@
 <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
 <title>مالی جعبه‌های لیزری</title>
 <style>
+/* ================= look & feel =================
+   سه ایده برای این صفحه: (۱) کارگاه چوب و لیزر با بوی چوب تازه و نور فیروزه‌ای دستگاه،
+   (۲) دفترچه‌ی مالی کارگاهی با کاغذ کرم و مهر رنگی، (۳) نرم‌افزار حرفه‌ای تولید با
+   پنل‌های شیشه‌ای — آنچه به این خواسته می‌آید: نرم‌افزار حرفه‌ای تولید با ظاهر
+   شیشه‌ای (Glassmorphism): زمینه‌ی بسیار آرام با آبی آسمانی روشن، نعنایی ملایم و
+   اسطوخودوسی کم‌رنگ (و سرمه‌ای مخملی در تم تاریک) که با @keyframes آهسته نورهایش
+   جابه‌جا می‌شوند؛ کارت‌های شیشه‌ای rgba(255,255,255,.72) با backdrop-filter:
+   blur(18px) saturate(160%) و حاشیه‌ی نورانی ۱px، در تم تاریک شیشه‌ی تیره‌ی
+   rgba(28,32,44,.72)؛ آیکون‌های شیشه‌ای چندلایه (گرادیان + بازتاب سفید + خط دور)
+   با انیمیشن لطیف در نوار تب و بخش‌های اصلی؛ هدر شیشه‌ای جمع‌وجور و نوار تب
+   شیشه‌ای پایین مثل اپ‌های بومی آیفون.
+   ================================================ */
 :root{
   color-scheme: light dark;
-  --ground:#F6F7F9;
-  --card:#FFFFFF;
-  --fill:#F3F4F6;
-  --text:#111214;
-  --quiet:#6B7078;
-  --key:#000000;
+  --ground:#F1F7FB;
+  --glow-sky:rgb(178 220 255 / .80);
+  --glow-mint:rgb(186 240 224 / .70);
+  --glow-lav:rgb(224 216 255 / .65);
+  --sheen:rgb(255 255 255 / .50);
+  --glass:rgb(255 255 255 / .72);
+  --glass-strong:rgb(255 255 255 / .86);
+  --glass-border:rgb(255 255 255 / .55);
+  --glass-inner:inset 0 1px 0 rgb(255 255 255 / .65);
+  --card-shadow:0 10px 28px rgb(18 62 76 / .10), 0 1px 2px rgb(18 62 76 / .06);
+  --fill:rgb(255 255 255 / .56);
+  --fill-border:rgb(255 255 255 / .70);
+  --text:#17212B;
+  --quiet:#4E5A66;
+  --faint:#6E7C88;
+  --key:#0B7A72;
+  --key-grad:linear-gradient(135deg, #0C7E76 0%, #0A625C 100%);
+  --key-soft:rgb(11 122 114 / .12);
+  --key-text:#0A625C;
   --on-key:#FFFFFF;
-  --green:#1B7F4B;
+  --coral:#E4572E;
+  --green:#147A48;
   --red:#C0392B;
   --on-red:#FFFFFF;
-  --amber:#9A6700;
+  --amber:#8A5C00;
   --gray-dot:#7C828C;
-  --c-laser:#FFFFFF;
-  --c-mat:#8FD3FF;
-  --c-asm:#FFD27A;
-  --c-extras:#FFA8C5;
-  --c-worker:#C9B6FF;
-  --c-rentelec:#7CE0A3;
+  --head-bg:rgb(255 255 255 / .62);
+  --tab-bg:rgb(255 255 255 / .66);
+  --hair:rgb(18 62 76 / .10);
+  --chip-shadow:0 2px 6px rgb(18 62 76 / .08);
+  --key-shadow:0 6px 14px rgb(11 122 114 / .26);
+  --hero-shadow:0 12px 26px rgb(11 100 110 / .24);
+  --c-laser:#FFE066;
+  --c-mat:#5CD6F2;
+  --c-extras:#FF9A7A;
+  --c-worker:#C4B5FD;
+  --c-rentelec:#6FE3A1;
+  --c-asm:#FFB454;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --ground:#101114;
-    --card:#1B1D22;
-    --fill:rgb(255 255 255 / .07);
-    --text:#F4F5F7;
-    --quiet:#B6BAC4;
-    --key:#F4F5F7;
-    --on-key:#111214;
+    --ground:#0B1324;
+    --glow-sky:rgb(30 64 175 / .40);
+    --glow-mint:rgb(13 110 100 / .30);
+    --glow-lav:rgb(76 29 149 / .32);
+    --sheen:rgb(140 190 255 / .10);
+    --glass:rgb(28 32 44 / .72);
+    --glass-strong:rgb(34 39 53 / .86);
+    --glass-border:rgb(255 255 255 / .14);
+    --glass-inner:inset 0 1px 0 rgb(255 255 255 / .08);
+    --card-shadow:0 10px 26px rgb(0 0 0 / .34);
+    --fill:rgb(255 255 255 / .08);
+    --fill-border:rgb(255 255 255 / .12);
+    --text:#F4F7FA;
+    --quiet:#B4BFCC;
+    --faint:#8391A1;
+    --key:#2DD4BF;
+    --key-grad:linear-gradient(135deg, #2DD4BF 0%, #1CB8A4 100%);
+    --key-soft:rgb(45 212 191 / .16);
+    --key-text:#5EEAD4;
+    --on-key:#052622;
+    --coral:#FF8A5C;
     --green:#4ADE80;
     --red:#F87171;
     --on-red:#111214;
     --amber:#FBBF24;
     --gray-dot:#9AA0A8;
+    --head-bg:rgb(20 24 34 / .72);
+    --tab-bg:rgb(28 32 44 / .72);
+    --hair:rgb(255 255 255 / .10);
+    --chip-shadow:0 2px 6px rgb(0 0 0 / .35);
+    --key-shadow:0 6px 14px rgb(0 0 0 / .38);
+    --hero-shadow:0 12px 26px rgb(0 0 0 / .42);
   }
 }
 *{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; background:var(--ground); }
 body{
   margin:0;
-  background:var(--ground);
+  min-height:100vh;
+  background:transparent;
   color:var(--text);
   font-family:Pretendard, -apple-system, "SF Pro Text", "SF Arabic", system-ui, sans-serif;
   font-variant-numeric:tabular-nums;
-  font-size:15px;
+  font-size:14.5px;
   line-height:1.5;
   -webkit-tap-highlight-color:transparent;
   overflow-wrap:break-word;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
 }
-button, input, select{ font:inherit; color:inherit; }
+body::before{
+  content:"";
+  position:fixed; inset:-8%; z-index:-1; pointer-events:none;
+  background-color:var(--ground);
+  background-image:
+    radial-gradient(52% 42% at 100% 0%, var(--glow-sky) 0%, transparent 70%),
+    radial-gradient(48% 40% at 0% 12%, var(--glow-mint) 0%, transparent 72%),
+    radial-gradient(50% 40% at 90% 96%, var(--glow-lav) 0%, transparent 72%);
+  background-repeat:no-repeat;
+  animation:ambient 34s ease-in-out infinite alternate;
+  will-change:transform;
+}
+body::after{
+  content:"";
+  position:fixed; inset:-12%; z-index:-1; pointer-events:none;
+  background:radial-gradient(30% 26% at 50% 45%, var(--sheen) 0%, transparent 70%);
+  animation:ambient2 46s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes ambient{
+  0%{ transform:translate3d(0,0,0) scale(1); }
+  100%{ transform:translate3d(-2.5%,2.5%,0) scale(1.09); }
+}
+@keyframes ambient2{
+  0%{ transform:translate3d(-4%,-3%,0) scale(1); }
+  100%{ transform:translate3d(5%,4%,0) scale(1.14); }
+}
+button, input, select, textarea{ font:inherit; color:inherit; }
 button{ border:0; background:none; padding:0; cursor:pointer; }
 h1, h2, p{ margin:0; }
+summary{ list-style:none; }
+summary::-webkit-details-marker{ display:none; }
 [hidden]{ display:none !important; }
 .glyph{ width:20px; height:20px; flex:none; }
 .dot{ width:8px; height:8px; border-radius:50%; flex:none; display:inline-block; }
@@ -74,57 +157,67 @@ h1, h2, p{ margin:0; }
 .d-amber{ background:var(--amber); }
 .d-gray{ background:var(--gray-dot); }
 
-.wrap{
-  max-width:560px;
-  margin:0 auto;
-  padding:0 16px calc(32px + env(safe-area-inset-bottom));
-}
-.top{
+/* ---- header: sticky frosted-glass app bar ---- */
+.app-head{
   position:sticky;
   top:0;
-  z-index:20;
-  background:var(--ground);
-  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
-  margin:0 -16px;
+  z-index:30;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background:var(--head-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 0.5px 0 var(--hair);
 }
-.top h1{ font-size:20px; font-weight:700; letter-spacing:-.01em; margin-bottom:10px; }
-.tabs{ display:flex; gap:4px; background:var(--card); border-radius:999px; padding:4px; }
-.tab{
-  flex:1 1 0; min-width:0; min-height:44px; border-radius:999px; padding:0 6px;
-  font-size:13.5px; font-weight:600; color:var(--quiet); white-space:nowrap;
-  display:flex; align-items:center; justify-content:center;
-  transition:transform .12s ease-out;
+.head-row{ display:flex; align-items:center; gap:8px; max-width:560px; margin:0 auto; min-width:0; }
+.shop-title{
+  font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
 }
-.tab[aria-selected="true"]{ background:var(--key); color:var(--on-key); }
-.tab:active{ transform:scale(.97); }
+.shop-kicker{ margin-inline-start:auto; flex:none; font-size:11px; font-weight:500; color:var(--quiet); white-space:nowrap; }
+.model-strip{ max-width:560px; margin:6px auto 0; min-width:0; }
+.model-strip .chips{ flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:1px 1px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.model-strip .chips::-webkit-scrollbar{ display:none; }
+.model-strip .chip{ background:var(--glass-strong); border-color:var(--glass-border); box-shadow:var(--chip-shadow); }
+.model-strip .chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:0 4px 10px rgb(11 122 114 / .30); }
+.model-strip .chip.add{ color:var(--key-text); background:var(--key-soft); border-color:transparent; box-shadow:none; }
 
-.pane{ display:flex; flex-direction:column; gap:14px; }
-
+/* ---- page ---- */
+.wrap{ max-width:560px; margin:0 auto; padding:8px 14px 10px; }
+.pane{ display:flex; flex-direction:column; gap:12px; }
 .card{
-  background:var(--card);
-  border-radius:20px;
-  padding:16px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:16px;
+  padding:14px;
   min-width:0;
+  box-shadow:var(--card-shadow), var(--glass-inner);
 }
-.card-label{ font-size:13px; color:var(--quiet); margin-bottom:8px; }
+.card-label{ font-size:12px; font-weight:700; color:var(--quiet); margin-bottom:6px; }
 
-/* hero result */
+/* ---- hero result ---- */
 .hero{
   position:relative;
-  border-radius:20px;
-  padding:16px 16px 14px;
+  border-radius:16px;
+  padding:14px 14px 12px;
   overflow:hidden;
   color:#fff;
-  background:#14181F url(_platform/backdrops/j6.jpg) center / cover;
+  background:
+    linear-gradient(135deg, rgb(11 122 114 / .62) 0%, rgb(37 99 235 / .46) 100%),
+    #14181F url(_platform/backdrops/a2.jpg) center / cover;
+  border:1px solid rgb(255 255 255 / .28);
+  box-shadow:var(--hero-shadow), inset 0 1px 0 rgb(255 255 255 / .32);
 }
-.hero-label{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; color:rgb(255 255 255 / .8); }
-.hero-model{ font-size:12.5px; color:rgb(255 255 255 / .74); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:55%; }
-.hero-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin-top:2px; }
-.hero-price b{ font-size:40px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
-.hero-unit{ font-size:15px; font-weight:500; color:rgb(255 255 255 / .8); }
+.hero-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.hero-label{ font-size:12.5px; color:rgb(255 255 255 / .88); }
+.hero-model{ font-size:11.5px; color:#fff; background:rgb(10 26 36 / .32); border:1px solid rgb(255 255 255 / .24); padding:2px 9px; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:55%; }
+.hero-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-top:2px; }
+.hero-price b{ font-size:36px; font-weight:800; line-height:1.12; letter-spacing:-.02em; }
+.hero-unit{ font-size:13px; font-weight:500; color:rgb(255 255 255 / .85); }
 .stack{
-  display:flex; gap:2px; height:10px; border-radius:999px; overflow:hidden;
-  background:rgb(255 255 255 / .22); margin:14px 0 12px;
+  display:flex; gap:2px; height:8px; border-radius:999px; overflow:hidden;
+  background:rgb(255 255 255 / .24); margin:10px 0 8px;
 }
 .stack i{ display:block; flex:0 0 0%; min-width:0; height:100%; }
 .stack i:nth-child(1){ background:var(--c-laser); }
@@ -133,54 +226,62 @@ h1, h2, p{ margin:0; }
 .stack i:nth-child(4){ background:var(--c-worker); }
 .stack i:nth-child(5){ background:var(--c-rentelec); }
 .stack i:nth-child(6){ background:var(--c-asm); }
-.legend{ display:flex; flex-direction:column; gap:5px; }
-.leg{ display:flex; align-items:center; gap:6px; min-width:0; font-size:13px; color:rgb(255 255 255 / .8); }
-.leg .dot{ width:8px; height:8px; border-radius:50%; }
+.legend{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.leg{
+  display:flex; flex-direction:column; gap:2px; min-width:0;
+  background:rgb(255 255 255 / .14); border:1px solid rgb(255 255 255 / .16);
+  border-radius:12px; padding:6px 8px 7px;
+}
+.leg-name{ display:flex; align-items:center; gap:4px; font-size:11px; line-height:1.35; color:rgb(255 255 255 / .96); min-width:0; }
+.leg-name .dot{ width:7px; height:7px; }
+.leg-val{ display:flex; align-items:baseline; gap:4px; min-width:0; }
+.leg-val b{ font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.leg-pct{ font-size:10.5px; color:rgb(255 255 255 / .95); white-space:nowrap; flex:none; }
 .leg .dot.laser{ background:var(--c-laser); }
 .leg .dot.mat{ background:var(--c-mat); }
 .leg .dot.extras{ background:var(--c-extras); }
 .leg .dot.asm{ background:var(--c-asm); }
 .leg .dot.worker{ background:var(--c-worker); }
 .leg .dot.rentelec{ background:var(--c-rentelec); }
-.leg span{ white-space:nowrap; }
-.leg b{ margin-inline-start:auto; font-size:14px; font-weight:700; color:#fff; white-space:nowrap; }
-.leg .leg-pct{ font-size:12.5px; color:rgb(255 255 255 / .74); min-width:2.6em; text-align:left; }
-.hero-foot{ margin-top:10px; font-size:12.5px; color:rgb(255 255 255 / .74); }
+.hero-foot{ margin-top:8px; font-size:11.5px; line-height:1.55; color:rgb(255 255 255 / .84); }
 .hero-foot b{ color:#fff; font-weight:600; }
-.hero-note{ margin-top:4px; font-size:12.5px; color:rgb(255 255 255 / .86); }
+.hero-note{ margin-top:3px; font-size:11.5px; line-height:1.5; color:#FFE9B0; }
 
-/* chips */
-.chips{ display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
-.chips.scroll{ flex-wrap:nowrap; overflow-x:auto; padding:2px 0 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+/* ---- chips (glassy pills) ---- */
+.chips{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.chips.scroll{ flex-wrap:nowrap; overflow-x:auto; padding:1px 1px 3px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .chips.scroll::-webkit-scrollbar{ display:none; }
-.chips.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.chips.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
 .chip{
-  min-height:44px; padding:0 14px; border-radius:999px;
+  min-height:44px; padding:0 13px; border-radius:999px;
   background:var(--fill); color:var(--text);
-  font-size:14px; font-weight:500;
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  border:1px solid var(--fill-border);
+  font-size:13.5px; font-weight:600;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
   white-space:nowrap; flex:none; min-width:0;
   transition:transform .12s ease-out;
 }
-.chip[aria-pressed="true"]{ background:var(--key); color:var(--on-key); }
+.chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:0 4px 10px rgb(11 122 114 / .24); }
 .chip:active{ transform:scale(.97); }
-.chip.sm{ padding:0 12px; font-size:13.5px; }
-.chip.add{ color:var(--quiet); }
-.chip .glyph{ width:18px; height:18px; }
-.chip.danger{ background:var(--red); color:var(--on-red); }
+.chip.sm{ padding:0 11px; font-size:12.5px; }
+.chip.add{ color:var(--key-text); background:var(--key-soft); border-color:transparent; }
+.chip .glyph{ width:17px; height:17px; }
+.chip.danger{ background:var(--red); color:var(--on-red); border-color:transparent; }
+.chip.key{ background:var(--key-grad); color:var(--on-key); border-color:transparent; }
 
-/* forms */
-.form-card{ display:flex; flex-direction:column; gap:14px; }
-.field{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-height:44px; }
-.field-label{ flex:1 1 auto; min-width:0; font-size:15px; }
+/* ---- forms ----- */
+.form-card{ display:flex; flex-direction:column; gap:10px; }
+.field{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; min-height:44px; }
+.field-label{ flex:1 1 auto; min-width:0; font-size:14px; }
 .field-label.fixed, .name-row .field-label, .amount-row .field-label, .date-row .field-label{ flex:0 0 auto; }
-.group{ display:flex; flex-direction:column; gap:10px; min-width:0; }
-.group-label{ font-size:13px; color:var(--quiet); }
-.hint{ font-size:12.5px; color:var(--quiet); line-height:1.6; }
+.field-label small{ font-size:11px; font-weight:400; color:var(--quiet); }
+.group{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.group-label{ font-size:12px; font-weight:700; color:var(--quiet); }
+.hint{ font-size:11.5px; color:var(--quiet); line-height:1.55; }
 .box{
-  display:flex; align-items:center; gap:6px;
-  background:var(--fill); border-radius:12px;
-  padding:0 12px; height:44px; min-width:0; flex:0 1 auto;
+  display:flex; align-items:center; gap:5px;
+  background:var(--fill); border:1px solid var(--fill-border); border-radius:12px;
+  padding:0 10px; height:44px; min-width:0; flex:0 1 auto;
 }
 .box input{
   flex:0 1 auto; width:7em; min-width:0; height:100%;
@@ -188,263 +289,257 @@ h1, h2, p{ margin:0; }
   font-size:16px; font-weight:600; color:var(--text);
   direction:ltr; text-align:right;
 }
-.box input::placeholder{ color:var(--quiet); opacity:1; }
+.box input::placeholder{ color:var(--faint); opacity:1; }
 .box input[type="text"]{ direction:rtl; text-align:right; font-weight:500; }
-.box .suffix{ font-size:12.5px; color:var(--quiet); white-space:nowrap; flex:none; }
+.box .suffix{ font-size:11px; color:var(--quiet); white-space:nowrap; flex:none; }
 .box:focus-within{ box-shadow:inset 0 0 0 2px var(--key); }
 .box.grow{ flex:1 1 auto; width:100%; }
 .box.grow input{ flex:1 1 auto; width:auto; }
-.box.big{ height:52px; }
-.box.big input{ font-size:22px; font-weight:700; }
+.box.big{ height:50px; }
+.box.big input{ font-size:21px; font-weight:700; }
 .box.invalid{ box-shadow:inset 0 0 0 2px var(--red); }
-.err{ color:var(--red); font-size:12.5px; margin-top:-6px; }
-.field-label small{ font-size:12px; font-weight:400; color:var(--quiet); }
-.fixed-total{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding-top:2px; }
-.fixed-total > span{ font-size:14px; color:var(--quiet); }
-.fixed-total b{ margin-inline-start:auto; font-size:18px; font-weight:700; white-space:nowrap; }
-.fixed-total b span{ font-size:12.5px; font-weight:500; color:var(--quiet); }
+.err{ color:var(--red); font-size:11.5px; margin-top:-4px; }
 
-.name-row{ display:flex; align-items:center; gap:8px; }
+/* compact 2/3-column field grids */
+.fgrid{ display:grid; gap:8px; min-width:0; align-items:stretch; }
+.fgrid.two{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.fgrid.three{ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.12fr); }
+.fgrid.extra{ grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1fr); }
+.mini{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.mini-label{ flex:1 1 auto; display:flex; align-items:flex-end; font-size:10.5px; line-height:1.3; color:var(--quiet); min-width:0; }
+.mini-label small{ font-size:10px; font-weight:400; color:var(--faint); margin-inline-start:3px; white-space:nowrap; }
+.mini .box{ width:100%; }
+.mini .box input{ flex:1 1 auto; width:100%; }
+.mini .sel{ width:100%; }
+
+.name-row{ display:flex; align-items:center; gap:6px; min-width:0; }
 .name-row .box input{ font-weight:600; }
 
 .iconbtn{
   width:44px; height:44px; border-radius:12px; flex:none;
-  background:var(--fill); color:var(--quiet);
+  background:var(--fill); border:1px solid var(--fill-border); color:var(--quiet);
   display:inline-flex; align-items:center; justify-content:center;
   transition:transform .12s ease-out;
 }
 .iconbtn:active{ transform:scale(.94); }
 .iconbtn.danger{ color:var(--red); }
 
-.confirm-bar{
-  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-  font-size:14px;
-}
+.confirm-bar{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; }
 .confirm-bar span{ flex:1 1 120px; min-width:0; }
 
-.settings-card .set-toggle{
-  display:flex; align-items:center; gap:10px; width:100%;
-  min-height:44px; text-align:start; font-size:15px; font-weight:600;
-}
-.set-toggle .chev{ margin-inline-start:auto; color:var(--quiet); transition:transform .15s ease-out; }
-.set-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
-#setBody{ display:flex; flex-direction:column; gap:14px; margin-top:12px; }
-.sub-title{ font-size:14px; font-weight:700; margin-top:2px; }
+.fixed-total{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; background:var(--fill); border:1px solid var(--fill-border); border-radius:12px; padding:8px 11px; }
+.fixed-total > span{ font-size:12px; color:var(--quiet); }
+.fixed-total b{ margin-inline-start:auto; font-size:16px; font-weight:800; white-space:nowrap; }
+.fixed-total b span{ font-size:11px; font-weight:500; color:var(--quiet); }
 
-.matblock{ display:flex; flex-direction:column; gap:10px; min-width:0; }
-#matList{ display:flex; flex-direction:column; gap:20px; }
-.mat-head{ display:flex; align-items:center; gap:8px; min-width:0; }
-.mat-name{ font-size:15px; font-weight:700; }
+/* ---- collapsible sections (details) ---- */
+details.card{ padding:0; overflow:hidden; }
+.set-toggle{
+  display:flex; align-items:center; gap:8px; width:100%; min-height:48px;
+  padding:0 14px; text-align:start; font-size:14px; font-weight:700; cursor:pointer;
+}
+.set-toggle .glyph, .plan-set-toggle .glyph{ color:var(--quiet); }
+.set-sub{
+  margin-inline-start:auto; font-size:11px; font-weight:400; color:var(--quiet);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
+}
+.set-toggle .chev, .plan-set-toggle .chev{ color:var(--quiet); transition:transform .15s ease-out; flex:none; }
+details[open] > summary .chev{ transform:rotate(180deg); }
+.set-body{ display:flex; flex-direction:column; gap:10px; padding:0 14px 14px; }
+:focus-visible{ outline:2px solid var(--key); outline-offset:2px; border-radius:12px; }
+
+.sub-title{ font-size:13.5px; font-weight:700; margin-top:2px; }
+.matblock{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+#matList{ display:flex; flex-direction:column; gap:14px; }
+.mat-head{ display:flex; align-items:center; gap:6px; min-width:0; }
+.mat-name{ font-size:14px; font-weight:700; }
 .name-input{
-  flex:1 1 auto; min-width:0; height:44px; border:0; outline:0;
-  border-radius:12px; background:var(--fill); padding:0 12px;
+  flex:1 1 auto; min-width:0; height:44px; border:1px solid var(--fill-border); outline:0;
+  border-radius:12px; background:var(--fill); padding:0 10px;
   font-size:16px; font-weight:600; color:var(--text);
 }
 .name-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
-.dims-boxes{ display:flex; align-items:center; gap:6px; }
-.dims-boxes .box{ width:4.8em; padding:0 8px; }
+.dims-boxes{ display:flex; align-items:center; gap:5px; }
+.dims-boxes .box{ width:4.4em; padding:0 8px; }
 .dims-boxes .box input{ width:100%; }
 .dims-boxes .x{ color:var(--quiet); }
 
-.part-row{ display:flex; flex-direction:column; gap:8px; min-width:0; }
-.part-row + .part-row{ margin-top:12px; padding-top:12px; border-top:1px solid var(--fill); }
-.part-top{ display:flex; align-items:center; gap:8px; min-width:0; }
-.part-name{ flex:1 1 auto; min-width:0; font-size:14px; font-weight:600; }
-.part-fields{ display:flex; align-items:center; gap:8px; min-width:0; }
-.part-fields .box{ flex:0 0 auto; }
-.part-fields .box input{ width:4.5em; }
-.part-fields .sel.part-mat{ flex:1 1 auto; min-width:0; }
-.part-fields.laser .box{ flex:1 1 auto; }
-.part-fields.laser .box input{ flex:1 1 auto; width:4em; }
-.part-share{ font-size:12.5px; color:var(--quiet); line-height:1.6; min-width:0; }
+.part-row{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.part-row + .part-row{ margin-top:10px; }
+.part-top{ display:flex; align-items:center; gap:6px; min-width:0; }
+.part-name{ flex:1 1 auto; min-width:0; font-size:12px; font-weight:700; color:var(--quiet); }
+.part-share{ font-size:11px; color:var(--quiet); line-height:1.5; min-width:0; }
 .part-share b{ color:var(--text); font-weight:600; }
-#partsList{ margin-top:10px; }
-.add-part{ margin-top:10px; }
-#extrasList{ display:flex; flex-direction:column; gap:12px; }
-.extra-row{ display:flex; flex-direction:column; gap:10px; min-width:0; padding-top:12px; border-top:1px solid var(--fill); }
-.extra-head{ display:flex; align-items:center; gap:8px; min-width:0; }
+#partsList{ margin-top:2px; }
+.add-part{ margin-top:6px; }
+#extrasList{ display:flex; flex-direction:column; gap:10px; }
+.extra-row{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.extra-head{ display:flex; align-items:center; gap:6px; min-width:0; }
 .extra-head .name-input{ flex:1 1 auto; }
-.extra-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px 10px; min-width:0; }
-.extra-grid .field{ flex-direction:column; align-items:stretch; gap:4px; min-height:0; }
-.extra-grid .field-label{ flex:0 0 auto; font-size:12.5px; color:var(--quiet); }
-.extra-grid .box{ width:100%; }
-.extra-grid .box input{ flex:1 1 auto; width:100%; }
-.extra-share{ font-size:12.5px; color:var(--quiet); }
+.extra-share{ font-size:11px; color:var(--quiet); }
 .extra-share b{ color:var(--text); font-weight:600; }
 
 .btn{
-  min-height:48px; border-radius:12px; padding:0 16px;
-  font-size:15px; font-weight:600; text-decoration:none;
-  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:46px; border-radius:14px; padding:0 14px;
+  font-size:14px; font-weight:700; text-decoration:none;
+  display:flex; align-items:center; justify-content:center; gap:6px;
   transition:transform .12s ease-out;
 }
 .btn:active{ transform:scale(.97); }
-.btn.primary{ background:var(--key); color:var(--on-key); }
-.btn.ghost{ background:var(--fill); color:var(--text); }
-.btn .glyph{ width:18px; height:18px; }
-.prompt-link{ margin-top:2px; }
+.btn.primary{ background:var(--key-grad); color:var(--on-key); box-shadow:var(--key-shadow); }
+.btn.ghost{ background:var(--fill); border:1px solid var(--fill-border); color:var(--text); }
+.btn .glyph{ width:17px; height:17px; }
+.btn .gico{ width:20px; height:20px; }
+.set-toggle .gico, .plan-set-toggle .gico{ width:21px; height:21px; }
+.prompt-link{ background:var(--key-soft); border-color:transparent; color:var(--key-text); box-shadow:none; }
 
-/* ledger */
-.sum-card{ display:flex; flex-direction:column; gap:2px; }
-.sum-label{ font-size:13px; color:var(--quiet); display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
-.sum-label .scope{ color:var(--quiet); }
-.sum-big{ display:flex; align-items:baseline; gap:8px; margin-top:2px; }
-.sum-big b{ font-size:36px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
-.sum-big b.neg{ color:var(--red); }
-.sum-big .unit{ font-size:14px; color:var(--quiet); }
-.sum-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:12px; }
-.sum-item{ display:flex; align-items:center; gap:6px; min-width:0; font-size:13px; color:var(--quiet); }
-.sum-item b{ margin-inline-start:auto; font-size:15px; font-weight:600; color:var(--text); white-space:nowrap; }
-
-.form-title{ font-size:15px; font-weight:700; }
-.type-chips .chip{ justify-content:flex-start; padding:0 10px; font-size:13px; gap:5px; }
-
-.date-row{ display:flex; align-items:center; gap:10px; }
-
+/* ---- selects & dates ---- */
 .sel{ position:relative; min-width:0; }
 .sel select{
   appearance:none; -webkit-appearance:none;
-  width:100%; height:44px; border:0; outline:0; border-radius:12px;
+  width:100%; height:44px; border:1px solid var(--fill-border); outline:0; border-radius:12px;
   background:var(--fill); color:var(--text);
-  font-size:14px; font-weight:600;
-  padding-inline:8px 26px;
+  font-size:13px; font-weight:600;
+  padding-inline:8px 24px;
+  text-overflow:ellipsis;
 }
 .sel select:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .sel .chev{
-  position:absolute; inset-inline-end:8px; top:50%; transform:translateY(-50%);
-  width:16px; height:16px; color:var(--quiet); pointer-events:none;
+  position:absolute; inset-inline-end:5px; top:50%; transform:translateY(-50%);
+  width:15px; height:15px; color:var(--quiet); pointer-events:none;
 }
-.sel.day{ flex:0 0 66px; }
+.sel.day{ flex:0 0 60px; }
 .sel.mon{ flex:1 1 auto; }
-.sel.year{ flex:0 0 82px; }
-.date-selects{ display:flex; gap:6px; flex:1 1 auto; min-width:0; }
+.sel.year{ flex:0 0 76px; }
+.date-selects{ display:flex; gap:5px; flex:1 1 auto; min-width:0; }
+.date-row{ display:flex; align-items:center; gap:8px; min-height:44px; }
 
-.form-actions{ display:flex; gap:8px; }
+.form-actions{ display:flex; gap:6px; }
 .form-actions .btn{ flex:1 1 auto; }
 .form-actions .btn.ghost{ flex:0 0 auto; }
 
-.list-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:4px 4px 0; }
-.list-title{ font-size:15px; font-weight:700; }
-.list-card{ padding:6px 16px 8px; }
+/* ---- ledger ---- */
+.sum-card{ display:flex; flex-direction:column; gap:2px; }
+.sum-label{ font-size:12px; color:var(--quiet); display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.sum-big{ display:flex; align-items:baseline; gap:6px; }
+.sum-big b{ font-size:30px; font-weight:800; line-height:1.12; letter-spacing:-.02em; }
+.sum-big b.neg{ color:var(--red); }
+.sum-big .unit{ font-size:12.5px; color:var(--quiet); }
+.sum-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; margin-top:8px; }
+.sum-item{ display:flex; align-items:center; gap:5px; min-width:0; font-size:12px; color:var(--quiet); background:var(--fill); border:1px solid var(--fill-border); border-radius:10px; padding:6px 9px; }
+.sum-item b{ margin-inline-start:auto; font-size:13.5px; font-weight:700; color:var(--text); white-space:nowrap; }
+
+.form-title{ font-size:14px; font-weight:700; }
+.type-chips .chip{ justify-content:flex-start; padding:0 10px; font-size:12.5px; gap:5px; }
+
+.list-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:2px 4px 0; }
+.list-title{ font-size:13.5px; font-weight:700; }
+.list-card{ padding:4px 14px 6px; }
 .txlist{ list-style:none; margin:0; padding:0; }
-.tx{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; }
+.tx{ display:flex; align-items:flex-start; gap:8px; padding:8px 0; }
 .tx-info{ flex:1 1 auto; min-width:0; }
-.tx-title{ font-size:15px; font-weight:500; overflow-wrap:anywhere; }
-.tx-meta{ display:flex; align-items:center; gap:5px; margin-top:2px; font-size:12.5px; color:var(--quiet); flex-wrap:wrap; }
-.tx-side{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none; }
-.tx-amt{ font-size:15.5px; font-weight:700; white-space:nowrap; }
+.tx-title{ font-size:14px; font-weight:600; overflow-wrap:anywhere; }
+.tx-meta{ display:flex; align-items:center; gap:5px; margin-top:1px; font-size:11.5px; color:var(--quiet); flex-wrap:wrap; }
+.tx-side{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex:none; }
+.tx-amt{ font-size:14px; font-weight:800; white-space:nowrap; }
 .tx-amt.in{ color:var(--green); }
 .tx-amt.out{ color:var(--red); }
-.tx-btns{ display:flex; gap:6px; }
-.tx-confirm{ display:flex; gap:6px; flex:none; }
-.empty{ padding:10px 0 6px; display:flex; flex-direction:column; gap:4px; }
-.empty-title{ font-size:15px; font-weight:500; }
+.tx-btns{ display:flex; gap:4px; }
+.tx-confirm{ display:flex; gap:6px; flex:none; align-items:center; }
+.empty{ padding:8px 0 4px; display:flex; flex-direction:column; gap:3px; }
+.empty-title{ font-size:14px; font-weight:600; }
 
-@media (min-width:780px){
-  .wrap{ max-width:920px; }
-  #pane-calc{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"hero models" "hero fixed" "hero form" "hero settings" "hero link";
-    gap:16px; align-items:start;
-  }
-  #pane-calc > .hero{ grid-area:hero; }
-  #pane-calc > .models-card{ grid-area:models; }
-  #pane-calc > .fixed-card{ grid-area:fixed; }
-  #pane-calc > .calc-form{ grid-area:form; }
-  #pane-calc > .settings-card{ grid-area:settings; }
-  #pane-calc > .prompt-link{ grid-area:link; }
-  #pane-ledger{ max-width:620px; width:100%; margin-inline:auto; }
-}
-#txFormCard, .calc-form{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
-
-/* monthly production plan */
-.plan-card{ display:flex; flex-direction:column; gap:12px; }
-.plan-head{ display:flex; flex-direction:column; gap:4px; }
-.plan-title{ font-size:17px; font-weight:800; letter-spacing:-.01em; }
-#planModels{ display:flex; flex-direction:column; gap:12px; }
-.plan-model{ display:flex; flex-direction:column; gap:8px; min-width:0; }
-.plan-model + .plan-model{ padding-top:12px; border-top:1px solid var(--fill); }
-.plan-model-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 8px; flex-wrap:wrap; }
-.plan-model-name{ font-size:15px; font-weight:700; }
-.plan-model-meta{ font-size:12px; color:var(--quiet); }
+/* ---- monthly production plan ---- */
+.plan-card{ display:flex; flex-direction:column; gap:10px; }
+.plan-head{ display:flex; flex-direction:column; gap:2px; }
+.plan-title{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; }
+#planModels{ display:flex; flex-direction:column; gap:10px; }
+.plan-model{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.plan-model + .plan-model{ padding-top:10px; }
+.plan-model-head{ display:flex; align-items:baseline; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
+.plan-model-name{ font-size:14px; font-weight:700; }
+.plan-model-meta{ font-size:11px; color:var(--quiet); }
 .plan-model-fields{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
-.plan-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.plan-field-label{ font-size:12.5px; color:var(--quiet); }
+.plan-field{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.plan-field-label{ font-size:10.5px; color:var(--quiet); }
 .plan-field .box{ width:100%; }
 .plan-field .box input{ flex:1 1 auto; width:100%; }
-.plan-set-toggle{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; text-align:start; font-size:15px; font-weight:600; padding-top:12px; border-top:1px solid var(--fill); }
-.plan-set-toggle .chev{ margin-inline-start:auto; color:var(--quiet); transition:transform .15s ease-out; }
-.plan-set-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
-#planSetBody{ display:flex; flex-direction:column; gap:12px; }
-.plan-results{ display:flex; flex-direction:column; gap:16px; padding-top:12px; border-top:1px solid var(--fill); }
-.plan-hero{ background:var(--key); color:var(--on-key); border-radius:16px; padding:14px 14px 12px; }
-.plan-hero-label{ font-size:12.5px; opacity:.8; }
-.plan-hero-row{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:2px; }
-.plan-hero-row b{ font-size:30px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
-.plan-hero-row span{ font-size:13px; opacity:.8; }
-.plan-hero-sub{ font-size:12.5px; opacity:.8; margin-top:2px; }
-.plan-block{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.plan-block-title{ font-size:14px; font-weight:700; margin-bottom:2px; }
+.plan-set-toggle{
+  display:flex; align-items:center; gap:8px; width:100%; min-height:48px;
+  text-align:start; font-size:13.5px; font-weight:700; cursor:pointer;
+}
+#planSetBody, .plan-set-body{ display:flex; flex-direction:column; gap:10px; }
+.plan-results{ display:flex; flex-direction:column; gap:14px; padding-top:4px; }
+.plan-hero{
+  background:var(--key-grad);
+  color:#fff; border-radius:14px; padding:12px 14px;
+  border:1px solid rgb(255 255 255 / .22);
+  box-shadow:0 8px 18px rgb(11 122 114 / .24);
+}
+.plan-hero-label{ font-size:11.5px; opacity:.88; }
+.plan-hero-row{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:1px; }
+.plan-hero-row b{ font-size:26px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+.plan-hero-row span{ font-size:12px; opacity:.88; }
+.plan-hero-sub{ font-size:11.5px; opacity:.88; margin-top:1px; }
+.plan-block{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.plan-block-title{ font-size:12.5px; font-weight:700; margin-bottom:2px; }
 .plan-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
-.plan-item{ display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px solid var(--fill); }
-.plan-item:first-child{ border-top:0; padding-top:2px; }
+.plan-item{ display:flex; flex-direction:column; gap:1px; padding:6px 0; }
+.plan-item:first-child{ padding-top:2px; }
 .plan-item-main{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0; }
-.plan-item-name{ font-size:14px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
-.plan-item-amt{ font-size:14px; font-weight:700; white-space:nowrap; flex:none; }
-.plan-item-sub{ font-size:12.5px; color:var(--quiet); line-height:1.6; }
-.plan-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:6px 0; font-size:14px; }
+.plan-item-name{ font-size:13px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
+.plan-item-amt{ font-size:13px; font-weight:700; white-space:nowrap; flex:none; }
+.plan-item-sub{ font-size:11px; color:var(--quiet); line-height:1.55; }
+.plan-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; }
 .plan-row span{ color:var(--quiet); min-width:0; }
 .plan-row b{ font-weight:700; white-space:nowrap; }
-.plan-row.total{ border-top:1px solid var(--fill); margin-top:2px; padding-top:10px; }
-.plan-row.total span{ color:var(--text); font-weight:700; font-size:15px; }
-.plan-row.total b{ font-size:17px; font-weight:800; }
-.plan-note{ font-size:12.5px; color:var(--quiet); line-height:1.7; }
-.plan-empty{ font-size:13px; color:var(--quiet); line-height:1.7; }
-.plan-post{ display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill); }
-.chip.key{ background:var(--key); color:var(--on-key); }
+.plan-row.total{ background:var(--fill); border:1px solid var(--fill-border); border-radius:10px; margin-top:3px; padding:8px 10px; }
+.plan-row.total span{ color:var(--text); font-weight:700; font-size:13px; }
+.plan-row.total b{ font-size:14.5px; font-weight:800; }
+.plan-note{ font-size:11px; color:var(--quiet); line-height:1.6; }
+.plan-empty{ font-size:12px; color:var(--quiet); line-height:1.6; }
+.plan-post{ display:flex; flex-direction:column; gap:6px; padding-top:4px; }
 
-/* invoice tab */
-.tabs{ min-width:0; }
-.tab{ padding-inline:4px; font-size:clamp(11.5px, 3.45vw, 13.5px); }
-.inv-shop-body{ display:flex; flex-direction:column; gap:14px; margin-top:12px; }
+/* ---- invoice ---- */
+.inv-shop-body{ display:flex; flex-direction:column; gap:10px; padding:0 14px 14px; }
 .inv-logo-row{ display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
 .inv-logo-box{
-  width:96px; height:96px; flex:none; border-radius:16px; background:var(--fill);
+  width:84px; height:84px; flex:none; border-radius:14px; background:var(--fill);
+  border:1px solid var(--fill-border);
   display:flex; align-items:center; justify-content:center; overflow:hidden;
   padding:6px; text-align:center;
 }
 .inv-logo-box img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
-.inv-logo-box .hint{ font-size:11.5px; line-height:1.4; }
+.inv-logo-box .hint{ font-size:11px; line-height:1.4; }
 .inv-logo-actions{ display:flex; flex-direction:column; gap:8px; flex:1 1 140px; min-width:0; }
 .inv-upload{ position:relative; overflow:hidden; cursor:pointer; }
 .inv-upload input{ position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
 .inv-upload span{ pointer-events:none; }
-.inv-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.inv-field-label{ font-size:12.5px; color:var(--quiet); }
+.inv-field{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.inv-field-label{ font-size:11px; color:var(--quiet); }
 .inv-field .box{ width:100%; }
 .inv-field .box input{ flex:1 1 auto; width:100%; }
 .inv-field .date-selects{ width:100%; }
 .box input.ltr-input{ direction:ltr; text-align:right; }
-.inv-item{ display:flex; flex-direction:column; gap:8px; min-width:0; }
-.inv-item + .inv-item{ padding-top:12px; border-top:1px solid var(--fill); }
+.inv-item{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.inv-item + .inv-item{ padding-top:10px; }
 .inv-item-head{ display:flex; align-items:center; gap:8px; }
-.inv-item-num{ flex:1 1 auto; font-size:13px; color:var(--quiet); }
-.inv-item-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:8px; }
-.inv-mini{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.inv-mini-label{ font-size:12.5px; color:var(--quiet); }
+.inv-item-num{ flex:1 1 auto; font-size:12px; font-weight:700; color:var(--quiet); }
+.inv-item-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:6px; }
+.inv-mini{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.inv-mini-label{ font-size:10.5px; color:var(--quiet); }
 .inv-mini .box{ width:100%; }
 .inv-mini .box input{ flex:1 1 auto; width:100%; }
-.inv-item-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:13px; color:var(--quiet); }
-.inv-item-foot b{ font-size:14px; font-weight:700; color:var(--text); white-space:nowrap; }
+.inv-item-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; color:var(--quiet); }
+.inv-item-foot b{ font-size:13.5px; font-weight:700; color:var(--text); white-space:nowrap; }
 .inv-note-input{
-  width:100%; min-height:72px; resize:vertical; border:0; outline:0; border-radius:12px;
-  background:var(--fill); color:var(--text); padding:10px 12px; font:inherit; font-size:15px; line-height:1.6;
+  width:100%; min-height:68px; resize:vertical; border:1px solid var(--fill-border); outline:0; border-radius:12px;
+  background:var(--fill); color:var(--text); padding:10px 12px; font:inherit; font-size:16px; line-height:1.6;
 }
 .inv-note-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .inv-preview{
-  background:#FFFFFF; color:#16181D; border-radius:14px; padding:16px 10px 14px;
-  font-size:12px; line-height:1.7; box-shadow:0 0 0 1px rgb(0 0 0 / .06);
+  background:#FFFFFF; color:#16181D; border-radius:12px; padding:16px 10px 14px;
+  font-size:12px; line-height:1.7; box-shadow:0 2px 8px rgb(18 42 56 / .10);
   overflow-wrap:anywhere;
 }
 .pv-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:2px solid #E6E9EE; }
@@ -479,20 +574,104 @@ h1, h2, p{ margin:0; }
 .pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
 .pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
 
+/* ---- iOS frosted-glass bottom tab bar ---- */
+.tabbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:40;
+  display:flex; gap:2px;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+  background:var(--tab-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 -0.5px 0 var(--hair), 0 -10px 28px rgb(10 40 50 / .10);
+}
+.tab{
+  flex:1 1 0; min-width:0; min-height:52px; border-radius:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:var(--quiet); font-size:11px; font-weight:600;
+  transition:transform .12s ease-out, color .15s ease-out;
+}
+.tab[aria-selected="true"]{ color:var(--key-text); font-weight:700; }
+.tab:active{ transform:scale(.97); }
+
+/* ---- glass icons: multi-layer, softly animated ---- */
+.gico{ width:22px; height:22px; flex:none; overflow:visible; transition:transform .3s cubic-bezier(.34,1.56,.64,1), filter .3s ease-out; }
+.tab .gico{ width:27px; height:27px; }
+.tab[aria-selected="true"] .gico{
+  filter:drop-shadow(0 3px 7px rgb(11 122 114 / .38));
+  animation:iconIn .44s cubic-bezier(.34,1.56,.64,1), iconFloat 3.8s ease-in-out .44s infinite;
+}
+.tab:active .gico{ transform:scale(.84); }
+.ti-shine{ opacity:.6; }
+.tab[aria-selected="true"] .ti-shine{ animation:shinePulse 3.8s ease-in-out infinite; }
+.tab[aria-selected="true"] .ti-dot{ animation:dotPulse 2.6s ease-in-out var(--d, 0s) infinite; }
+.tab[aria-selected="true"] .ti-line{ animation:lineSweep 3.4s ease-in-out var(--d, 0s) infinite; }
+@keyframes iconIn{
+  0%{ transform:scale(.8) translateY(3px); }
+  60%{ transform:scale(1.14) translateY(-2px); }
+  100%{ transform:scale(1) translateY(0); }
+}
+@keyframes iconFloat{
+  0%,100%{ transform:translateY(0) scale(1); }
+  50%{ transform:translateY(-2px) scale(1.045); }
+}
+@keyframes shinePulse{
+  0%,100%{ opacity:.42; }
+  50%{ opacity:.95; }
+}
+@keyframes dotPulse{
+  0%,100%{ opacity:.55; }
+  50%{ opacity:1; }
+}
+@keyframes lineSweep{
+  0%,100%{ opacity:.55; }
+  50%{ opacity:1; }
+}
+summary:active .gico, .btn:active .gico{ transform:scale(.88); }
+details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
+.btn:active .gico-plus{ transform:rotate(90deg) scale(.9); }
+@keyframes gearTurn{ to{ transform:rotate(360deg); } }
+
+#txFormCard, .calc-form{ scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
+
+@media (min-width:780px){
+  .wrap{ max-width:920px; }
+  .head-row, .model-strip{ max-width:920px; }
+  #pane-calc{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"hero fixed" "hero form" "hero settings" "hero link";
+    gap:14px; align-items:start;
+  }
+  #pane-calc > .hero{ grid-area:hero; }
+  #pane-calc > .fixed-card{ grid-area:fixed; }
+  #pane-calc > .calc-form{ grid-area:form; }
+  #pane-calc > .settings-card{ grid-area:settings; }
+  #pane-calc > .prompt-link{ grid-area:link; }
+  #pane-ledger, #pane-invoice{ max-width:620px; width:100%; margin-inline:auto; }
+  .tabbar{ max-width:620px; margin-inline:auto; border-radius:20px 20px 0 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+
 /* ===== web app lock screen ===== */
 .lock{
   position:fixed; inset:0; z-index:1000;
   display:flex; align-items:center; justify-content:center;
-  background:var(--ground);
+  background:transparent;
   padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
   overflow-y:auto;
 }
 .lock-card{
   width:100%; max-width:360px;
-  background:var(--card); border-radius:24px;
+  background:var(--glass-strong, var(--card, #fff));
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--glass-border, rgb(255 255 255 / .55));
+  border-radius:28px;
   padding:28px 22px 22px;
   display:flex; flex-direction:column; gap:14px;
-  box-shadow:0 12px 40px rgb(0 0 0 / .10);
+  box-shadow:var(--card-shadow, 0 12px 40px rgb(0 0 0 / .10)), var(--glass-inner, 0 1px 0 rgb(255 255 255 / .65));
 }
 .lock-logo{ width:68px; height:68px; margin:0 auto 2px; display:block; }
 .lock-title{ font-size:18px; font-weight:800; text-align:center; letter-spacing:-.01em; }
@@ -511,7 +690,7 @@ h1, h2, p{ margin:0; }
 }
 .lock-remember input{ width:20px; height:20px; margin:0; accent-color:var(--key); }
 .lock-btn{
-  min-height:50px; border-radius:14px; background:var(--key); color:var(--on-key);
+  min-height:50px; border-radius:14px; background:var(--key-grad, var(--key)); color:var(--on-key); box-shadow:var(--key-shadow, none);
   font-size:15px; font-weight:700; transition:transform .12s ease-out, opacity .15s;
 }
 .lock-btn:active{ transform:scale(.98); }
@@ -545,210 +724,274 @@ h1, h2, p{ margin:0; }
     <button class="lock-btn" id="lockBtn" type="submit">ورود</button>
   </form>
 </div>
-<div class="wrap" id="appRoot" style="display:none">
-  <header class="top">
-    <h1>مالی جعبه‌های لیزری</h1>
-    <div class="tabs" role="tablist" aria-label="بخش‌ها">
-      <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">حساب‌گر قیمت</button>
-      <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">درآمد و هزینه</button>
-      <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">فاکتور</button>
-    </div>
-  </header>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="gg-teal" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#99F6E4" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#2DD4BF" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#0F766E" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="gg-sky" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BAE6FD" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#38BDF8" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="gg-coral" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FED7AA" stop-opacity=".94"/>
+      <stop offset=".55" stop-color="#FB923C" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#EA580C" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="gg-violet" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DDD6FE" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#A78BFA" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#6D28D9" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="hl-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <symbol id="gi-settings" viewBox="0 0 24 24">
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="url(#gg-sky)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="3.1" fill="url(#hl-white)" fill-opacity=".85" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="gi-plus" viewBox="0 0 24 24">
+    <path d="M10.2 4.8c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v5.4h5.4c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8h-5.4v5.4c0 1-.8 1.8-1.8 1.8s-1.8-.8-1.8-1.8v-5.4H4.8c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8h5.4V4.8z" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M7.4 7.6c.3-.5.8-.9 1.4-.9h1.9c-1.2.7-1.8 1.8-1.9 3.1 0 .4-.4.6-.8.5-.4-.1-.6-.4-.5-.8.1-.6-.1-1.3-.1-1.9z" fill="url(#hl-white)" opacity=".75"/>
+  </symbol>
+  <symbol id="gi-download" viewBox="0 0 24 24">
+    <path d="M12 3.2c.9 0 1.6.7 1.6 1.6v6.9l2-2c.6-.6 1.6-.6 2.2 0 .6.6.6 1.6 0 2.2l-4.7 4.7c-.6.6-1.6.6-2.2 0L6.2 12c-.6-.6-.6-1.6 0-2.2.6-.6 1.6-.6 2.2 0l2 2V4.8c0-.9.7-1.6 1.6-1.6z" fill="url(#gg-violet)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M4.4 17.2c0-.7.6-1.3 1.3-1.3s1.3.6 1.3 1.3v1.2h10v-1.2c0-.7.6-1.3 1.3-1.3s1.3.6 1.3 1.3v1.5c0 1.4-1.1 2.6-2.6 2.6H7c-1.4 0-2.6-1.1-2.6-2.6v-1.5z" fill="url(#gg-violet)" fill-opacity=".65" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="gi-spark" viewBox="0 0 24 24">
+    <path d="M11 2.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8 1.8-5z" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M18.4 14.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3z" fill="url(#gg-coral)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M8.1 5.1c.4-.6 1-.9 1.7-1-.8.9-1.2 2-1.2 3.1 0 .4-.4.6-.7.5-.4-.1-.6-.4-.5-.8.2-.6.4-1.2.7-1.8z" fill="url(#hl-white)" opacity=".75"/>
+  </symbol>
+</svg>
+<div id="appRoot" style="display:none">
+<header class="app-head">
+  <div class="head-row">
+    <h1 class="shop-title" id="shopTitle">تولیدی معین</h1>
+    <span class="shop-kicker">مالی جعبه‌های لیزری</span>
+  </div>
+  <div class="model-strip" id="modelStrip">
+    <div class="chips scroll" id="modelChips" role="group" aria-label="مدل‌های جعبه"></div>
+  </div>
+</header>
 
-  <main>
-    <!-- ===== calculator ===== -->
-    <section id="pane-calc" class="pane" role="tabpanel" aria-labelledby="tab-calc">
+<main class="wrap">
+  <!-- ===== calculator ===== -->
+  <section id="pane-calc" class="pane" role="tabpanel" aria-labelledby="tab-calc">
 
-      <section class="hero" id="hero">
-        <div class="hero-label">
-          <span>بهای تمام‌شده‌ی هر جعبه</span>
-          <span class="hero-model" id="heroModel">جعبه فنری</span>
+    <section class="hero" id="hero">
+      <div class="hero-top">
+        <span class="hero-label">بهای تمام‌شده‌ی هر جعبه</span>
+        <span class="hero-model" id="heroModel">جعبه فنری</span>
+      </div>
+      <div class="hero-price">
+        <b id="outPrice">۰</b>
+        <span class="hero-unit">تومان</span>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <i id="segLaser"></i><i id="segMat"></i><i id="segExtras"></i><i id="segWorker"></i><i id="segRentElec"></i><i id="segAsm"></i>
+      </div>
+      <div class="legend">
+        <div class="leg">
+          <span class="leg-name"><i class="dot laser"></i>برش لیزر</span>
+          <span class="leg-val"><b id="o-laser">۰</b><span class="leg-pct" id="p-laser">۰٪</span></span>
         </div>
-        <div class="hero-price">
-          <b id="outPrice">۰</b>
-          <span class="hero-unit">تومان</span>
+        <div class="leg">
+          <span class="leg-name"><i class="dot mat"></i>جنس</span>
+          <span class="leg-val"><b id="o-mat">۰</b><span class="leg-pct" id="p-mat">۰٪</span></span>
         </div>
-        <div class="stack" aria-hidden="true">
-          <i id="segLaser"></i><i id="segMat"></i><i id="segExtras"></i><i id="segWorker"></i><i id="segRentElec"></i><i id="segAsm"></i>
+        <div class="leg">
+          <span class="leg-name"><i class="dot extras"></i>مصرفی و بسته‌بندی</span>
+          <span class="leg-val"><b id="o-extras">۰</b><span class="leg-pct" id="p-extras">۰٪</span></span>
         </div>
-        <div class="legend">
-          <div class="leg"><i class="dot laser"></i><span>برش لیزر</span><b id="o-laser">۰</b><span class="leg-pct" id="p-laser">۰٪</span></div>
-          <div class="leg"><i class="dot mat"></i><span>جنس</span><b id="o-mat">۰</b><span class="leg-pct" id="p-mat">۰٪</span></div>
-          <div class="leg"><i class="dot extras"></i><span>مصرفی و بسته‌بندی</span><b id="o-extras">۰</b><span class="leg-pct" id="p-extras">۰٪</span></div>
-          <div class="leg"><i class="dot worker"></i><span>کارگر پا دستگاه</span><b id="o-worker">۰</b><span class="leg-pct" id="p-worker">۰٪</span></div>
-          <div class="leg"><i class="dot rentelec"></i><span>اجاره و برق کارگاه</span><b id="o-rentelec">۰</b><span class="leg-pct" id="p-rentelec">۰٪</span></div>
-          <div class="leg"><i class="dot asm"></i><span>مونتاژ</span><b id="o-asm">۰</b><span class="leg-pct" id="p-asm">۰٪</span></div>
+        <div class="leg">
+          <span class="leg-name"><i class="dot worker"></i>کارگر پا دستگاه</span>
+          <span class="leg-val"><b id="o-worker">۰</b><span class="leg-pct" id="p-worker">۰٪</span></span>
         </div>
-        <div class="hero-foot" id="heroFoot"></div>
-        <div class="hero-note" id="heroNote" hidden></div>
-      </section>
-
-      <section class="card models-card">
-        <div class="card-label">مدل‌های جعبه‌ی من</div>
-        <div class="chips scroll" id="modelChips"></div>
-      </section>
-
-      <section class="card form-card fixed-card" id="fixedCard">
-        <div class="card-label">هزینه‌های ثابت کارگاه (ماهانه)</div>
-
-        <label class="field">
-          <span class="field-label">اجاره کارگاه</span>
-          <div class="box"><input id="inRent" data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="اجاره کارگاه در ماه"><span class="suffix">تومان در ماه</span></div>
-        </label>
-
-        <label class="field">
-          <span class="field-label">هزینه برق</span>
-          <div class="box"><input id="inElectricity" data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="هزینه برق در ماه"><span class="suffix">تومان در ماه</span></div>
-        </label>
-
-        <div class="group">
-          <div class="group-label">کارگر پا دستگاه</div>
-          <div class="chips" id="opModeChips" role="group" aria-label="نوع دستمزد کارگر">
-            <button type="button" class="chip sm" data-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
-            <button type="button" class="chip sm" data-opmode="monthly" aria-pressed="false">ماهانه</button>
-          </div>
-          <label class="field">
-            <span class="field-label">دستمزد کارگر</span>
-            <div class="box"><input id="inOperator" data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="دستمزد کارگر"><span class="suffix" id="opUnit">تومان در ساعت</span></div>
-          </label>
-          <div class="hint" id="opHint"></div>
+        <div class="leg">
+          <span class="leg-name"><i class="dot rentelec"></i>اجاره و برق کارگاه</span>
+          <span class="leg-val"><b id="o-rentelec">۰</b><span class="leg-pct" id="p-rentelec">۰٪</span></span>
         </div>
-
-        <div class="fixed-total">
-          <span>جمع هزینه‌های ثابت ماهانه</span>
-          <b id="fixedSum">۰ <span>تومان</span></b>
+        <div class="leg">
+          <span class="leg-name"><i class="dot asm"></i>مونتاژ</span>
+          <span class="leg-val"><b id="o-asm">۰</b><span class="leg-pct" id="p-asm">۰٪</span></span>
         </div>
-
-        <div class="group">
-          <div class="group-label">تقسیم هزینه‌های ثابت روی هر جعبه</div>
-          <div class="chips" id="fixedBasisChips" role="group" aria-label="روش تقسیم هزینه‌های ثابت">
-            <button type="button" class="chip sm" data-basis="boxes" aria-pressed="true">بر اساس تعداد جعبه در ماه</button>
-            <button type="button" class="chip sm" data-basis="hours" aria-pressed="false">بر اساس ساعت کار لیزر در ماه</button>
-          </div>
-          <label class="field" id="boxesRow">
-            <span class="field-label">تعداد جعبه در ماه</span>
-            <div class="box"><input id="inBoxesPerMonth" data-bind-fixed="fixed.boxesPerMonth" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="تعداد جعبه در ماه"><span class="suffix">جعبه</span></div>
-          </label>
-          <label class="field" id="hoursRow" hidden>
-            <span class="field-label">ساعت کار لیزر در ماه <small>(هر هد)</small></span>
-            <div class="box"><input id="inHoursPerMonth" data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" placeholder="۶۰۰" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
-          </label>
-          <div class="hint" id="fixedHint"></div>
-        </div>
-      </section>
-
-      <section class="card form-card calc-form">
-        <div id="modelDelBar" class="confirm-bar" hidden>
-          <span id="modelDelText">این مدل حذف شود؟</span>
-          <button type="button" class="chip danger" id="modelDelYes">حذف</button>
-          <button type="button" class="chip" id="modelDelNo">نه</button>
-        </div>
-
-        <div class="name-row">
-          <span class="field-label">نام مدل</span>
-          <div class="box grow">
-            <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
-          </div>
-          <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
-          </button>
-        </div>
-
-        <label class="field">
-          <span class="field-label">دقیقه‌ی برش لیزر</span>
-          <div class="box"><input id="inMinutes" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">دقیقه</span></div>
-        </label>
-        <div class="hint" id="minutesHint" hidden></div>
-
-        <div class="group">
-          <div class="group-label">جنس مصرفی</div>
-          <div class="chips" id="matChips"></div>
-          <div class="field">
-            <span class="field-label" id="matPriceLabel">قیمت هر صفحه</span>
-            <div class="box"><input id="inMatPrice" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
-          </div>
-          <div class="hint" id="matHint"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-label">مصرف جنس برای هر جعبه</div>
-          <div class="chips" id="areaModeChips">
-            <button type="button" class="chip" data-amode="cm2" aria-pressed="true">متراژ (cm²)</button>
-            <button type="button" class="chip" data-amode="parts" aria-pressed="false">قطعه در صفحه</button>
-          </div>
-          <div id="areaCm2Wrap">
-            <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
-          </div>
-          <div id="areaPartsWrap" hidden>
-            <div id="partsList"></div>
-            <button type="button" class="btn ghost add-part" id="addPartBtn">
-              <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-              افزودن قسمت
-            </button>
-            <div class="hint" id="partsHint" style="margin-top:10px"></div>
-          </div>
-        </div>
-
-        <div class="group">
-          <div class="group-label">مصرفی و بسته‌بندی</div>
-          <div id="extrasList"></div>
-          <button type="button" class="btn ghost add-part" id="addExtraBtn">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            افزودن قلم
-          </button>
-          <div class="hint" id="extrasHint"></div>
-        </div>
-
-        <label class="field">
-          <span class="field-label">دستمزد مونتاژ هر جعبه</span>
-          <div class="box"><input id="inAssembly" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
-        </label>
-      </section>
-
-      <section class="card settings-card">
-        <button type="button" class="set-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
-          <span>تنظیمات من</span>
-          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-        </button>
-        <div id="setBody" hidden>
-          <p class="hint">قیمت‌ها را با عددهای خودت عوض کن. عددهای MDF ۳ میل دو رو واقعی‌اند؛ بقیه‌ی جنس‌ها نمونه‌اند.</p>
-          <label class="field">
-            <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
-            <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
-          </label>
-          <label class="field">
-            <span class="field-label">دستمزد مونتاژ پیش‌فرض (مدل تازه)</span>
-            <div class="box"><input data-bind="set.assembly" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
-          </label>
-
-          <h2 class="sub-title">قیمت جنس‌ها</h2>
-          <div id="matList"></div>
-          <button type="button" class="btn ghost" id="addMatBtn">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            افزودن جنس
-          </button>
-        </div>
-      </section>
-
-      <a class="btn ghost prompt-link" href="prompt:%D9%82%DB%8C%D9%85%D8%AA%20%D9%87%D8%B1%20%D8%AC%D8%B9%D8%A8%D9%87%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88">بررسی قیمت‌گذاری با پیکل</a>
+      </div>
+      <div class="hero-foot" id="heroFoot"></div>
+      <div class="hero-note" id="heroNote" hidden></div>
     </section>
 
-    <!-- ===== ledger ===== -->
-    <section id="pane-ledger" class="pane" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+    <section class="card form-card fixed-card" id="fixedCard">
+      <div class="card-label">هزینه‌های ثابت کارگاه (ماهانه)</div>
 
-      <section class="card plan-card" id="planCard" aria-labelledby="planTitle">
-        <div class="plan-head">
-          <h2 class="plan-title" id="planTitle">برنامه‌ریزی تولید ماهانه</h2>
-          <p class="hint">تعداد تولید هر مدل در ماه را بزن؛ مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب می‌شود.</p>
+      <div class="fgrid two">
+        <label class="mini">
+          <span class="mini-label">اجاره کارگاه <small>تومان در ماه</small></span>
+          <div class="box"><input id="inRent" data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="اجاره کارگاه در ماه"></div>
+        </label>
+        <label class="mini">
+          <span class="mini-label">هزینه برق <small>تومان در ماه</small></span>
+          <div class="box"><input id="inElectricity" data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="هزینه برق در ماه"></div>
+        </label>
+      </div>
+
+      <div class="group">
+        <div class="group-label">کارگر پا دستگاه</div>
+        <div class="chips" id="opModeChips" role="group" aria-label="نوع دستمزد کارگر">
+          <button type="button" class="chip sm" data-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
+          <button type="button" class="chip sm" data-opmode="monthly" aria-pressed="false">ماهانه</button>
         </div>
-        <div id="planModels"></div>
-        <button type="button" class="plan-set-toggle" id="planSetToggle" aria-expanded="false" aria-controls="planSetBody">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
-          <span>تنظیمات سریع برنامه</span>
-          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        <label class="field">
+          <span class="field-label">دستمزد کارگر</span>
+          <div class="box"><input id="inOperator" data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="دستمزد کارگر"><span class="suffix" id="opUnit">تومان در ساعت</span></div>
+        </label>
+        <div class="hint" id="opHint"></div>
+      </div>
+
+      <div class="fixed-total">
+        <span>جمع هزینه‌های ثابت ماهانه</span>
+        <b id="fixedSum">۰ <span>تومان</span></b>
+      </div>
+
+      <div class="group">
+        <div class="group-label">تقسیم هزینه‌های ثابت روی هر جعبه</div>
+        <div class="chips" id="fixedBasisChips" role="group" aria-label="روش تقسیم هزینه‌های ثابت">
+          <button type="button" class="chip sm" data-basis="boxes" aria-pressed="true">بر اساس تعداد جعبه در ماه</button>
+          <button type="button" class="chip sm" data-basis="hours" aria-pressed="false">بر اساس ساعت کار لیزر در ماه</button>
+        </div>
+        <label class="field" id="boxesRow">
+          <span class="field-label">تعداد جعبه در ماه</span>
+          <div class="box"><input id="inBoxesPerMonth" data-bind-fixed="fixed.boxesPerMonth" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="تعداد جعبه در ماه"><span class="suffix">جعبه</span></div>
+        </label>
+        <label class="field" id="hoursRow" hidden>
+          <span class="field-label">ساعت کار لیزر در ماه <small>(هر هد)</small></span>
+          <div class="box"><input id="inHoursPerMonth" data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" placeholder="۶۰۰" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
+        </label>
+        <div class="hint" id="fixedHint"></div>
+      </div>
+    </section>
+
+    <section class="card form-card calc-form">
+      <div id="modelDelBar" class="confirm-bar" hidden>
+        <span id="modelDelText">این مدل حذف شود؟</span>
+        <button type="button" class="chip danger" id="modelDelYes">حذف</button>
+        <button type="button" class="chip" id="modelDelNo">نه</button>
+      </div>
+
+      <div class="name-row">
+        <span class="field-label">نام مدل</span>
+        <div class="box grow">
+          <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
+        </div>
+        <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
         </button>
-        <div id="planSetBody" hidden>
+      </div>
+
+      <div class="fgrid two">
+        <label class="mini">
+          <span class="mini-label">دقیقه‌ی برش لیزر</span>
+          <div class="box"><input id="inMinutes" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">دقیقه</span></div>
+        </label>
+        <label class="mini">
+          <span class="mini-label">دستمزد مونتاژ هر جعبه</span>
+          <div class="box"><input id="inAssembly" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+        </label>
+      </div>
+      <div class="hint" id="minutesHint" hidden></div>
+
+      <div class="group">
+        <div class="group-label">جنس مصرفی</div>
+        <div class="chips" id="matChips"></div>
+        <div class="field">
+          <span class="field-label" id="matPriceLabel">قیمت هر صفحه</span>
+          <div class="box"><input id="inMatPrice" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+        </div>
+        <div class="hint" id="matHint"></div>
+      </div>
+
+      <div class="group">
+        <div class="group-label">مصرف جنس برای هر جعبه</div>
+        <div class="chips" id="areaModeChips">
+          <button type="button" class="chip" data-amode="cm2" aria-pressed="true">متراژ (cm²)</button>
+          <button type="button" class="chip" data-amode="parts" aria-pressed="false">قطعه در صفحه</button>
+        </div>
+        <div id="areaCm2Wrap">
+          <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
+        </div>
+        <div id="areaPartsWrap" hidden>
+          <div id="partsList"></div>
+          <button type="button" class="btn ghost add-part" id="addPartBtn">
+            <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
+            افزودن قسمت
+          </button>
+          <div class="hint" id="partsHint" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-label">مصرفی و بسته‌بندی</div>
+        <div id="extrasList"></div>
+        <button type="button" class="btn ghost add-part" id="addExtraBtn">
+          <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
+          افزودن قلم
+        </button>
+        <div class="hint" id="extrasHint"></div>
+      </div>
+    </section>
+
+    <details class="card settings-card" id="setDetails">
+      <summary class="set-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody">
+        <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
+        <span>تنظیمات من</span>
+        <span class="set-sub">نرخ لیزر، مونتاژ و جنس‌ها</span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div id="setBody" class="set-body" hidden>
+        <p class="hint">قیمت‌ها را با عددهای خودت عوض کن. عددهای MDF ۳ میل دو رو واقعی‌اند؛ بقیه‌ی جنس‌ها نمونه‌اند.</p>
+        <label class="field">
+          <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
+          <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
+        </label>
+        <label class="field">
+          <span class="field-label">دستمزد مونتاژ پیش‌فرض (مدل تازه)</span>
+          <div class="box"><input data-bind="set.assembly" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
+        </label>
+
+        <h2 class="sub-title">قیمت جنس‌ها</h2>
+        <div id="matList"></div>
+        <button type="button" class="btn ghost" id="addMatBtn">
+          <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
+          افزودن جنس
+        </button>
+      </div>
+    </details>
+
+    <a class="btn ghost prompt-link" href="prompt:%D9%82%DB%8C%D9%85%D8%AA%20%D9%87%D8%B1%20%D8%AC%D8%B9%D8%A8%D9%87%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88"><svg class="gico" aria-hidden="true"><use href="#gi-spark"></use></svg>بررسی قیمت‌گذاری با پیکل</a>
+  </section>
+
+  <!-- ===== ledger ===== -->
+  <section id="pane-ledger" class="pane" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+
+    <section class="card plan-card" id="planCard" aria-labelledby="planTitle">
+      <div class="plan-head">
+        <h2 class="plan-title" id="planTitle">برنامه‌ریزی تولید ماهانه</h2>
+        <p class="hint">تعداد تولید هر مدل در ماه را بزن؛ مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب می‌شود.</p>
+      </div>
+      <div id="planModels"></div>
+      <details class="plan-set" id="planSetDetails">
+        <summary class="plan-set-toggle" id="planSetToggle" aria-expanded="false" aria-controls="planSetBody">
+          <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
+          <span>تنظیمات سریع برنامه</span>
+          <span class="set-sub">نرخ لیزر، کارگر، اجاره و برق</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </summary>
+        <div id="planSetBody" class="plan-set-body" hidden>
           <label class="field">
             <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
             <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off" aria-label="نرخ هر دقیقه‌ی لیزر"><span class="suffix">تومان</span></div>
@@ -764,161 +1007,166 @@ h1, h2, p{ margin:0; }
               <div class="box"><input data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" aria-label="دستمزد کارگر پا دستگاه"><span class="suffix" id="planOpUnit">تومان در ساعت</span></div>
             </label>
           </div>
-          <label class="field">
-            <span class="field-label">اجاره کارگاه <small>در ماه</small></span>
-            <div class="box"><input data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" aria-label="اجاره کارگاه در ماه"><span class="suffix">تومان</span></div>
-          </label>
-          <label class="field">
-            <span class="field-label">هزینه‌ی برق <small>در ماه</small></span>
-            <div class="box"><input data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" aria-label="هزینه‌ی برق در ماه"><span class="suffix">تومان</span></div>
-          </label>
+          <div class="fgrid two">
+            <label class="mini">
+              <span class="mini-label">اجاره کارگاه <small>در ماه</small></span>
+              <div class="box"><input data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" aria-label="اجاره کارگاه در ماه"></div>
+            </label>
+            <label class="mini">
+              <span class="mini-label">هزینه‌ی برق <small>در ماه</small></span>
+              <div class="box"><input data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" aria-label="هزینه‌ی برق در ماه"></div>
+            </label>
+          </div>
           <label class="field">
             <span class="field-label">ساعت کار لیزر <small>در ماه، هر هد</small></span>
             <div class="box"><input data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
           </label>
           <div class="hint" id="planCapHint"></div>
         </div>
-        <div class="plan-results" id="planResults"></div>
-        <div class="plan-post">
-          <button type="button" class="btn ghost" id="planPostBtn">ثبت خلاصه در دفتر</button>
-          <div class="confirm-bar" id="planPostBar" hidden>
-            <span>هزینه‌ها و درآمد دقیقه‌ی لیزر این برنامه با تاریخ امروز در دفتر ثبت شود؟ درآمد فروش جعبه‌ها را جدا ثبت کن.</span>
-            <button type="button" class="chip key" id="planPostYes">ثبت</button>
-            <button type="button" class="chip" id="planPostNo">نه</button>
-          </div>
-          <div class="hint" id="planPostMsg"></div>
+      </details>
+      <div class="plan-results" id="planResults"></div>
+      <div class="plan-post">
+        <button type="button" class="btn ghost" id="planPostBtn">ثبت خلاصه در دفتر</button>
+        <div class="confirm-bar" id="planPostBar" hidden>
+          <span>هزینه‌ها و درآمد دقیقه‌ی لیزر این برنامه با تاریخ امروز در دفتر ثبت شود؟ درآمد فروش جعبه‌ها را جدا ثبت کن.</span>
+          <button type="button" class="chip key" id="planPostYes">ثبت</button>
+          <button type="button" class="chip" id="planPostNo">نه</button>
         </div>
-      </section>
-
-      <div class="chips scroll" id="monthChips"></div>
-
-      <section class="card sum-card">
-        <div class="sum-label"><span>سود خالص</span><span class="scope" id="sumScope">همه‌ی ماه‌ها</span></div>
-        <div class="sum-big"><b id="netVal">۰</b><span class="unit">تومان</span></div>
-        <div class="sum-two">
-          <div class="sum-item"><i class="dot d-green"></i><span>درآمد</span><b id="incVal">۰</b></div>
-          <div class="sum-item"><i class="dot d-red"></i><span>هزینه</span><b id="expVal">۰</b></div>
-        </div>
-      </section>
-
-      <section class="card form-card" id="txFormCard">
-        <h2 class="form-title" id="txFormTitle">ثبت تراکنش</h2>
-        <div class="chips two type-chips" id="typeChips" role="group" aria-label="نوع تراکنش">
-          <button type="button" class="chip" data-type="sale" aria-pressed="true"><i class="dot d-green"></i>درآمد فروش</button>
-          <button type="button" class="chip" data-type="mat" aria-pressed="false"><i class="dot d-red"></i>هزینه‌ی مواد</button>
-          <button type="button" class="chip" data-type="asm" aria-pressed="false"><i class="dot d-amber"></i>هزینه‌ی مونتاژ</button>
-          <button type="button" class="chip" data-type="other" aria-pressed="false"><i class="dot d-gray"></i>هزینه‌ی دیگر</button>
-        </div>
-
-        <label class="field amount-row">
-          <span class="field-label">مبلغ</span>
-          <div class="box grow big" id="amountBox"><input id="txAmount" inputmode="numeric" autocomplete="off" placeholder="۰" aria-label="مبلغ به تومان"><span class="suffix">تومان</span></div>
-        </label>
-        <div class="err" id="txErr" hidden>مبلغ را وارد کن.</div>
-
-        <label class="field">
-          <span class="field-label fixed">مشتری یا توضیح</span>
-          <div class="box grow"><input id="txNote" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً جعبه فنری برای آقای رضایی" aria-label="مشتری یا توضیح"></div>
-        </label>
-
-        <div class="date-row">
-          <span class="field-label">تاریخ</span>
-          <div class="date-selects">
-            <div class="sel day"><select id="txDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-            <div class="sel mon"><select id="txMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-            <div class="sel year"><select id="txYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="btn primary" id="txSave">ثبت تراکنش</button>
-          <button type="button" class="btn ghost" id="txCancel" hidden>انصراف</button>
-        </div>
-      </section>
-
-      <div class="list-head">
-        <span class="list-title">تراکنش‌ها</span>
-        <span class="hint" id="txCount"></span>
+        <div class="hint" id="planPostMsg"></div>
       </div>
-      <section class="card list-card">
-        <ul class="txlist" id="txList"></ul>
-        <div class="empty" id="txEmpty">
-          <span class="empty-title">هنوز تراکنشی ثبت نشده.</span>
-          <span class="hint">اولین درآمد یا هزینه‌ات را از فرم بالا اضافه کن.</span>
-        </div>
-      </section>
-
-      <a class="btn ghost prompt-link" href="prompt:%D8%AE%D9%84%D8%A7%D8%B5%D9%87%E2%80%8C%DB%8C%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88">ارسال خلاصه به پیکل</a>
     </section>
 
-    <!-- ===== invoice ===== -->
-    <section id="pane-invoice" class="pane" role="tabpanel" aria-labelledby="tab-invoice" hidden>
+    <div class="chips scroll" id="monthChips"></div>
 
-      <section class="card settings-card">
-        <button type="button" class="set-toggle" id="invShopToggle" aria-expanded="false" aria-controls="invShopBody">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
-          <span>مشخصات کارگاه و لوگو</span>
-          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
-        </button>
-        <div id="invShopBody" class="inv-shop-body" hidden>
-          <label class="inv-field">
-            <span class="inv-field-label">نام کارگاه</span>
-            <div class="box grow"><input id="invShopName" type="text" maxlength="60" autocomplete="off" placeholder="نام کارگاه"></div>
-          </label>
-          <label class="inv-field">
-            <span class="inv-field-label">شماره تماس</span>
-            <div class="box grow"><input id="invShopPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
-          </label>
-          <label class="inv-field">
-            <span class="inv-field-label">آدرس یا توضیح کوتاه <small>زیر سربرگ</small></span>
-            <div class="box grow"><input id="invShopAddress" type="text" maxlength="120" autocomplete="off" placeholder="مثلاً قم، خیابان ..."></div>
-          </label>
-          <div class="group">
-            <div class="group-label">لوگوی کارگاه</div>
-            <div class="inv-logo-row">
-              <div class="inv-logo-box">
-                <img id="invLogoImg" alt="لوگوی کارگاه" hidden>
-                <span class="hint" id="invLogoEmpty">لوگویی انتخاب نشده</span>
-              </div>
-              <div class="inv-logo-actions">
-                <label class="btn ghost inv-upload">
-                  <span>انتخاب لوگو از گوشی</span>
-                  <input id="invLogoInput" type="file" accept="image/*" aria-label="انتخاب لوگوی کارگاه">
-                </label>
-                <button type="button" class="btn ghost" id="invLogoDel" hidden>حذف لوگو</button>
-              </div>
-            </div>
-            <div class="hint">عکس لوگو روی گوشی تا حداکثر ۲۴۰ پیکسل کوچک می‌شود و در همین مینی‌اپ می‌ماند.</div>
-            <div class="hint" id="invLogoMsg"></div>
-          </div>
+    <section class="card sum-card">
+      <div class="sum-label"><span>سود خالص</span><span class="scope" id="sumScope">همه‌ی ماه‌ها</span></div>
+      <div class="sum-big"><b id="netVal">۰</b><span class="unit">تومان</span></div>
+      <div class="sum-two">
+        <div class="sum-item"><i class="dot d-green"></i><span>درآمد</span><b id="incVal">۰</b></div>
+        <div class="sum-item"><i class="dot d-red"></i><span>هزینه</span><b id="expVal">۰</b></div>
+      </div>
+    </section>
+
+    <section class="card form-card" id="txFormCard">
+      <h2 class="form-title" id="txFormTitle">ثبت تراکنش</h2>
+      <div class="chips two type-chips" id="typeChips" role="group" aria-label="نوع تراکنش">
+        <button type="button" class="chip" data-type="sale" aria-pressed="true"><i class="dot d-green"></i>درآمد فروش</button>
+        <button type="button" class="chip" data-type="mat" aria-pressed="false"><i class="dot d-red"></i>هزینه‌ی مواد</button>
+        <button type="button" class="chip" data-type="asm" aria-pressed="false"><i class="dot d-amber"></i>هزینه‌ی مونتاژ</button>
+        <button type="button" class="chip" data-type="other" aria-pressed="false"><i class="dot d-gray"></i>هزینه‌ی دیگر</button>
+      </div>
+
+      <label class="field amount-row">
+        <span class="field-label">مبلغ</span>
+        <div class="box grow big" id="amountBox"><input id="txAmount" inputmode="numeric" autocomplete="off" placeholder="۰" aria-label="مبلغ به تومان"><span class="suffix">تومان</span></div>
+      </label>
+      <div class="err" id="txErr" hidden>مبلغ را وارد کن.</div>
+
+      <label class="field">
+        <span class="field-label fixed">مشتری یا توضیح</span>
+        <div class="box grow"><input id="txNote" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً جعبه فنری برای آقای رضایی" aria-label="مشتری یا توضیح"></div>
+      </label>
+
+      <div class="date-row">
+        <span class="field-label">تاریخ</span>
+        <div class="date-selects">
+          <div class="sel day"><select id="txDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          <div class="sel mon"><select id="txMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          <div class="sel year"><select id="txYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
         </div>
-      </section>
+      </div>
 
-      <section class="card form-card" id="invFormCard">
-        <h2 class="form-title">صدور فاکتور / برگه‌ی تولید</h2>
+      <div class="form-actions">
+        <button type="button" class="btn primary" id="txSave">ثبت تراکنش</button>
+        <button type="button" class="btn ghost" id="txCancel" hidden>انصراف</button>
+      </div>
+    </section>
 
-        <div class="group">
-          <div class="group-label">نوع سند</div>
-          <div class="chips two" id="invDocChips" role="group" aria-label="نوع سند">
-            <button type="button" class="chip" data-doctype="sale" aria-pressed="true">فاکتور فروش</button>
-            <button type="button" class="chip" data-doctype="order" aria-pressed="false">سفارش تولید</button>
-          </div>
-        </div>
+    <div class="list-head">
+      <span class="list-title">تراکنش‌ها</span>
+      <span class="hint" id="txCount"></span>
+    </div>
+    <section class="card list-card">
+      <ul class="txlist" id="txList"></ul>
+      <div class="empty" id="txEmpty">
+        <span class="empty-title">هنوز تراکنشی ثبت نشده.</span>
+        <span class="hint">اولین درآمد یا هزینه‌ات را از فرم بالا اضافه کن.</span>
+      </div>
+    </section>
 
+    <a class="btn ghost prompt-link" href="prompt:%D8%AE%D9%84%D8%A7%D8%B5%D9%87%E2%80%8C%DB%8C%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88"><svg class="gico" aria-hidden="true"><use href="#gi-spark"></use></svg>ارسال خلاصه به پیکل</a>
+  </section>
+
+  <!-- ===== invoice ===== -->
+  <section id="pane-invoice" class="pane" role="tabpanel" aria-labelledby="tab-invoice" hidden>
+
+    <details class="card settings-card" id="invShopDetails">
+      <summary class="set-toggle" id="invShopToggle" aria-expanded="false" aria-controls="invShopBody">
+        <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
+        <span>مشخصات کارگاه و لوگو</span>
+        <span class="set-sub">نام، تلفن و لوگو</span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div id="invShopBody" class="inv-shop-body" hidden>
         <label class="inv-field">
-          <span class="inv-field-label">شماره‌ی فاکتور</span>
-          <div class="box grow"><input id="invNumber" class="ltr-input" type="text" maxlength="24" autocomplete="off" placeholder="1405-101"></div>
+          <span class="inv-field-label">نام کارگاه</span>
+          <div class="box grow"><input id="invShopName" type="text" maxlength="60" autocomplete="off" placeholder="نام کارگاه"></div>
         </label>
-
-        <div class="inv-field">
-          <span class="inv-field-label">تاریخ شمسی</span>
-          <div class="date-selects">
-            <div class="sel day"><select id="invDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-            <div class="sel mon"><select id="invMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-            <div class="sel year"><select id="invYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+        <label class="inv-field">
+          <span class="inv-field-label">شماره تماس</span>
+          <div class="box grow"><input id="invShopPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
+        </label>
+        <label class="inv-field">
+          <span class="inv-field-label">آدرس یا توضیح کوتاه <small>زیر سربرگ</small></span>
+          <div class="box grow"><input id="invShopAddress" type="text" maxlength="120" autocomplete="off" placeholder="مثلاً قم، خیابان ..."></div>
+        </label>
+        <div class="group">
+          <div class="group-label">لوگوی کارگاه</div>
+          <div class="inv-logo-row">
+            <div class="inv-logo-box">
+              <img id="invLogoImg" alt="لوگوی کارگاه" hidden>
+              <span class="hint" id="invLogoEmpty">لوگویی انتخاب نشده</span>
+            </div>
+            <div class="inv-logo-actions">
+              <label class="btn ghost inv-upload">
+                <span>انتخاب لوگو از گوشی</span>
+                <input id="invLogoInput" type="file" accept="image/*" aria-label="انتخاب لوگوی کارگاه">
+              </label>
+              <button type="button" class="btn ghost" id="invLogoDel" hidden>حذف لوگو</button>
+            </div>
           </div>
+          <div class="hint">عکس لوگو روی گوشی تا حداکثر ۲۴۰ پیکسل کوچک می‌شود و در همین مینی‌اپ می‌ماند.</div>
+          <div class="hint" id="invLogoMsg"></div>
         </div>
+      </div>
+    </details>
 
+    <section class="card form-card" id="invFormCard">
+      <h2 class="form-title">صدور فاکتور / برگه‌ی تولید</h2>
+
+      <div class="group">
+        <div class="group-label">نوع سند</div>
+        <div class="chips two" id="invDocChips" role="group" aria-label="نوع سند">
+          <button type="button" class="chip" data-doctype="sale" aria-pressed="true">فاکتور فروش</button>
+          <button type="button" class="chip" data-doctype="order" aria-pressed="false">سفارش تولید</button>
+        </div>
+      </div>
+
+      <label class="inv-field">
+        <span class="inv-field-label">شماره‌ی فاکتور</span>
+        <div class="box grow"><input id="invNumber" class="ltr-input" type="text" maxlength="24" autocomplete="off" placeholder="1405-101"></div>
+      </label>
+
+      <div class="inv-field">
+        <span class="inv-field-label">تاریخ شمسی</span>
+        <div class="date-selects">
+          <div class="sel day"><select id="invDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          <div class="sel mon"><select id="invMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          <div class="sel year"><select id="invYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+        </div>
+      </div>
+
+      <div class="fgrid two">
         <label class="inv-field">
           <span class="inv-field-label">نام مشتری / سفارش‌دهنده</span>
           <div class="box grow"><input id="invCustomer" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً آقای رضایی"></div>
@@ -927,48 +1175,87 @@ h1, h2, p{ margin:0; }
           <span class="inv-field-label">تلفن مشتری</span>
           <div class="box grow"><input id="invCustomerPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
         </label>
+      </div>
 
-        <div class="group">
-          <div class="group-label">ردیف‌های کالا</div>
-          <div id="invItems"></div>
-          <button type="button" class="btn ghost add-part" id="invAddRow">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            افزودن ردیف
-          </button>
+      <div class="group">
+        <div class="group-label">ردیف‌های کالا</div>
+        <div id="invItems"></div>
+        <button type="button" class="btn ghost add-part" id="invAddRow">
+          <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
+          افزودن ردیف
+        </button>
+      </div>
+
+      <label class="inv-field">
+        <span class="inv-field-label">تخفیف (تومان)</span>
+        <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+      </label>
+
+      <label class="inv-field">
+        <span class="inv-field-label">یادداشت پای فاکتور</span>
+        <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
+      </label>
+
+      <div class="group">
+        <button type="button" class="btn primary" id="invPngBtn"><svg class="gico" aria-hidden="true"><use href="#gi-download"></use></svg>دانلود تصویر فاکتور (PNG)</button>
+        <div class="hint" id="invExportMsg"></div>
+      </div>
+
+      <div class="group" id="invPostWrap">
+        <button type="button" class="btn ghost" id="invPostBtn">ثبت در دفتر درآمد</button>
+        <div class="confirm-bar" id="invPostBar" hidden>
+          <span id="invPostText"></span>
+          <button type="button" class="chip key" id="invPostYes">ثبت</button>
+          <button type="button" class="chip" id="invPostNo">نه</button>
         </div>
-
-        <label class="inv-field">
-          <span class="inv-field-label">تخفیف (تومان)</span>
-          <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
-        </label>
-
-        <label class="inv-field">
-          <span class="inv-field-label">یادداشت پای فاکتور</span>
-          <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
-        </label>
-
-        <div class="group">
-          <button type="button" class="btn primary" id="invPngBtn">دانلود تصویر فاکتور (PNG)</button>
-          <div class="hint" id="invExportMsg"></div>
-        </div>
-
-        <div class="group" id="invPostWrap">
-          <button type="button" class="btn ghost" id="invPostBtn">ثبت در دفتر درآمد</button>
-          <div class="confirm-bar" id="invPostBar" hidden>
-            <span id="invPostText"></span>
-            <button type="button" class="chip key" id="invPostYes">ثبت</button>
-            <button type="button" class="chip" id="invPostNo">نه</button>
-          </div>
-          <div class="hint" id="invPostMsg"></div>
-        </div>
-      </section>
-
-      <section class="card" id="invPreviewCard">
-        <div class="card-label">پیش‌نمایش فاکتور</div>
-        <div class="inv-preview" id="invPreview"></div>
-      </section>
+        <div class="hint" id="invPostMsg"></div>
+      </div>
     </section>
-  </main>
+
+    <section class="card preview-card" id="invPreviewCard">
+      <div class="card-label">پیش‌نمایش فاکتور</div>
+      <div class="inv-preview" id="invPreview"></div>
+    </section>
+  </section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="بخش‌ها">
+  <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4.2" y="2.8" width="15.6" height="18.4" rx="4.2" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.5"/>
+      <path class="ti-shine" d="M6.6 5.2c.5-.9 1.4-1.4 2.4-1.4h2.4c-1.7.9-2.7 2.5-2.9 4.5-.1.6-.8.9-1.3.7-.5-.1-.8-.7-.7-1.2.2-1 .2-1.8.1-2.6z" fill="url(#hl-white)"/>
+      <rect x="7.4" y="5.8" width="9.2" height="3.4" rx="1.5" fill="#fff" fill-opacity=".80"/>
+      <circle class="ti-dot" style="--d:0s" cx="8.6" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <circle class="ti-dot" style="--d:.2s" cx="12" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <circle class="ti-dot" style="--d:.4s" cx="15.4" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <circle class="ti-dot" style="--d:.6s" cx="8.6" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <circle class="ti-dot" style="--d:.8s" cx="12" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <circle class="ti-dot" style="--d:1s" cx="15.4" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
+    </svg>
+    <span>حساب‌گر</span>
+  </button>
+  <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5.2 5.2c0-1.4 1.1-2.5 2.5-2.5h8.6c1.4 0 2.5 1.1 2.5 2.5v13.6c0 1.4-1.1 2.5-2.5 2.5H7.7c-1.4 0-2.5-1.1-2.5-2.5V5.2z" fill="url(#gg-sky)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M8.7 4.4v15.8" stroke="currentColor" stroke-width="1.3" stroke-opacity=".5"/>
+      <path class="ti-shine" d="M6.8 5.1c.4-.9 1.3-1.5 2.3-1.5h2.4c-1.7.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.2-.8-.7-.7-1.2.2-1 .2-1.7.1-2.5z" fill="url(#hl-white)"/>
+      <rect class="ti-line" style="--d:0s" x="10.6" y="7.4" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <rect class="ti-line" style="--d:.35s" x="10.6" y="10.8" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <rect class="ti-line" style="--d:.7s" x="10.6" y="14.2" width="3.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+    </svg>
+    <span>برنامه و دفتر</span>
+  </button>
+  <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.2 4.2c0-1.1.9-2 2-2h7.6c1.1 0 2 .9 2 2v16.1l-2.3-1.5-2.3 1.5-2.3-1.5-2.3 1.5-2.4-1.5V4.2z" fill="url(#gg-coral)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path class="ti-shine" d="M7 4.6c.4-.8 1.2-1.3 2.1-1.3h2.4c-1.8.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.1-.8-.7-.7-1.2.2-.9.3-1.8.3-2.7z" fill="url(#hl-white)"/>
+      <rect class="ti-line" style="--d:0s" x="9.1" y="7.4" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <rect class="ti-line" style="--d:.35s" x="9.1" y="10.6" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <rect class="ti-line" style="--d:.7s" x="9.1" y="13.8" width="3.6" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+    </svg>
+    <span>فاکتور</span>
+  </button>
+</nav>
 </div>
 
 <script>
@@ -1179,6 +1466,7 @@ h1, h2, p{ margin:0; }
 </script>
 
 <script>
+
 (function () {
   'use strict';
 
@@ -1674,12 +1962,10 @@ h1, h2, p{ margin:0; }
         + '<span class="part-name">قطعه‌ی ' + toFa(i + 1) + '</span>'
         + '<button type="button" class="iconbtn" data-remove-part="' + i + '" aria-label="حذف قطعه‌ی ' + toFa(i + 1) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>'
         + '</div>'
-        + '<div class="part-fields">'
-        + '<div class="box"><input data-part="' + i + '" inputmode="numeric" autocomplete="off" placeholder="تعداد" value="' + (p && p.count ? fmtNum(p.count) : '') + '" aria-label="تعداد قطعه‌ی ' + toFa(i + 1) + ' در هر صفحه"><span class="suffix">در صفحه</span></div>'
-        + '<div class="sel part-mat"><select data-part-mat="' + i + '" aria-label="جنس قطعه‌ی ' + toFa(i + 1) + '">' + partMatOptions(mid) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>'
-        + '</div>'
-        + '<div class="part-fields laser">'
-        + '<div class="box"><input data-part-min="' + i + '" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + (p && p.sheetMin ? fmtNum(p.sheetMin) : '') + '" aria-label="دقیقه‌ی برش کل صفحه (دوهد) قطعه‌ی ' + toFa(i + 1) + '"><span class="suffix">دقیقه‌ی صفحه (دوهد)</span></div>'
+        + '<div class="fgrid three">'
+        + '<label class="mini"><span class="mini-label">تعداد در صفحه</span><div class="box"><input data-part="' + i + '" inputmode="numeric" autocomplete="off" placeholder="۰" value="' + (p && p.count ? fmtNum(p.count) : '') + '" aria-label="تعداد قطعه‌ی ' + toFa(i + 1) + ' در هر صفحه"></div></label>'
+        + '<label class="mini"><span class="mini-label">جنس</span><div class="sel part-mat"><select data-part-mat="' + i + '" aria-label="جنس قطعه‌ی ' + toFa(i + 1) + '">' + partMatOptions(mid) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></label>'
+        + '<label class="mini"><span class="mini-label">دقیقه‌ی صفحه (دوهد)</span><div class="box"><input data-part-min="' + i + '" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + (p && p.sheetMin ? fmtNum(p.sheetMin) : '') + '" aria-label="دقیقه‌ی برش کل صفحه (دوهد) قطعه‌ی ' + toFa(i + 1) + '"></div></label>'
         + '</div>'
         + '<div class="part-share" data-part-share="' + i + '"></div>'
         + '</div>';
@@ -1761,10 +2047,10 @@ h1, h2, p{ margin:0; }
         + '<input class="name-input" data-extra="' + i + '" data-extra-prop="name" type="text" maxlength="40" autocomplete="off" placeholder="نام قلم" value="' + esc(x.name) + '" aria-label="نام قلم">'
         + '<button type="button" class="iconbtn" data-remove-extra="' + i + '" aria-label="حذف قلم"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>'
         + '</div>'
-        + '<div class="extra-grid">'
-        + '<label class="field"><span class="field-label">قیمت خرید</span><div class="box"><input data-extra="' + i + '" data-extra-prop="price" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + fmtNum(x.price) + '"><span class="suffix">تومان</span></div></label>'
-        + '<label class="field"><span class="field-label">تعداد در بسته/کیلو</span><div class="box"><input data-extra="' + i + '" data-extra-prop="pack" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.pack) + '"></div></label>'
-        + '<label class="field"><span class="field-label">هر عدد برای چند جعبه</span><div class="box"><input data-extra="' + i + '" data-extra-prop="perBox" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.perBox) + '"><span class="suffix">جعبه</span></div></label>'
+        + '<div class="fgrid extra">'
+        + '<label class="mini"><span class="mini-label">قیمت خرید</span><div class="box"><input data-extra="' + i + '" data-extra-prop="price" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + fmtNum(x.price) + '"><span class="suffix">تومان</span></div></label>'
+        + '<label class="mini"><span class="mini-label">تعداد در بسته/کیلو</span><div class="box"><input data-extra="' + i + '" data-extra-prop="pack" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.pack) + '"></div></label>'
+        + '<label class="mini"><span class="mini-label">هر عدد برای چند جعبه</span><div class="box"><input data-extra="' + i + '" data-extra-prop="perBox" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.perBox) + '"><span class="suffix">جعبه</span></div></label>'
         + '</div>'
         + '<div class="extra-share" data-extra-share="' + i + '"></div>'
         + '</div>';
@@ -1975,6 +2261,8 @@ h1, h2, p{ margin:0; }
   }
 
   function openSettings(open) {
+    const d = $('setDetails');
+    if (d) d.open = !!open;
     $('setToggle').setAttribute('aria-expanded', String(open));
     $('setBody').hidden = !open;
     if (open) renderMatList();
@@ -2521,6 +2809,12 @@ h1, h2, p{ margin:0; }
       address: LS.get('inv.shopAddress', INV_DEF.shopAddress),
       logo: LS.get('inv.logo', '')
     };
+  }
+  function refreshShopTitle() {
+    const el = $('shopTitle');
+    if (!el) return;
+    const name = String(LS.get('inv.shopName', '') || '').trim();
+    el.textContent = name || 'تولیدی معین';
   }
   function normalizeInvItem(x) {
     const o = (x && typeof x === 'object') ? x : {};
@@ -3187,11 +3481,20 @@ h1, h2, p{ margin:0; }
   }
 
   function bindInvoiceEvents() {
-    $('invShopToggle').addEventListener('click', () => {
-      const open = $('invShopToggle').getAttribute('aria-expanded') === 'true';
-      $('invShopToggle').setAttribute('aria-expanded', String(!open));
-      $('invShopBody').hidden = open;
-    });
+    (function () {
+      const d = $('invShopDetails');
+      if (!d) return;
+      const sync = () => {
+        const open = !!d.open;
+        $('invShopToggle').setAttribute('aria-expanded', String(open));
+        $('invShopBody').hidden = !open;
+      };
+      const changed = () => {
+        if (($('invShopToggle').getAttribute('aria-expanded') === 'true') !== !!d.open) sync();
+      };
+      d.addEventListener('toggle', changed);
+      $('invShopToggle').addEventListener('click', () => { setTimeout(changed, 0); });
+    })();
 
     function bindInvText(id, key, isNumber) {
       const el = $(id);
@@ -3199,6 +3502,7 @@ h1, h2, p{ margin:0; }
       el.addEventListener('input', () => {
         if (isNumber) LS.set('inv.' + key, String(parseNum(el.value)));
         else LS.set('inv.' + key, el.value);
+        if (id === 'invShopName') refreshShopTitle();
         invalidateInvPost();
         renderInvoicePreview();
       });
@@ -3333,6 +3637,8 @@ h1, h2, p{ margin:0; }
     $('pane-calc').hidden = state.tab !== 'calc';
     $('pane-ledger').hidden = state.tab !== 'ledger';
     $('pane-invoice').hidden = state.tab !== 'invoice';
+    const strip = $('modelStrip');
+    if (strip) strip.hidden = state.tab !== 'calc';
   }
   function setTab(t) {
     state.tab = (t === 'ledger' || t === 'invoice') ? t : 'calc';
@@ -3617,11 +3923,22 @@ h1, h2, p{ margin:0; }
       if (last) last.focus();
     });
 
-    /* ---- calculator: settings ---- */
-    $('setToggle').addEventListener('click', () => {
-      const open = $('setToggle').getAttribute('aria-expanded') === 'true';
-      openSettings(!open);
-    });
+    /* ---- calculator: settings (native <details> + aria sync) ---- */
+    (function () {
+      const d = $('setDetails');
+      if (!d) return;
+      const sync = () => {
+        const open = !!d.open;
+        $('setToggle').setAttribute('aria-expanded', String(open));
+        $('setBody').hidden = !open;
+        if (open) renderMatList();
+      };
+      const changed = () => {
+        if (($('setToggle').getAttribute('aria-expanded') === 'true') !== !!d.open) sync();
+      };
+      d.addEventListener('toggle', changed);
+      $('setToggle').addEventListener('click', () => { setTimeout(changed, 0); });
+    })();
 
     document.querySelectorAll('input[data-bind]').forEach(inp => {
       const k = inp.dataset.bind;
@@ -3727,11 +4044,20 @@ h1, h2, p{ margin:0; }
       if (!inp) return;
       inp.value = fmtNum(parseNum(inp.value));
     });
-    $('planSetToggle').addEventListener('click', () => {
-      const open = $('planSetToggle').getAttribute('aria-expanded') === 'true';
-      $('planSetToggle').setAttribute('aria-expanded', String(!open));
-      $('planSetBody').hidden = open;
-    });
+    (function () {
+      const d = $('planSetDetails');
+      if (!d) return;
+      const sync = () => {
+        const open = !!d.open;
+        $('planSetToggle').setAttribute('aria-expanded', String(open));
+        $('planSetBody').hidden = !open;
+      };
+      const changed = () => {
+        if (($('planSetToggle').getAttribute('aria-expanded') === 'true') !== !!d.open) sync();
+      };
+      d.addEventListener('toggle', changed);
+      $('planSetToggle').addEventListener('click', () => { setTimeout(changed, 0); });
+    })();
     $('planOpModeChips').addEventListener('click', e => {
       const b = e.target.closest ? e.target.closest('[data-plan-opmode]') : null;
       if (!b) return;
@@ -3795,7 +4121,12 @@ h1, h2, p{ margin:0; }
 
   $('setToggle').setAttribute('aria-expanded', 'false');
   $('setBody').hidden = true;
+  if ($('planSetToggle')) $('planSetToggle').setAttribute('aria-expanded', 'false');
+  if ($('planSetBody')) $('planSetBody').hidden = true;
+  if ($('invShopToggle')) $('invShopToggle').setAttribute('aria-expanded', 'false');
+  if ($('invShopBody')) $('invShopBody').hidden = true;
 
+  refreshShopTitle();
   fillDateSelects();
   applyTab();
   refreshBoundInputs();

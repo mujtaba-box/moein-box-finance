@@ -53,6 +53,9 @@
   --gray-dot:#7C8B99;
   --head-bg:rgb(255 255 255 / .78);
   --tab-bg:rgb(255 255 255 / .82);
+  --icon-ink:#111827;
+  --icon-idle:rgba(17, 24, 39, 0.48);
+  --tab-capsule:rgba(0, 0, 0, 0.06);
   --hair:rgb(42 171 238 / .12);
   --chip-shadow:0 2px 6px rgb(42 171 238 / .08);
   --key-shadow:0 6px 16px rgb(34 158 217 / .28);
@@ -96,6 +99,9 @@
     --gray-dot:#9AA0A8;
     --head-bg:rgb(14 22 33 / .80);
     --tab-bg:rgb(17 26 36 / .84);
+    --icon-ink:#F9FAFB;
+    --icon-idle:rgba(249, 250, 251, 0.5);
+    --tab-capsule:rgba(255, 255, 255, 0.12);
     --hair:rgb(255 255 255 / .09);
     --chip-shadow:0 2px 6px rgb(0 0 0 / .30);
     --key-shadow:0 6px 16px rgb(0 0 0 / .35);
@@ -350,8 +356,8 @@ details.card{ padding:0; overflow:hidden; }
   transition:background .15s ease-out;
 }
 .more-toggle:active, .set-toggle:active{ background:rgb(42 171 238 / .07); }
-.more-toggle .gico, .set-toggle .gico{ width:26px; height:26px; }
-.more-toggle .chev, .set-toggle .chev{ margin-inline-start:auto; color:var(--key-text); transition:transform .18s ease-out; flex:none; }
+.more-toggle .gico, .set-toggle .gico{ width:26px; height:26px; color:var(--icon-ink); }
+.more-toggle .chev, .set-toggle .chev{ margin-inline-start:auto; color:var(--icon-ink); transition:transform .18s ease-out; flex:none; }
 details[open] > summary .chev{ transform:rotate(180deg); }
 details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-shadow:0 1px 0 var(--hair); }
 .more-body, .set-body{ display:flex; flex-direction:column; gap:12px; padding:12px 16px 16px; }
@@ -406,6 +412,7 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 .btn.ghost{ background:var(--fill); border:1px solid var(--fill-border); color:var(--text); }
 .btn .glyph{ width:18px; height:18px; }
 .btn .gico{ width:21px; height:21px; }
+.btn.ghost .gico{ color:var(--icon-ink); }
 .prompt-link{ background:var(--key-soft); border-color:transparent; color:var(--key-text); box-shadow:none; font-size:15px; }
 
 /* ---- selects & dates ---- */
@@ -607,78 +614,69 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 .pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
 .pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
 
-/* ---- Telegram-style frosted-glass bottom tab bar + sliding pill ---- */
+/* ---- Pickle-style iOS Liquid Glass floating capsule tab bar ---- */
 .tabbar{
-  position:fixed; bottom:0; left:0; right:0; z-index:40;
-  display:flex; gap:2px;
-  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
-  background:var(--tab-bg);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  box-shadow:0 -0.5px 0 var(--hair), 0 -10px 28px rgb(42 171 238 / .10);
+  --tab-active:#111827;
+  --tab-idle:rgba(17, 24, 39, 0.48);
+  --tab-capsule:rgba(0, 0, 0, 0.06);
+  position:fixed; left:16px; right:16px; bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:40; display:flex; gap:2px;
+  max-width:460px; margin:0 auto; padding:5px;
+  border-radius:32px;
+  background:rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter:blur(28px) saturate(210%);
+  backdrop-filter:blur(28px) saturate(210%);
+  border:1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:0 12px 36px rgba(15, 35, 65, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   touch-action:none;
   -webkit-user-select:none; user-select:none;
 }
 .tab-pill{
-  position:absolute; top:6px; bottom:calc(6px + env(safe-area-inset-bottom)); left:0; width:0;
-  border-radius:16px;
-  background:linear-gradient(160deg, rgb(84 196 255 / .32) 0%, rgb(42 171 238 / .18) 100%);
-  border:1px solid rgb(42 171 238 / .34);
-  box-shadow:0 5px 16px rgb(42 171 238 / .22), inset 0 1px 0 rgb(255 255 255 / .95);
-  -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%);
-  pointer-events:none; z-index:0;
-  transition:transform .24s cubic-bezier(.3,1.25,.5,1), width .24s ease;
+  position:absolute; top:5px; bottom:5px; left:0; width:0;
+  border-radius:27px;
+  background:var(--tab-capsule);
+  border:1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:0 3px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.46);
+  -webkit-backdrop-filter:blur(12px) saturate(180%); backdrop-filter:blur(12px) saturate(180%);
+  pointer-events:none; z-index:0; will-change:transform;
+  transition:transform .42s cubic-bezier(0.22, 1.25, 0.36, 1), width .32s ease;
 }
 .tabbar.dragging .tab-pill{ transition:none; }
 .tab{
   position:relative; z-index:1;
-  flex:1 1 0; min-width:0; min-height:54px; border-radius:16px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  color:var(--quiet); font-size:12px; font-weight:600;
-  transition:transform .12s ease-out, color .15s ease-out;
+  flex:1 1 0; min-width:0; min-height:54px; border-radius:27px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  color:var(--tab-idle); font-size:11px; font-weight:600; line-height:1.15;
+  transition:transform .12s ease-out, color .2s ease;
 }
-.tab[aria-selected="true"]{ color:var(--key-text); font-weight:800; }
+.tab[aria-selected="true"]{ color:var(--tab-active); font-weight:600; }
 .tab:active{ transform:scale(.97); }
-.tabbar.dragging .tab{ transition:color .12s ease-out; }
+.tabbar.dragging .tab{ color:var(--tab-idle); }
+.tabbar.dragging .tab[data-drag-target="true"]{ color:var(--tab-active); }
+@media (prefers-color-scheme: dark){
+  .tabbar{
+    --tab-active:#F9FAFB;
+    --tab-idle:rgba(249, 250, 251, 0.5);
+    --tab-capsule:rgba(255, 255, 255, 0.12);
+    background:rgba(28, 32, 44, 0.72);
+    border-color:rgba(255, 255, 255, 0.12);
+    box-shadow:0 12px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  .tab-pill{
+    border-color:rgba(255, 255, 255, 0.08);
+    box-shadow:0 3px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+}
 
-/* ---- Telegram-style glass icons: rounded lines + blue gradient fill + white shine ---- */
-.gico{ width:24px; height:24px; flex:none; overflow:visible; transition:transform .3s cubic-bezier(.34,1.56,.64,1), filter .3s ease-out, opacity .2s ease-out; }
-.tab .gico{ width:29px; height:29px; opacity:.78; }
-.tab[aria-selected="true"] .gico{
-  opacity:1;
-  filter:drop-shadow(0 3px 8px rgb(42 171 238 / .42));
-  animation:iconIn .44s cubic-bezier(.34,1.56,.64,1), iconFloat 4s ease-in-out .44s infinite;
-}
-.tab:active .gico{ transform:scale(.84); }
-.ti-shine{ opacity:.72; }
-.tab[aria-selected="true"] .ti-shine{ animation:shinePulse 3.8s ease-in-out infinite; }
-.tab[aria-selected="true"] .ti-dot{ animation:dotPulse 2.6s ease-in-out var(--d, 0s) infinite; }
-.tab[aria-selected="true"] .ti-line{ animation:lineSweep 3.4s ease-in-out var(--d, 0s) infinite; }
-@keyframes iconIn{
-  0%{ transform:scale(.8) translateY(3px); }
-  60%{ transform:scale(1.14) translateY(-2px); }
-  100%{ transform:scale(1) translateY(0); }
-}
-@keyframes iconFloat{
-  0%,100%{ transform:translateY(0) scale(1); }
-  50%{ transform:translateY(-1.5px) scale(1.04); }
-}
-@keyframes shinePulse{
-  0%,100%{ opacity:.55; }
-  50%{ opacity:.95; }
-}
-@keyframes dotPulse{
-  0%,100%{ opacity:.6; }
-  50%{ opacity:1; }
-}
-@keyframes lineSweep{
-  0%,100%{ opacity:.6; }
-  50%{ opacity:1; }
-}
+/* ---- SF-Symbols-style monoline icons, two-tone fill on the active tab ---- */
+.gico{ width:24px; height:24px; flex:none; overflow:visible; color:inherit; transition:transform .22s cubic-bezier(.34,1.56,.64,1), opacity .2s ease, stroke-width .2s ease; }
+.tab .gico{ width:22px; height:22px; opacity:.9; }
+.tab[aria-selected="true"] .gico{ opacity:1; stroke-width:2.05; }
+.tab:active .gico{ transform:scale(.9); }
+.tab .icon-main{ transition:fill .2s ease, fill-opacity .2s ease; }
+.tab[aria-selected="true"] .icon-main{ fill:currentColor; fill-opacity:0.14; }
 summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 .btn:active .gico-plus{ transform:rotate(90deg) scale(.9); }
-@keyframes gearTurn{ to{ transform:rotate(360deg); } }
-details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
 
 #txFormCard, .calc-form, #mainInputsCard{ scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
 
@@ -699,7 +697,6 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
   #pane-calc > #setDetails{ grid-area:settings; }
   #pane-calc > .prompt-link{ grid-area:link; }
   #pane-ledger, #pane-invoice{ max-width:620px; width:100%; margin-inline:auto; }
-  .tabbar{ max-width:620px; margin-inline:auto; border-radius:20px 20px 0 0; }
 }
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; }
@@ -776,118 +773,86 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
   </form>
 </div>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <defs>
-    <linearGradient id="tg-blue" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7FD4FF" stop-opacity=".96"/>
-      <stop offset=".45" stop-color="#2AABEE" stop-opacity=".84"/>
-      <stop offset="1" stop-color="#229ED9" stop-opacity=".74"/>
-    </linearGradient>
-    <linearGradient id="tg-sky" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#A9E4FF" stop-opacity=".96"/>
-      <stop offset=".5" stop-color="#54C4FF" stop-opacity=".82"/>
-      <stop offset="1" stop-color="#2AABEE" stop-opacity=".72"/>
-    </linearGradient>
-    <linearGradient id="tg-shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="gg-teal" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7FD4FF" stop-opacity=".94"/>
-      <stop offset=".55" stop-color="#2AABEE" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#229ED9" stop-opacity=".58"/>
-    </linearGradient>
-    <linearGradient id="gg-sky" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#A9E4FF" stop-opacity=".94"/>
-      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#229ED9" stop-opacity=".58"/>
-    </linearGradient>
-    <linearGradient id="gg-coral" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFD1B8" stop-opacity=".94"/>
-      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#2AABEE" stop-opacity=".58"/>
-    </linearGradient>
-    <linearGradient id="gg-violet" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#BFEAFF" stop-opacity=".94"/>
-      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#1E8BC9" stop-opacity=".58"/>
-    </linearGradient>
-    <linearGradient id="hl-white" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-
-  <!-- section icons: rounded blue glass tiles -->
+  <!-- Pickle-style SF-Symbols monoline icons (1.85 stroke, round caps) -->
   <symbol id="gi-settings" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm0 1.7a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z" fill="#fff" fill-rule="evenodd"/>
-    <path d="M12 5.5v1.5M12 17v1.5M5.5 12H7M17 12h1.5M7.4 7.4l1 1M15.6 15.6l1 1M16.6 7.4l-1 1M8.4 15.6l-1 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="6.3"/>
+      <circle cx="12" cy="12" r="2.45"/>
+      <path d="M12 2.7v2.7M12 18.6v2.7M2.7 12h2.7M18.6 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/>
+    </g>
   </symbol>
   <symbol id="gi-plus" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M12 7.6v8.8M7.6 12h8.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 8.2v7.6M8.2 12h7.6"/>
+    </g>
   </symbol>
   <symbol id="gi-download" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M12 6.6v7.2M8.8 10.8L12 14l3.2-3.2M7 17.2h10" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5v7.4M9 12l3 3 3-3"/>
+    </g>
   </symbol>
   <symbol id="gi-spark" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M11.7 5.8l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5 1.5-3.8z" fill="#fff" fill-opacity=".95"/>
-    <path d="M16.9 14.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" fill="#fff" fill-opacity=".85"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.5 4.6l1.65 4.25L16.4 10.5l-4.25 1.65L10.5 16.4l-1.65-4.25L4.6 10.5l4.25-1.65L10.5 4.6Z"/>
+      <path d="M17.4 14.2l.65 1.65 1.65.65-1.65.65-.65 1.65-.65-1.65-1.65-.65 1.65-.65.65-1.65Z"/>
+    </g>
   </symbol>
   <symbol id="gi-chart" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M8 16.4V12M12 16.4V7.6M16 16.4v-6.4" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 18.5h15"/>
+      <path d="M7 18.5v-5.6M12 18.5V5.8M17 18.5v-8.6"/>
+    </g>
   </symbol>
   <symbol id="gi-box" viewBox="0 0 24 24">
-    <path d="M12 2.9l8 4.2v9.8l-8 4.2-8-4.2V7.1l8-4.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M4.2 7.2L12 11.4l7.8-4.2M12 11.4v9.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
-    <path d="M6.7 5.1c.7-.5 1.6-.5 2.4-.1l2.7 1.4c-1.7.2-2.9 1.1-3.6 2.6-.2.4-.7.5-1.1.3-.4-.2-.6-.7-.4-1.1.3-.7.1-1.4 0-2.1.1-.4 0-.8 0-1z" fill="url(#tg-shine)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2l8 4.4v9.8L12 21.8l-8-4.4V7.6l8-4.4Z"/>
+      <path d="M4.2 7.8L12 12.2l7.8-4.4M12 12.2v9.4"/>
+    </g>
   </symbol>
   <symbol id="gi-package" viewBox="0 0 24 24">
-    <rect x="3.2" y="7.4" width="17.6" height="13" rx="4" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M8.2 7.4V6a3.8 3.8 0 0 1 7.6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M8.6 13.2h6.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M6.4 9c.6-.6 1.4-.8 2.3-.6l2.5.5c-1.5.5-2.3 1.5-2.6 3-.1.4-.5.6-.9.5-.4-.1-.6-.5-.5-.9.1-.8.2-1.7-.8-2.5z" fill="url(#tg-shine)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.8 8.2h10.4a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H6.8a2.2 2.2 0 0 1-2.2-2.2v-7.4a2.2 2.2 0 0 1 2.2-2.2Z"/>
+      <path d="M9 8.2V6.6a3 3 0 0 1 6 0v1.6"/>
+    </g>
   </symbol>
   <symbol id="gi-sliders" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M7 8.4h5.6M16 8.4h1M7 12h1.4M12 12h5M7 15.6h6.4M17 15.6h0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="15" cy="8.4" r="1.7" fill="#fff"/>
-    <circle cx="10.2" cy="12" r="1.7" fill="#fff"/>
-    <circle cx="15.9" cy="15.6" r="1.7" fill="#fff"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7.5h6M14 7.5h6M4 12h10M18 12h2M4 16.5h3M11 16.5h9"/>
+      <circle cx="12" cy="7.5" r="2"/>
+      <circle cx="16" cy="12" r="2"/>
+      <circle cx="9" cy="16.5" r="2"/>
+    </g>
   </symbol>
   <symbol id="gi-card" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <rect x="6.4" y="8" width="11.2" height="8" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/>
-    <path d="M6.6 11.1h10.8" stroke="#fff" stroke-width="1.6"/>
-    <circle cx="15.1" cy="13.6" r="1" fill="#fff"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="3.2"/>
+      <path d="M3.8 10h16.4M7.2 14.8h4.4"/>
+    </g>
   </symbol>
   <symbol id="gi-doc" viewBox="0 0 24 24">
-    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-    <rect x="8" y="6" width="8" height="12" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/>
-    <path d="M10.2 9.4h3.6M10.2 12h3.6M10.2 14.6h2.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 3.5h6.5L18.5 8.5V18a2.2 2.2 0 0 1-2.2 2.2H7A2.2 2.2 0 0 1 4.8 18V5.7A2.2 2.2 0 0 1 7 3.5Z"/>
+      <path d="M13.5 3.5v5h5M8.5 12h6M8.5 15.5h4.5"/>
+    </g>
   </symbol>
 
-  <!-- small line glyphs used by the script -->
+  <!-- small monoline glyphs used by the script -->
   <symbol id="glyph-chevron-down" viewBox="0 0 24 24">
-    <path d="M6.5 9.5l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.5 9.5l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="glyph-plus" viewBox="0 0 24 24">
-    <path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
   </symbol>
   <symbol id="glyph-x" viewBox="0 0 24 24">
-    <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
   </symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24">
-    <path d="M5.5 7.5h13M9.5 7.5V5.6c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v1.9M7.2 7.5l.8 10.4c.1.9.8 1.6 1.7 1.6h4.6c.9 0 1.6-.7 1.7-1.6l.8-10.4M10.2 11v5.2M13.8 11v5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.5 7.5h13M9.5 7.5V5.6c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v1.9M7.2 7.5l.8 10.4c.1.9.8 1.6 1.7 1.6h4.6c.9 0 1.6-.7 1.7-1.6l.8-10.4M10.2 11v5.2M13.8 11v5.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="glyph-pencil" viewBox="0 0 24 24">
-    <path d="M5 19l1-4.2L16.6 4.2a1.6 1.6 0 0 1 2.2 0l1 1a1.6 1.6 0 0 1 0 2.2L9.2 18 5 19zM14.8 6l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 19l1-4.2L16.6 4.2a1.6 1.6 0 0 1 2.2 0l1 1a1.6 1.6 0 0 1 0 2.2L9.2 18 5 19zM14.8 6l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 </svg>
 
@@ -1388,37 +1353,25 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
 <nav class="tabbar" role="tablist" aria-label="بخش‌ها">
   <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
   <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="4" y="2.6" width="16" height="18.8" rx="5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
-      <path class="ti-shine" d="M6.6 5.4c.5-.8 1.3-1.3 2.2-1.3h2.6c-1.6.8-2.5 2.2-2.7 4-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1.2-.8.1-1.5-.3-2.3z" fill="url(#tg-shine)"/>
-      <rect x="7.4" y="5.8" width="9.2" height="3.6" rx="1.6" fill="#fff" fill-opacity=".92"/>
-      <circle class="ti-dot" style="--d:0s" cx="8.8" cy="13.4" r="1.25" fill="#fff"/>
-      <circle class="ti-dot" style="--d:.18s" cx="12" cy="13.4" r="1.25" fill="#fff"/>
-      <circle class="ti-dot" style="--d:.36s" cx="15.2" cy="13.4" r="1.25" fill="#fff"/>
-      <circle class="ti-dot" style="--d:.54s" cx="8.8" cy="16.9" r="1.25" fill="#fff"/>
-      <circle class="ti-dot" style="--d:.72s" cx="12" cy="16.9" r="1.25" fill="#fff"/>
-      <circle class="ti-dot" style="--d:.9s" cx="15.2" cy="16.9" r="1.25" fill="#fff"/>
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect class="icon-main" x="5" y="3" width="14" height="18" rx="3.6"/>
+      <path d="M8.5 6.8h7"/>
+      <path d="M8.5 11.6h.01M12 11.6h.01M15.5 11.6h.01M8.5 15.6h.01M12 15.6h.01M15.5 15.6h.01"/>
     </svg>
     <span>حساب‌گر</span>
   </button>
   <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 5.2C5 3.7 6.2 2.5 7.7 2.5h8.6C17.8 2.5 19 3.7 19 5.2v13.6c0 1.5-1.2 2.7-2.7 2.7H7.7C6.2 21.5 5 20.3 5 18.8V5.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <path class="ti-shine" d="M6.8 5.2c.4-.8 1.2-1.4 2.2-1.4h2.7c-1.7.9-2.6 2.4-2.8 4.2-.1.5-.6.8-1.1.8-.5-.1-.8-.6-.7-1.1.2-.9.1-1.7-.3-2.5z" fill="url(#tg-shine)"/>
-      <path d="M8.6 4.6v15.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
-      <rect class="ti-line" style="--d:0s" x="10.8" y="7.4" width="5.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
-      <rect class="ti-line" style="--d:.35s" x="10.8" y="10.9" width="5.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
-      <rect class="ti-line" style="--d:.7s" x="10.8" y="14.4" width="3.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <rect class="icon-main" x="5" y="3" width="14" height="18" rx="3.6"/>
+      <path d="M9 3v18"/>
+      <path d="M12 7.8h4M12 11.4h3"/>
     </svg>
     <span>برنامه و دفتر</span>
   </button>
   <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6.2 4.2c0-1.1.9-2 2-2h7.6c1.1 0 2 .9 2 2v16.2l-2.3-1.5-2.3 1.5-2.3-1.5-2.3 1.5-2.4-1.5V4.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <path class="ti-shine" d="M7 4.6c.4-.8 1.2-1.3 2.1-1.3h2.5c-1.8.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.1-.8-.7-.7-1.2.2-.9.2-1.8.2-2.7z" fill="url(#tg-shine)"/>
-      <rect class="ti-line" style="--d:0s" x="9.1" y="7.4" width="5.8" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
-      <rect class="ti-line" style="--d:.35s" x="9.1" y="10.6" width="5.8" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
-      <rect class="ti-line" style="--d:.7s" x="9.1" y="13.8" width="3.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path class="icon-main" d="M8.2 2.5h7.6a2 2 0 0 1 2 2v16.7l-2.5-1.6-2.5 1.6-2.5-1.6-2.5 1.6-1.8-1.6V4.5a2 2 0 0 1 2-2Z"/>
+      <path d="M8.8 7.5h6.4M8.8 11h6.4M8.8 14.5h3.6"/>
     </svg>
     <span>فاکتور</span>
   </button>
@@ -3826,8 +3779,10 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
       if (!btn || !btn.getBoundingClientRect) return;
       const br = bar.getBoundingClientRect(), tr = btn.getBoundingClientRect();
       if (!(tr.width > 0)) return;
+      const bl = bar.clientLeft || 0;
+      const left = Math.round((tr.left - br.left - bl) * 100) / 100;
       pill.style.width = tr.width + 'px';
-      pill.style.transform = 'translateX(' + Math.round(tr.left - br.left) + 'px)';
+      pill.style.transform = 'translate3d(' + left + 'px,0,0)';
     } catch (e) {}
   }
   function applyTab() {
@@ -3887,10 +3842,11 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
       b.addEventListener('click', () => setTab(b.dataset.tab));
     });
 
-    /* ---- bottom tab bar: iOS-style slide-to-select (no need to lift the finger) ---- */
+    /* ---- bottom tab bar: liquid-glass slide-to-select, pill follows the finger ---- */
     (function () {
       const bar = document.querySelector('.tabbar');
-      if (!bar) return;
+      const pill = $('tabPill');
+      if (!bar || !pill) return;
       const tabs = Array.from(bar.querySelectorAll('.tab'));
       if (!tabs.length) return;
 
@@ -3905,7 +3861,6 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
             if (y === undefined || y === null || (y >= r.top - 12 && y <= r.bottom + 12)) return tabs[i];
           }
         }
-        // finger drifted a bit above the bar: still pick by horizontal position
         if (y !== undefined && y !== null && bar.getBoundingClientRect) {
           const br = bar.getBoundingClientRect();
           if (br.height > 0 && Math.abs(y - (br.top + br.height / 2)) < 90) {
@@ -3918,37 +3873,113 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
         return null;
       }
 
+      function tabNearX(x) {
+        let best = null, bestDist = Infinity;
+        for (let i = 0; i < tabs.length; i++) {
+          const r = tabs[i].getBoundingClientRect ? tabs[i].getBoundingClientRect() : null;
+          if (!r || !(r.width > 0)) continue;
+          const d = Math.abs(x - (r.left + r.width / 2));
+          if (d < bestDist) { bestDist = d; best = tabs[i]; }
+        }
+        return best;
+      }
+
+      function setDragTarget(t) {
+        tabs.forEach(function (b) {
+          if (b === t) b.setAttribute('data-drag-target', 'true');
+          else b.removeAttribute('data-drag-target');
+        });
+      }
+      function clearDragTarget() {
+        tabs.forEach(function (b) { b.removeAttribute('data-drag-target'); });
+      }
+
       let sliding = false;
       let activeId = null;
-      let lastTab = null;
+      let grabOffset = 0;
+      let barLeft = 0;
+      let minLeft = 0, maxLeft = 0;
+      let startX = 0;
+      let suppressClick = false;
+      let suppressTimer = 0;
 
-      function selectAt(x, y) {
-        const t = tabFromPoint(x, y);
-        if (!t || t === lastTab) return;
-        lastTab = t;
-        if (t.dataset.tab !== state.tab) setTab(t.dataset.tab);
-        else syncTabPill();
-        try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(4); } catch (e) {}
-      }
       function startSlide(x, y, id) {
         sliding = true;
         activeId = id;
-        lastTab = null;
+        startX = x;
         bar.classList.add('dragging');
-        selectAt(x, y);
+
+        const br = bar.getBoundingClientRect();
+        const bl = bar.clientLeft || 0;
+        barLeft = br.left + bl;
+        const pressed = tabFromPoint(x, y) || tabNearX(x);
+        const pr = pressed && pressed.getBoundingClientRect ? pressed.getBoundingClientRect() : null;
+        const pillRect = pill.getBoundingClientRect ? pill.getBoundingClientRect() : null;
+        const width = (pr && pr.width > 0) ? pr.width : (pillRect && pillRect.width > 0 ? pillRect.width : 0);
+        let startLeft = (pr && pr.width > 0) ? (pr.left - barLeft)
+          : (pillRect ? (pillRect.left - barLeft) : 0);
+
+        let lo = Infinity, hi = -Infinity;
+        tabs.forEach(function (t) {
+          const r = t.getBoundingClientRect ? t.getBoundingClientRect() : null;
+          if (r && r.width > 0) {
+            lo = Math.min(lo, r.left - barLeft);
+            hi = Math.max(hi, r.right - barLeft);
+          }
+        });
+        if (!isFinite(lo)) lo = startLeft;
+        if (!isFinite(hi)) hi = startLeft + width;
+        minLeft = lo;
+        maxLeft = Math.max(lo, hi - width);
+        startLeft = Math.max(minLeft, Math.min(maxLeft, startLeft));
+
+        if (width > 0) pill.style.width = width + 'px';
+        pill.style.transform = 'translate3d(' + (Math.round(startLeft * 100) / 100) + 'px,0,0)';
+        grabOffset = x - barLeft - startLeft;
+        setDragTarget(pressed);
       }
+
       function moveSlide(x, y, id) {
         if (!sliding) return;
         if (activeId !== null && id !== null && id !== activeId) return;
-        selectAt(x, y);
+        const left = Math.max(minLeft, Math.min(maxLeft, x - barLeft - grabOffset));
+        pill.style.transform = 'translate3d(' + (Math.round(left * 100) / 100) + 'px,0,0)';
+        const near = tabFromPoint(x, y) || tabNearX(x);
+        setDragTarget(near);
       }
-      function endSlide() {
+
+      function endSlide(x, y, cancelled) {
         if (!sliding) return;
         sliding = false;
         activeId = null;
         bar.classList.remove('dragging');
-        syncTabPill();
+        let dest = null;
+        if (!cancelled && typeof x === 'number' && typeof y === 'number') {
+          dest = tabFromPoint(x, y) || tabNearX(x);
+        }
+        if (!dest) dest = bar.querySelector('.tab[aria-selected="true"]');
+        clearDragTarget();
+        if (!cancelled) {
+          suppressClick = true;
+          try {
+            clearTimeout(suppressTimer);
+            suppressTimer = setTimeout(function () { suppressClick = false; }, 450);
+          } catch (e) {}
+        }
+        if (dest && dest.dataset.tab !== state.tab) {
+          setTab(dest.dataset.tab);
+          try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(4); } catch (e) {}
+        } else {
+          syncTabPill();
+        }
       }
+
+      bar.addEventListener('click', function (e) {
+        if (!suppressClick) return;
+        suppressClick = false;
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+      }, true);
 
       if (typeof PointerEvent !== 'undefined') {
         bar.addEventListener('pointerdown', function (e) {
@@ -3961,9 +3992,15 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
           moveSlide(e.clientX, e.clientY, e.pointerId);
           if (e.cancelable) e.preventDefault();
         });
-        bar.addEventListener('pointerup', endSlide);
-        bar.addEventListener('pointercancel', endSlide);
-        bar.addEventListener('lostpointercapture', endSlide);
+        bar.addEventListener('pointerup', function (e) {
+          endSlide(e.clientX, e.clientY, false);
+        });
+        bar.addEventListener('pointercancel', function (e) {
+          endSlide(e.clientX, e.clientY, true);
+        });
+        bar.addEventListener('lostpointercapture', function () {
+          if (sliding) endSlide(null, null, true);
+        });
       } else {
         bar.addEventListener('touchstart', function (e) {
           const t = e.touches && e.touches[0];
@@ -3974,8 +4011,14 @@ details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
           const t = e.touches && e.touches[0];
           if (t) { moveSlide(t.clientX, t.clientY, null); if (e.cancelable) e.preventDefault(); }
         }, { passive: false });
-        bar.addEventListener('touchend', endSlide, { passive: true });
-        bar.addEventListener('touchcancel', endSlide, { passive: true });
+        bar.addEventListener('touchend', function (e) {
+          const t = e.changedTouches && e.changedTouches[0];
+          endSlide(t ? t.clientX : null, t ? t.clientY : null, false);
+        }, { passive: true });
+        bar.addEventListener('touchcancel', function (e) {
+          const t = e.changedTouches && e.changedTouches[0];
+          endSlide(t ? t.clientX : null, t ? t.clientY : null, true);
+        }, { passive: true });
       }
     })();
 

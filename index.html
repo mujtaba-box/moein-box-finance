@@ -1,0 +1,3818 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="تولیدی معین">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<title>مالی جعبه‌های لیزری</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F3F4F6;
+  --text:#111214;
+  --quiet:#6B7078;
+  --key:#000000;
+  --on-key:#FFFFFF;
+  --green:#1B7F4B;
+  --red:#C0392B;
+  --on-red:#FFFFFF;
+  --amber:#9A6700;
+  --gray-dot:#7C828C;
+  --c-laser:#FFFFFF;
+  --c-mat:#8FD3FF;
+  --c-asm:#FFD27A;
+  --c-extras:#FFA8C5;
+  --c-worker:#C9B6FF;
+  --c-rentelec:#7CE0A3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7;
+    --quiet:#B6BAC4;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --green:#4ADE80;
+    --red:#F87171;
+    --on-red:#111214;
+    --amber:#FBBF24;
+    --gray-dot:#9AA0A8;
+  }
+}
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; background:var(--ground); }
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard, -apple-system, "SF Pro Text", "SF Arabic", system-ui, sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-tap-highlight-color:transparent;
+  overflow-wrap:break-word;
+}
+button, input, select{ font:inherit; color:inherit; }
+button{ border:0; background:none; padding:0; cursor:pointer; }
+h1, h2, p{ margin:0; }
+[hidden]{ display:none !important; }
+.glyph{ width:20px; height:20px; flex:none; }
+.dot{ width:8px; height:8px; border-radius:50%; flex:none; display:inline-block; }
+.d-green{ background:var(--green); }
+.d-red{ background:var(--red); }
+.d-amber{ background:var(--amber); }
+.d-gray{ background:var(--gray-dot); }
+
+.wrap{
+  max-width:560px;
+  margin:0 auto;
+  padding:0 16px calc(32px + env(safe-area-inset-bottom));
+}
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--ground);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  margin:0 -16px;
+}
+.top h1{ font-size:20px; font-weight:700; letter-spacing:-.01em; margin-bottom:10px; }
+.tabs{ display:flex; gap:4px; background:var(--card); border-radius:999px; padding:4px; }
+.tab{
+  flex:1 1 0; min-width:0; min-height:44px; border-radius:999px; padding:0 6px;
+  font-size:13.5px; font-weight:600; color:var(--quiet); white-space:nowrap;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .12s ease-out;
+}
+.tab[aria-selected="true"]{ background:var(--key); color:var(--on-key); }
+.tab:active{ transform:scale(.97); }
+
+.pane{ display:flex; flex-direction:column; gap:14px; }
+
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:16px;
+  min-width:0;
+}
+.card-label{ font-size:13px; color:var(--quiet); margin-bottom:8px; }
+
+/* hero result */
+.hero{
+  position:relative;
+  border-radius:20px;
+  padding:16px 16px 14px;
+  overflow:hidden;
+  color:#fff;
+  background:#14181F url(_platform/backdrops/j6.jpg) center / cover;
+}
+.hero-label{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; color:rgb(255 255 255 / .8); }
+.hero-model{ font-size:12.5px; color:rgb(255 255 255 / .74); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:55%; }
+.hero-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin-top:2px; }
+.hero-price b{ font-size:40px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+.hero-unit{ font-size:15px; font-weight:500; color:rgb(255 255 255 / .8); }
+.stack{
+  display:flex; gap:2px; height:10px; border-radius:999px; overflow:hidden;
+  background:rgb(255 255 255 / .22); margin:14px 0 12px;
+}
+.stack i{ display:block; flex:0 0 0%; min-width:0; height:100%; }
+.stack i:nth-child(1){ background:var(--c-laser); }
+.stack i:nth-child(2){ background:var(--c-mat); }
+.stack i:nth-child(3){ background:var(--c-extras); }
+.stack i:nth-child(4){ background:var(--c-worker); }
+.stack i:nth-child(5){ background:var(--c-rentelec); }
+.stack i:nth-child(6){ background:var(--c-asm); }
+.legend{ display:flex; flex-direction:column; gap:5px; }
+.leg{ display:flex; align-items:center; gap:6px; min-width:0; font-size:13px; color:rgb(255 255 255 / .8); }
+.leg .dot{ width:8px; height:8px; border-radius:50%; }
+.leg .dot.laser{ background:var(--c-laser); }
+.leg .dot.mat{ background:var(--c-mat); }
+.leg .dot.extras{ background:var(--c-extras); }
+.leg .dot.asm{ background:var(--c-asm); }
+.leg .dot.worker{ background:var(--c-worker); }
+.leg .dot.rentelec{ background:var(--c-rentelec); }
+.leg span{ white-space:nowrap; }
+.leg b{ margin-inline-start:auto; font-size:14px; font-weight:700; color:#fff; white-space:nowrap; }
+.leg .leg-pct{ font-size:12.5px; color:rgb(255 255 255 / .74); min-width:2.6em; text-align:left; }
+.hero-foot{ margin-top:10px; font-size:12.5px; color:rgb(255 255 255 / .74); }
+.hero-foot b{ color:#fff; font-weight:600; }
+.hero-note{ margin-top:4px; font-size:12.5px; color:rgb(255 255 255 / .86); }
+
+/* chips */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+.chips.scroll{ flex-wrap:nowrap; overflow-x:auto; padding:2px 0 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.chips.scroll::-webkit-scrollbar{ display:none; }
+.chips.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.chip{
+  min-height:44px; padding:0 14px; border-radius:999px;
+  background:var(--fill); color:var(--text);
+  font-size:14px; font-weight:500;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  white-space:nowrap; flex:none; min-width:0;
+  transition:transform .12s ease-out;
+}
+.chip[aria-pressed="true"]{ background:var(--key); color:var(--on-key); }
+.chip:active{ transform:scale(.97); }
+.chip.sm{ padding:0 12px; font-size:13.5px; }
+.chip.add{ color:var(--quiet); }
+.chip .glyph{ width:18px; height:18px; }
+.chip.danger{ background:var(--red); color:var(--on-red); }
+
+/* forms */
+.form-card{ display:flex; flex-direction:column; gap:14px; }
+.field{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-height:44px; }
+.field-label{ flex:1 1 auto; min-width:0; font-size:15px; }
+.field-label.fixed, .name-row .field-label, .amount-row .field-label, .date-row .field-label{ flex:0 0 auto; }
+.group{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.group-label{ font-size:13px; color:var(--quiet); }
+.hint{ font-size:12.5px; color:var(--quiet); line-height:1.6; }
+.box{
+  display:flex; align-items:center; gap:6px;
+  background:var(--fill); border-radius:12px;
+  padding:0 12px; height:44px; min-width:0; flex:0 1 auto;
+}
+.box input{
+  flex:0 1 auto; width:7em; min-width:0; height:100%;
+  border:0; outline:0; background:transparent; padding:0;
+  font-size:16px; font-weight:600; color:var(--text);
+  direction:ltr; text-align:right;
+}
+.box input::placeholder{ color:var(--quiet); opacity:1; }
+.box input[type="text"]{ direction:rtl; text-align:right; font-weight:500; }
+.box .suffix{ font-size:12.5px; color:var(--quiet); white-space:nowrap; flex:none; }
+.box:focus-within{ box-shadow:inset 0 0 0 2px var(--key); }
+.box.grow{ flex:1 1 auto; width:100%; }
+.box.grow input{ flex:1 1 auto; width:auto; }
+.box.big{ height:52px; }
+.box.big input{ font-size:22px; font-weight:700; }
+.box.invalid{ box-shadow:inset 0 0 0 2px var(--red); }
+.err{ color:var(--red); font-size:12.5px; margin-top:-6px; }
+.field-label small{ font-size:12px; font-weight:400; color:var(--quiet); }
+.fixed-total{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding-top:2px; }
+.fixed-total > span{ font-size:14px; color:var(--quiet); }
+.fixed-total b{ margin-inline-start:auto; font-size:18px; font-weight:700; white-space:nowrap; }
+.fixed-total b span{ font-size:12.5px; font-weight:500; color:var(--quiet); }
+
+.name-row{ display:flex; align-items:center; gap:8px; }
+.name-row .box input{ font-weight:600; }
+
+.iconbtn{
+  width:44px; height:44px; border-radius:12px; flex:none;
+  background:var(--fill); color:var(--quiet);
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:transform .12s ease-out;
+}
+.iconbtn:active{ transform:scale(.94); }
+.iconbtn.danger{ color:var(--red); }
+
+.confirm-bar{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:14px;
+}
+.confirm-bar span{ flex:1 1 120px; min-width:0; }
+
+.settings-card .set-toggle{
+  display:flex; align-items:center; gap:10px; width:100%;
+  min-height:44px; text-align:start; font-size:15px; font-weight:600;
+}
+.set-toggle .chev{ margin-inline-start:auto; color:var(--quiet); transition:transform .15s ease-out; }
+.set-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+#setBody{ display:flex; flex-direction:column; gap:14px; margin-top:12px; }
+.sub-title{ font-size:14px; font-weight:700; margin-top:2px; }
+
+.matblock{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+#matList{ display:flex; flex-direction:column; gap:20px; }
+.mat-head{ display:flex; align-items:center; gap:8px; min-width:0; }
+.mat-name{ font-size:15px; font-weight:700; }
+.name-input{
+  flex:1 1 auto; min-width:0; height:44px; border:0; outline:0;
+  border-radius:12px; background:var(--fill); padding:0 12px;
+  font-size:16px; font-weight:600; color:var(--text);
+}
+.name-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
+.dims-boxes{ display:flex; align-items:center; gap:6px; }
+.dims-boxes .box{ width:4.8em; padding:0 8px; }
+.dims-boxes .box input{ width:100%; }
+.dims-boxes .x{ color:var(--quiet); }
+
+.part-row{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.part-row + .part-row{ margin-top:12px; padding-top:12px; border-top:1px solid var(--fill); }
+.part-top{ display:flex; align-items:center; gap:8px; min-width:0; }
+.part-name{ flex:1 1 auto; min-width:0; font-size:14px; font-weight:600; }
+.part-fields{ display:flex; align-items:center; gap:8px; min-width:0; }
+.part-fields .box{ flex:0 0 auto; }
+.part-fields .box input{ width:4.5em; }
+.part-fields .sel.part-mat{ flex:1 1 auto; min-width:0; }
+.part-fields.laser .box{ flex:1 1 auto; }
+.part-fields.laser .box input{ flex:1 1 auto; width:4em; }
+.part-share{ font-size:12.5px; color:var(--quiet); line-height:1.6; min-width:0; }
+.part-share b{ color:var(--text); font-weight:600; }
+#partsList{ margin-top:10px; }
+.add-part{ margin-top:10px; }
+#extrasList{ display:flex; flex-direction:column; gap:12px; }
+.extra-row{ display:flex; flex-direction:column; gap:10px; min-width:0; padding-top:12px; border-top:1px solid var(--fill); }
+.extra-head{ display:flex; align-items:center; gap:8px; min-width:0; }
+.extra-head .name-input{ flex:1 1 auto; }
+.extra-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px 10px; min-width:0; }
+.extra-grid .field{ flex-direction:column; align-items:stretch; gap:4px; min-height:0; }
+.extra-grid .field-label{ flex:0 0 auto; font-size:12.5px; color:var(--quiet); }
+.extra-grid .box{ width:100%; }
+.extra-grid .box input{ flex:1 1 auto; width:100%; }
+.extra-share{ font-size:12.5px; color:var(--quiet); }
+.extra-share b{ color:var(--text); font-weight:600; }
+
+.btn{
+  min-height:48px; border-radius:12px; padding:0 16px;
+  font-size:15px; font-weight:600; text-decoration:none;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:transform .12s ease-out;
+}
+.btn:active{ transform:scale(.97); }
+.btn.primary{ background:var(--key); color:var(--on-key); }
+.btn.ghost{ background:var(--fill); color:var(--text); }
+.btn .glyph{ width:18px; height:18px; }
+.prompt-link{ margin-top:2px; }
+
+/* ledger */
+.sum-card{ display:flex; flex-direction:column; gap:2px; }
+.sum-label{ font-size:13px; color:var(--quiet); display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.sum-label .scope{ color:var(--quiet); }
+.sum-big{ display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+.sum-big b{ font-size:36px; font-weight:800; line-height:1.1; letter-spacing:-.02em; }
+.sum-big b.neg{ color:var(--red); }
+.sum-big .unit{ font-size:14px; color:var(--quiet); }
+.sum-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:12px; }
+.sum-item{ display:flex; align-items:center; gap:6px; min-width:0; font-size:13px; color:var(--quiet); }
+.sum-item b{ margin-inline-start:auto; font-size:15px; font-weight:600; color:var(--text); white-space:nowrap; }
+
+.form-title{ font-size:15px; font-weight:700; }
+.type-chips .chip{ justify-content:flex-start; padding:0 10px; font-size:13px; gap:5px; }
+
+.date-row{ display:flex; align-items:center; gap:10px; }
+
+.sel{ position:relative; min-width:0; }
+.sel select{
+  appearance:none; -webkit-appearance:none;
+  width:100%; height:44px; border:0; outline:0; border-radius:12px;
+  background:var(--fill); color:var(--text);
+  font-size:14px; font-weight:600;
+  padding-inline:8px 26px;
+}
+.sel select:focus{ box-shadow:inset 0 0 0 2px var(--key); }
+.sel .chev{
+  position:absolute; inset-inline-end:8px; top:50%; transform:translateY(-50%);
+  width:16px; height:16px; color:var(--quiet); pointer-events:none;
+}
+.sel.day{ flex:0 0 66px; }
+.sel.mon{ flex:1 1 auto; }
+.sel.year{ flex:0 0 82px; }
+.date-selects{ display:flex; gap:6px; flex:1 1 auto; min-width:0; }
+
+.form-actions{ display:flex; gap:8px; }
+.form-actions .btn{ flex:1 1 auto; }
+.form-actions .btn.ghost{ flex:0 0 auto; }
+
+.list-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:4px 4px 0; }
+.list-title{ font-size:15px; font-weight:700; }
+.list-card{ padding:6px 16px 8px; }
+.txlist{ list-style:none; margin:0; padding:0; }
+.tx{ display:flex; align-items:flex-start; gap:10px; padding:10px 0; }
+.tx-info{ flex:1 1 auto; min-width:0; }
+.tx-title{ font-size:15px; font-weight:500; overflow-wrap:anywhere; }
+.tx-meta{ display:flex; align-items:center; gap:5px; margin-top:2px; font-size:12.5px; color:var(--quiet); flex-wrap:wrap; }
+.tx-side{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none; }
+.tx-amt{ font-size:15.5px; font-weight:700; white-space:nowrap; }
+.tx-amt.in{ color:var(--green); }
+.tx-amt.out{ color:var(--red); }
+.tx-btns{ display:flex; gap:6px; }
+.tx-confirm{ display:flex; gap:6px; flex:none; }
+.empty{ padding:10px 0 6px; display:flex; flex-direction:column; gap:4px; }
+.empty-title{ font-size:15px; font-weight:500; }
+
+@media (min-width:780px){
+  .wrap{ max-width:920px; }
+  #pane-calc{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"hero models" "hero fixed" "hero form" "hero settings" "hero link";
+    gap:16px; align-items:start;
+  }
+  #pane-calc > .hero{ grid-area:hero; }
+  #pane-calc > .models-card{ grid-area:models; }
+  #pane-calc > .fixed-card{ grid-area:fixed; }
+  #pane-calc > .calc-form{ grid-area:form; }
+  #pane-calc > .settings-card{ grid-area:settings; }
+  #pane-calc > .prompt-link{ grid-area:link; }
+  #pane-ledger{ max-width:620px; width:100%; margin-inline:auto; }
+}
+#txFormCard, .calc-form{ scroll-margin-top:calc(100px + env(safe-area-inset-top)); }
+
+/* monthly production plan */
+.plan-card{ display:flex; flex-direction:column; gap:12px; }
+.plan-head{ display:flex; flex-direction:column; gap:4px; }
+.plan-title{ font-size:17px; font-weight:800; letter-spacing:-.01em; }
+#planModels{ display:flex; flex-direction:column; gap:12px; }
+.plan-model{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.plan-model + .plan-model{ padding-top:12px; border-top:1px solid var(--fill); }
+.plan-model-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 8px; flex-wrap:wrap; }
+.plan-model-name{ font-size:15px; font-weight:700; }
+.plan-model-meta{ font-size:12px; color:var(--quiet); }
+.plan-model-fields{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.plan-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.plan-field-label{ font-size:12.5px; color:var(--quiet); }
+.plan-field .box{ width:100%; }
+.plan-field .box input{ flex:1 1 auto; width:100%; }
+.plan-set-toggle{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; text-align:start; font-size:15px; font-weight:600; padding-top:12px; border-top:1px solid var(--fill); }
+.plan-set-toggle .chev{ margin-inline-start:auto; color:var(--quiet); transition:transform .15s ease-out; }
+.plan-set-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+#planSetBody{ display:flex; flex-direction:column; gap:12px; }
+.plan-results{ display:flex; flex-direction:column; gap:16px; padding-top:12px; border-top:1px solid var(--fill); }
+.plan-hero{ background:var(--key); color:var(--on-key); border-radius:16px; padding:14px 14px 12px; }
+.plan-hero-label{ font-size:12.5px; opacity:.8; }
+.plan-hero-row{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:2px; }
+.plan-hero-row b{ font-size:30px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+.plan-hero-row span{ font-size:13px; opacity:.8; }
+.plan-hero-sub{ font-size:12.5px; opacity:.8; margin-top:2px; }
+.plan-block{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.plan-block-title{ font-size:14px; font-weight:700; margin-bottom:2px; }
+.plan-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.plan-item{ display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px solid var(--fill); }
+.plan-item:first-child{ border-top:0; padding-top:2px; }
+.plan-item-main{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0; }
+.plan-item-name{ font-size:14px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
+.plan-item-amt{ font-size:14px; font-weight:700; white-space:nowrap; flex:none; }
+.plan-item-sub{ font-size:12.5px; color:var(--quiet); line-height:1.6; }
+.plan-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:6px 0; font-size:14px; }
+.plan-row span{ color:var(--quiet); min-width:0; }
+.plan-row b{ font-weight:700; white-space:nowrap; }
+.plan-row.total{ border-top:1px solid var(--fill); margin-top:2px; padding-top:10px; }
+.plan-row.total span{ color:var(--text); font-weight:700; font-size:15px; }
+.plan-row.total b{ font-size:17px; font-weight:800; }
+.plan-note{ font-size:12.5px; color:var(--quiet); line-height:1.7; }
+.plan-empty{ font-size:13px; color:var(--quiet); line-height:1.7; }
+.plan-post{ display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--fill); }
+.chip.key{ background:var(--key); color:var(--on-key); }
+
+/* invoice tab */
+.tabs{ min-width:0; }
+.tab{ padding-inline:4px; font-size:clamp(11.5px, 3.45vw, 13.5px); }
+.inv-shop-body{ display:flex; flex-direction:column; gap:14px; margin-top:12px; }
+.inv-logo-row{ display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+.inv-logo-box{
+  width:96px; height:96px; flex:none; border-radius:16px; background:var(--fill);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  padding:6px; text-align:center;
+}
+.inv-logo-box img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
+.inv-logo-box .hint{ font-size:11.5px; line-height:1.4; }
+.inv-logo-actions{ display:flex; flex-direction:column; gap:8px; flex:1 1 140px; min-width:0; }
+.inv-upload{ position:relative; overflow:hidden; cursor:pointer; }
+.inv-upload input{ position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.inv-upload span{ pointer-events:none; }
+.inv-field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.inv-field-label{ font-size:12.5px; color:var(--quiet); }
+.inv-field .box{ width:100%; }
+.inv-field .box input{ flex:1 1 auto; width:100%; }
+.inv-field .date-selects{ width:100%; }
+.box input.ltr-input{ direction:ltr; text-align:right; }
+.inv-item{ display:flex; flex-direction:column; gap:8px; min-width:0; }
+.inv-item + .inv-item{ padding-top:12px; border-top:1px solid var(--fill); }
+.inv-item-head{ display:flex; align-items:center; gap:8px; }
+.inv-item-num{ flex:1 1 auto; font-size:13px; color:var(--quiet); }
+.inv-item-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:8px; }
+.inv-mini{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.inv-mini-label{ font-size:12.5px; color:var(--quiet); }
+.inv-mini .box{ width:100%; }
+.inv-mini .box input{ flex:1 1 auto; width:100%; }
+.inv-item-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:13px; color:var(--quiet); }
+.inv-item-foot b{ font-size:14px; font-weight:700; color:var(--text); white-space:nowrap; }
+.inv-note-input{
+  width:100%; min-height:72px; resize:vertical; border:0; outline:0; border-radius:12px;
+  background:var(--fill); color:var(--text); padding:10px 12px; font:inherit; font-size:15px; line-height:1.6;
+}
+.inv-note-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
+.inv-preview{
+  background:#FFFFFF; color:#16181D; border-radius:14px; padding:16px 10px 14px;
+  font-size:12px; line-height:1.7; box-shadow:0 0 0 1px rgb(0 0 0 / .06);
+  overflow-wrap:anywhere;
+}
+.pv-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:2px solid #E6E9EE; }
+.pv-brand{ display:flex; align-items:flex-start; gap:10px; min-width:0; }
+.pv-logo{ width:52px; height:52px; object-fit:contain; flex:none; border-radius:8px; }
+.pv-brand-text{ min-width:0; }
+.pv-shop{ font-size:15px; font-weight:800; line-height:1.4; }
+.pv-sub{ font-size:11px; color:#5B6169; line-height:1.6; }
+.pv-doc{ text-align:left; flex:none; }
+.pv-doc-title{ font-size:14px; font-weight:800; }
+.pv-meta{ font-size:11px; color:#5B6169; white-space:nowrap; }
+.pv-meta b{ color:#16181D; }
+.pv-customer{ display:flex; flex-wrap:wrap; gap:4px 16px; padding:10px 0; font-size:12px; }
+.pv-customer span{ color:#5B6169; }
+.pv-table{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:2px; font-size:11px; }
+.pv-table th{ background:#EEF1F5; color:#3A3F47; font-size:11px; font-weight:700; padding:6px 4px; text-align:right; border-bottom:1px solid #D9DEE5; }
+.pv-table td{ padding:7px 4px; border-bottom:1px solid #EAEDF1; vertical-align:top; text-align:right; }
+.pv-table th:first-child{ width:9%; }
+.pv-table th:nth-child(3){ width:11%; }
+.pv-table th:nth-child(4){ width:23%; }
+.pv-table th:nth-child(5){ width:27%; }
+.pv-c{ text-align:center !important; }
+.pv-num{ text-align:right !important; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pv-empty-row td{ text-align:center !important; color:#7A8088; padding:14px 6px; }
+.pv-totals{ display:flex; flex-direction:column; gap:4px; margin-top:12px; margin-inline-end:auto; width:min(100%, 270px); }
+.pv-total-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12px; padding:4px 0; }
+.pv-total-row span{ color:#5B6169; }
+.pv-total-row b{ white-space:nowrap; }
+.pv-total-row.pv-pay{ background:#14181F; color:#FFFFFF; border-radius:10px; padding:9px 10px; margin-top:4px; font-size:12.5px; }
+.pv-total-row.pv-pay span{ color:rgb(255 255 255 / .82); }
+.pv-total-row.pv-pay b{ font-weight:800; }
+.pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
+.pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
+
+/* ===== web app lock screen ===== */
+.lock{
+  position:fixed; inset:0; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--ground);
+  padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+}
+.lock-card{
+  width:100%; max-width:360px;
+  background:var(--card); border-radius:24px;
+  padding:28px 22px 22px;
+  display:flex; flex-direction:column; gap:14px;
+  box-shadow:0 12px 40px rgb(0 0 0 / .10);
+}
+.lock-logo{ width:68px; height:68px; margin:0 auto 2px; display:block; }
+.lock-title{ font-size:18px; font-weight:800; text-align:center; letter-spacing:-.01em; }
+.lock-sub{ font-size:13.5px; color:var(--quiet); text-align:center; margin-top:-8px; }
+.lock-field{ display:flex; flex-direction:column; gap:6px; }
+.lock-label{ font-size:13px; color:var(--quiet); }
+.lock-input{
+  width:100%; min-height:50px; border-radius:14px; border:1px solid rgb(128 128 128 / .30);
+  background:var(--fill); padding:0 14px; font-size:17px; outline:none;
+}
+.lock-input:focus{ border-color:var(--text); box-shadow:0 0 0 3px rgb(128 128 128 / .20); }
+.lock-err{ font-size:13px; color:var(--red); }
+.lock-remember{
+  display:flex; align-items:center; gap:10px; min-height:44px;
+  font-size:13.5px; color:var(--text); cursor:pointer;
+}
+.lock-remember input{ width:20px; height:20px; margin:0; accent-color:var(--key); }
+.lock-btn{
+  min-height:50px; border-radius:14px; background:var(--key); color:var(--on-key);
+  font-size:15px; font-weight:700; transition:transform .12s ease-out, opacity .15s;
+}
+.lock-btn:active{ transform:scale(.98); }
+.lock-btn[disabled]{ opacity:.6; }
+.lock-card.shake{ animation:lock-shake .3s ease-in-out; }
+@keyframes lock-shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+</style>
+</head>
+<body>
+<!-- ===== lock screen ===== -->
+<div id="lockScreen" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <form id="lockForm" class="lock-card" autocomplete="off" novalidate>
+    <svg class="lock-logo" viewBox="0 0 180 180" aria-hidden="true">
+      <rect x="0" y="0" width="180" height="180" rx="40" fill="#14181F"/>
+      <polygon points="90,32 142,62 90,92 38,62" fill="#FFD27A"/>
+      <polygon points="38,62 90,92 90,148 38,118" fill="#2B3445"/>
+      <polygon points="90,92 142,62 142,118 90,148" fill="#1F2735"/>
+      <path d="M90 32 L142 62 L142 118 L90 148 L38 118 L38 62 Z M38 62 L90 92 L142 62 M90 92 L90 148" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <h1 class="lock-title" id="lockTitle">تولیدی محصولات فرهنگی معین</h1>
+    <p class="lock-sub">برای ورود، رمز عبور را وارد کنید</p>
+    <label class="lock-field">
+      <span class="lock-label">رمز عبور</span>
+      <input class="lock-input" id="lockPass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+    </label>
+    <p class="lock-err" id="lockErr" role="alert" hidden>رمز عبور اشتباه است. دوباره امتحان کنید.</p>
+    <label class="lock-remember">
+      <input type="checkbox" id="lockRemember" checked>
+      <span>در این دستگاه ذخیره بماند</span>
+    </label>
+    <button class="lock-btn" id="lockBtn" type="submit">ورود</button>
+  </form>
+</div>
+<div class="wrap" id="appRoot" style="display:none">
+  <header class="top">
+    <h1>مالی جعبه‌های لیزری</h1>
+    <div class="tabs" role="tablist" aria-label="بخش‌ها">
+      <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">حساب‌گر قیمت</button>
+      <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">درآمد و هزینه</button>
+      <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">فاکتور</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== calculator ===== -->
+    <section id="pane-calc" class="pane" role="tabpanel" aria-labelledby="tab-calc">
+
+      <section class="hero" id="hero">
+        <div class="hero-label">
+          <span>بهای تمام‌شده‌ی هر جعبه</span>
+          <span class="hero-model" id="heroModel">جعبه فنری</span>
+        </div>
+        <div class="hero-price">
+          <b id="outPrice">۰</b>
+          <span class="hero-unit">تومان</span>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <i id="segLaser"></i><i id="segMat"></i><i id="segExtras"></i><i id="segWorker"></i><i id="segRentElec"></i><i id="segAsm"></i>
+        </div>
+        <div class="legend">
+          <div class="leg"><i class="dot laser"></i><span>برش لیزر</span><b id="o-laser">۰</b><span class="leg-pct" id="p-laser">۰٪</span></div>
+          <div class="leg"><i class="dot mat"></i><span>جنس</span><b id="o-mat">۰</b><span class="leg-pct" id="p-mat">۰٪</span></div>
+          <div class="leg"><i class="dot extras"></i><span>مصرفی و بسته‌بندی</span><b id="o-extras">۰</b><span class="leg-pct" id="p-extras">۰٪</span></div>
+          <div class="leg"><i class="dot worker"></i><span>کارگر پا دستگاه</span><b id="o-worker">۰</b><span class="leg-pct" id="p-worker">۰٪</span></div>
+          <div class="leg"><i class="dot rentelec"></i><span>اجاره و برق کارگاه</span><b id="o-rentelec">۰</b><span class="leg-pct" id="p-rentelec">۰٪</span></div>
+          <div class="leg"><i class="dot asm"></i><span>مونتاژ</span><b id="o-asm">۰</b><span class="leg-pct" id="p-asm">۰٪</span></div>
+        </div>
+        <div class="hero-foot" id="heroFoot"></div>
+        <div class="hero-note" id="heroNote" hidden></div>
+      </section>
+
+      <section class="card models-card">
+        <div class="card-label">مدل‌های جعبه‌ی من</div>
+        <div class="chips scroll" id="modelChips"></div>
+      </section>
+
+      <section class="card form-card fixed-card" id="fixedCard">
+        <div class="card-label">هزینه‌های ثابت کارگاه (ماهانه)</div>
+
+        <label class="field">
+          <span class="field-label">اجاره کارگاه</span>
+          <div class="box"><input id="inRent" data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="اجاره کارگاه در ماه"><span class="suffix">تومان در ماه</span></div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">هزینه برق</span>
+          <div class="box"><input id="inElectricity" data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="هزینه برق در ماه"><span class="suffix">تومان در ماه</span></div>
+        </label>
+
+        <div class="group">
+          <div class="group-label">کارگر پا دستگاه</div>
+          <div class="chips" id="opModeChips" role="group" aria-label="نوع دستمزد کارگر">
+            <button type="button" class="chip sm" data-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
+            <button type="button" class="chip sm" data-opmode="monthly" aria-pressed="false">ماهانه</button>
+          </div>
+          <label class="field">
+            <span class="field-label">دستمزد کارگر</span>
+            <div class="box"><input id="inOperator" data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="دستمزد کارگر"><span class="suffix" id="opUnit">تومان در ساعت</span></div>
+          </label>
+          <div class="hint" id="opHint"></div>
+        </div>
+
+        <div class="fixed-total">
+          <span>جمع هزینه‌های ثابت ماهانه</span>
+          <b id="fixedSum">۰ <span>تومان</span></b>
+        </div>
+
+        <div class="group">
+          <div class="group-label">تقسیم هزینه‌های ثابت روی هر جعبه</div>
+          <div class="chips" id="fixedBasisChips" role="group" aria-label="روش تقسیم هزینه‌های ثابت">
+            <button type="button" class="chip sm" data-basis="boxes" aria-pressed="true">بر اساس تعداد جعبه در ماه</button>
+            <button type="button" class="chip sm" data-basis="hours" aria-pressed="false">بر اساس ساعت کار لیزر در ماه</button>
+          </div>
+          <label class="field" id="boxesRow">
+            <span class="field-label">تعداد جعبه در ماه</span>
+            <div class="box"><input id="inBoxesPerMonth" data-bind-fixed="fixed.boxesPerMonth" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="تعداد جعبه در ماه"><span class="suffix">جعبه</span></div>
+          </label>
+          <label class="field" id="hoursRow" hidden>
+            <span class="field-label">ساعت کار لیزر در ماه <small>(هر هد)</small></span>
+            <div class="box"><input id="inHoursPerMonth" data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" placeholder="۶۰۰" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
+          </label>
+          <div class="hint" id="fixedHint"></div>
+        </div>
+      </section>
+
+      <section class="card form-card calc-form">
+        <div id="modelDelBar" class="confirm-bar" hidden>
+          <span id="modelDelText">این مدل حذف شود؟</span>
+          <button type="button" class="chip danger" id="modelDelYes">حذف</button>
+          <button type="button" class="chip" id="modelDelNo">نه</button>
+        </div>
+
+        <div class="name-row">
+          <span class="field-label">نام مدل</span>
+          <div class="box grow">
+            <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
+          </div>
+          <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+          </button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">دقیقه‌ی برش لیزر</span>
+          <div class="box"><input id="inMinutes" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">دقیقه</span></div>
+        </label>
+        <div class="hint" id="minutesHint" hidden></div>
+
+        <div class="group">
+          <div class="group-label">جنس مصرفی</div>
+          <div class="chips" id="matChips"></div>
+          <div class="field">
+            <span class="field-label" id="matPriceLabel">قیمت هر صفحه</span>
+            <div class="box"><input id="inMatPrice" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+          </div>
+          <div class="hint" id="matHint"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-label">مصرف جنس برای هر جعبه</div>
+          <div class="chips" id="areaModeChips">
+            <button type="button" class="chip" data-amode="cm2" aria-pressed="true">متراژ (cm²)</button>
+            <button type="button" class="chip" data-amode="parts" aria-pressed="false">قطعه در صفحه</button>
+          </div>
+          <div id="areaCm2Wrap">
+            <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
+          </div>
+          <div id="areaPartsWrap" hidden>
+            <div id="partsList"></div>
+            <button type="button" class="btn ghost add-part" id="addPartBtn">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+              افزودن قسمت
+            </button>
+            <div class="hint" id="partsHint" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-label">مصرفی و بسته‌بندی</div>
+          <div id="extrasList"></div>
+          <button type="button" class="btn ghost add-part" id="addExtraBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            افزودن قلم
+          </button>
+          <div class="hint" id="extrasHint"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">دستمزد مونتاژ هر جعبه</span>
+          <div class="box"><input id="inAssembly" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+        </label>
+      </section>
+
+      <section class="card settings-card">
+        <button type="button" class="set-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+          <span>تنظیمات من</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div id="setBody" hidden>
+          <p class="hint">قیمت‌ها را با عددهای خودت عوض کن. عددهای MDF ۳ میل دو رو واقعی‌اند؛ بقیه‌ی جنس‌ها نمونه‌اند.</p>
+          <label class="field">
+            <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
+            <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
+          </label>
+          <label class="field">
+            <span class="field-label">دستمزد مونتاژ پیش‌فرض (مدل تازه)</span>
+            <div class="box"><input data-bind="set.assembly" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
+          </label>
+
+          <h2 class="sub-title">قیمت جنس‌ها</h2>
+          <div id="matList"></div>
+          <button type="button" class="btn ghost" id="addMatBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            افزودن جنس
+          </button>
+        </div>
+      </section>
+
+      <a class="btn ghost prompt-link" href="prompt:%D9%82%DB%8C%D9%85%D8%AA%20%D9%87%D8%B1%20%D8%AC%D8%B9%D8%A8%D9%87%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88">بررسی قیمت‌گذاری با پیکل</a>
+    </section>
+
+    <!-- ===== ledger ===== -->
+    <section id="pane-ledger" class="pane" role="tabpanel" aria-labelledby="tab-ledger" hidden>
+
+      <section class="card plan-card" id="planCard" aria-labelledby="planTitle">
+        <div class="plan-head">
+          <h2 class="plan-title" id="planTitle">برنامه‌ریزی تولید ماهانه</h2>
+          <p class="hint">تعداد تولید هر مدل در ماه را بزن؛ مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب می‌شود.</p>
+        </div>
+        <div id="planModels"></div>
+        <button type="button" class="plan-set-toggle" id="planSetToggle" aria-expanded="false" aria-controls="planSetBody">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+          <span>تنظیمات سریع برنامه</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div id="planSetBody" hidden>
+          <label class="field">
+            <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
+            <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off" aria-label="نرخ هر دقیقه‌ی لیزر"><span class="suffix">تومان</span></div>
+          </label>
+          <div class="group">
+            <div class="group-label">کارگر پا دستگاه</div>
+            <div class="chips" id="planOpModeChips" role="group" aria-label="نوع دستمزد کارگر">
+              <button type="button" class="chip sm" data-plan-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
+              <button type="button" class="chip sm" data-plan-opmode="monthly" aria-pressed="false">ماهانه</button>
+            </div>
+            <label class="field">
+              <span class="field-label">دستمزد کارگر</span>
+              <div class="box"><input data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" aria-label="دستمزد کارگر پا دستگاه"><span class="suffix" id="planOpUnit">تومان در ساعت</span></div>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">اجاره کارگاه <small>در ماه</small></span>
+            <div class="box"><input data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" aria-label="اجاره کارگاه در ماه"><span class="suffix">تومان</span></div>
+          </label>
+          <label class="field">
+            <span class="field-label">هزینه‌ی برق <small>در ماه</small></span>
+            <div class="box"><input data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" aria-label="هزینه‌ی برق در ماه"><span class="suffix">تومان</span></div>
+          </label>
+          <label class="field">
+            <span class="field-label">ساعت کار لیزر <small>در ماه، هر هد</small></span>
+            <div class="box"><input data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
+          </label>
+          <div class="hint" id="planCapHint"></div>
+        </div>
+        <div class="plan-results" id="planResults"></div>
+        <div class="plan-post">
+          <button type="button" class="btn ghost" id="planPostBtn">ثبت خلاصه در دفتر</button>
+          <div class="confirm-bar" id="planPostBar" hidden>
+            <span>هزینه‌ها و درآمد دقیقه‌ی لیزر این برنامه با تاریخ امروز در دفتر ثبت شود؟ درآمد فروش جعبه‌ها را جدا ثبت کن.</span>
+            <button type="button" class="chip key" id="planPostYes">ثبت</button>
+            <button type="button" class="chip" id="planPostNo">نه</button>
+          </div>
+          <div class="hint" id="planPostMsg"></div>
+        </div>
+      </section>
+
+      <div class="chips scroll" id="monthChips"></div>
+
+      <section class="card sum-card">
+        <div class="sum-label"><span>سود خالص</span><span class="scope" id="sumScope">همه‌ی ماه‌ها</span></div>
+        <div class="sum-big"><b id="netVal">۰</b><span class="unit">تومان</span></div>
+        <div class="sum-two">
+          <div class="sum-item"><i class="dot d-green"></i><span>درآمد</span><b id="incVal">۰</b></div>
+          <div class="sum-item"><i class="dot d-red"></i><span>هزینه</span><b id="expVal">۰</b></div>
+        </div>
+      </section>
+
+      <section class="card form-card" id="txFormCard">
+        <h2 class="form-title" id="txFormTitle">ثبت تراکنش</h2>
+        <div class="chips two type-chips" id="typeChips" role="group" aria-label="نوع تراکنش">
+          <button type="button" class="chip" data-type="sale" aria-pressed="true"><i class="dot d-green"></i>درآمد فروش</button>
+          <button type="button" class="chip" data-type="mat" aria-pressed="false"><i class="dot d-red"></i>هزینه‌ی مواد</button>
+          <button type="button" class="chip" data-type="asm" aria-pressed="false"><i class="dot d-amber"></i>هزینه‌ی مونتاژ</button>
+          <button type="button" class="chip" data-type="other" aria-pressed="false"><i class="dot d-gray"></i>هزینه‌ی دیگر</button>
+        </div>
+
+        <label class="field amount-row">
+          <span class="field-label">مبلغ</span>
+          <div class="box grow big" id="amountBox"><input id="txAmount" inputmode="numeric" autocomplete="off" placeholder="۰" aria-label="مبلغ به تومان"><span class="suffix">تومان</span></div>
+        </label>
+        <div class="err" id="txErr" hidden>مبلغ را وارد کن.</div>
+
+        <label class="field">
+          <span class="field-label fixed">مشتری یا توضیح</span>
+          <div class="box grow"><input id="txNote" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً جعبه فنری برای آقای رضایی" aria-label="مشتری یا توضیح"></div>
+        </label>
+
+        <div class="date-row">
+          <span class="field-label">تاریخ</span>
+          <div class="date-selects">
+            <div class="sel day"><select id="txDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            <div class="sel mon"><select id="txMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            <div class="sel year"><select id="txYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn primary" id="txSave">ثبت تراکنش</button>
+          <button type="button" class="btn ghost" id="txCancel" hidden>انصراف</button>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <span class="list-title">تراکنش‌ها</span>
+        <span class="hint" id="txCount"></span>
+      </div>
+      <section class="card list-card">
+        <ul class="txlist" id="txList"></ul>
+        <div class="empty" id="txEmpty">
+          <span class="empty-title">هنوز تراکنشی ثبت نشده.</span>
+          <span class="hint">اولین درآمد یا هزینه‌ات را از فرم بالا اضافه کن.</span>
+        </div>
+      </section>
+
+      <a class="btn ghost prompt-link" href="prompt:%D8%AE%D9%84%D8%A7%D8%B5%D9%87%E2%80%8C%DB%8C%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88">ارسال خلاصه به پیکل</a>
+    </section>
+
+    <!-- ===== invoice ===== -->
+    <section id="pane-invoice" class="pane" role="tabpanel" aria-labelledby="tab-invoice" hidden>
+
+      <section class="card settings-card">
+        <button type="button" class="set-toggle" id="invShopToggle" aria-expanded="false" aria-controls="invShopBody">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg>
+          <span>مشخصات کارگاه و لوگو</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <div id="invShopBody" class="inv-shop-body" hidden>
+          <label class="inv-field">
+            <span class="inv-field-label">نام کارگاه</span>
+            <div class="box grow"><input id="invShopName" type="text" maxlength="60" autocomplete="off" placeholder="نام کارگاه"></div>
+          </label>
+          <label class="inv-field">
+            <span class="inv-field-label">شماره تماس</span>
+            <div class="box grow"><input id="invShopPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
+          </label>
+          <label class="inv-field">
+            <span class="inv-field-label">آدرس یا توضیح کوتاه <small>زیر سربرگ</small></span>
+            <div class="box grow"><input id="invShopAddress" type="text" maxlength="120" autocomplete="off" placeholder="مثلاً قم، خیابان ..."></div>
+          </label>
+          <div class="group">
+            <div class="group-label">لوگوی کارگاه</div>
+            <div class="inv-logo-row">
+              <div class="inv-logo-box">
+                <img id="invLogoImg" alt="لوگوی کارگاه" hidden>
+                <span class="hint" id="invLogoEmpty">لوگویی انتخاب نشده</span>
+              </div>
+              <div class="inv-logo-actions">
+                <label class="btn ghost inv-upload">
+                  <span>انتخاب لوگو از گوشی</span>
+                  <input id="invLogoInput" type="file" accept="image/*" aria-label="انتخاب لوگوی کارگاه">
+                </label>
+                <button type="button" class="btn ghost" id="invLogoDel" hidden>حذف لوگو</button>
+              </div>
+            </div>
+            <div class="hint">عکس لوگو روی گوشی تا حداکثر ۲۴۰ پیکسل کوچک می‌شود و در همین مینی‌اپ می‌ماند.</div>
+            <div class="hint" id="invLogoMsg"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card form-card" id="invFormCard">
+        <h2 class="form-title">صدور فاکتور / برگه‌ی تولید</h2>
+
+        <div class="group">
+          <div class="group-label">نوع سند</div>
+          <div class="chips two" id="invDocChips" role="group" aria-label="نوع سند">
+            <button type="button" class="chip" data-doctype="sale" aria-pressed="true">فاکتور فروش</button>
+            <button type="button" class="chip" data-doctype="order" aria-pressed="false">سفارش تولید</button>
+          </div>
+        </div>
+
+        <label class="inv-field">
+          <span class="inv-field-label">شماره‌ی فاکتور</span>
+          <div class="box grow"><input id="invNumber" class="ltr-input" type="text" maxlength="24" autocomplete="off" placeholder="1405-101"></div>
+        </label>
+
+        <div class="inv-field">
+          <span class="inv-field-label">تاریخ شمسی</span>
+          <div class="date-selects">
+            <div class="sel day"><select id="invDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            <div class="sel mon"><select id="invMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            <div class="sel year"><select id="invYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+          </div>
+        </div>
+
+        <label class="inv-field">
+          <span class="inv-field-label">نام مشتری / سفارش‌دهنده</span>
+          <div class="box grow"><input id="invCustomer" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً آقای رضایی"></div>
+        </label>
+        <label class="inv-field">
+          <span class="inv-field-label">تلفن مشتری</span>
+          <div class="box grow"><input id="invCustomerPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
+        </label>
+
+        <div class="group">
+          <div class="group-label">ردیف‌های کالا</div>
+          <div id="invItems"></div>
+          <button type="button" class="btn ghost add-part" id="invAddRow">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            افزودن ردیف
+          </button>
+        </div>
+
+        <label class="inv-field">
+          <span class="inv-field-label">تخفیف (تومان)</span>
+          <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+        </label>
+
+        <label class="inv-field">
+          <span class="inv-field-label">یادداشت پای فاکتور</span>
+          <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
+        </label>
+
+        <div class="group">
+          <button type="button" class="btn primary" id="invPngBtn">دانلود تصویر فاکتور (PNG)</button>
+          <div class="hint" id="invExportMsg"></div>
+        </div>
+
+        <div class="group" id="invPostWrap">
+          <button type="button" class="btn ghost" id="invPostBtn">ثبت در دفتر درآمد</button>
+          <div class="confirm-bar" id="invPostBar" hidden>
+            <span id="invPostText"></span>
+            <button type="button" class="chip key" id="invPostYes">ثبت</button>
+            <button type="button" class="chip" id="invPostNo">نه</button>
+          </div>
+          <div class="hint" id="invPostMsg"></div>
+        </div>
+      </section>
+
+      <section class="card" id="invPreviewCard">
+        <div class="card-label">پیش‌نمایش فاکتور</div>
+        <div class="inv-preview" id="invPreview"></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ===== Moein Box web app: password lock + first-run defaults ===== */
+(function () {
+  'use strict';
+
+  var AUTH_HASH = 'd7b85378a02b6eaab2fb656f139011ef3727212a40684fb540d046bb2c287040';
+  var AUTH_KEY = 'auth.unlocked';
+
+  /* ---------- first-run defaults (written only when a key is absent) ---------- */
+  var DEFAULTS = {"set.laserRate":"3000","set.assembly":"2500","set.profit":"0","fixed.rent":"15000000","fixed.electricity":"5000000","fixed.operator":"130000","fixed.operatorMode":"hourly4","fixed.basis":"hours","fixed.hoursPerMonth":"600","mat.mdf3.w":"121","mat.mdf3.h":"91","mat.mdf3.price":"1400000","mat.mdf3.unit":"sheet","mat.multi.h":"60","mat.multi.price":"600000","mat.custom":"[\"cmy4wi428\"]","mat.cmy4wi428.name":"mdf سه میل یک رو","mat.cmy4wi428.w":"120","mat.cmy4wi428.h":"90","mat.cmy4wi428.price":"1150000","mat.cmy4wi428.unit":"sheet","model.spring.parts":"[{\"count\":98,\"mat\":\"mdf3\",\"sheetMin\":65},{\"count\":420,\"mat\":\"mdf3\",\"sheetMin\":160},{\"count\":1400,\"mat\":\"mdf3\",\"sheetMin\":40},{\"count\":229,\"mat\":\"multi\",\"sheetMin\":180},{\"count\":2000,\"mat\":\"multi\",\"sheetMin\":180}]","model.spring.extras":"[{\"name\":\"چسب ۱۲۳\",\"price\":200000,\"pack\":1,\"perBox\":500},{\"name\":\"سلفون ۲۰×۳۰\",\"price\":650000,\"pack\":300,\"perBox\":12}]","model.spring.areaMode":"parts","model.springpack.areaMode":"parts","model.springpack.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.springpack.assembly":"5000","model.crescent.areaMode":"parts","model.crescent.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.crescent.assembly":"9000","model.agate.areaMode":"parts","model.agate.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.agate.assembly":"5000","model.turquoise.areaMode":"parts","model.turquoise.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.turquoise.assembly":"2500","plan.qty.spring":"10000","inv.shopName":"تولیدی محصولات فرهنگی معین","inv.shopPhone":"09127502680"};
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(store, k, v) { try { store.setItem(k, v); return true; } catch (e) { return false; } }
+  function safeDel(store, k) { try { store.removeItem(k); } catch (e) {} }
+
+  function seedDefaults() {
+    for (var k in DEFAULTS) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULTS, k) && lsGet(k) === null) {
+        safeSet(localStorage, k, DEFAULTS[k]);
+      }
+    }
+  }
+  seedDefaults();
+
+  /* ---------- SHA-256 (crypto.subtle with pure-JS fallback) ---------- */
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256Fallback(bytes) {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var len = bytes.length;
+    var total = ((len + 9 + 63) >> 6) << 6;
+    var m = new Uint8Array(total);
+    m.set(bytes);
+    m[len] = 0x80;
+    var bitsHi = Math.floor((len * 8) / 4294967296);
+    var bitsLo = (len * 8) >>> 0;
+    m[total - 8] = (bitsHi >>> 24) & 255;
+    m[total - 7] = (bitsHi >>> 16) & 255;
+    m[total - 6] = (bitsHi >>> 8) & 255;
+    m[total - 5] = bitsHi & 255;
+    m[total - 4] = (bitsLo >>> 24) & 255;
+    m[total - 3] = (bitsLo >>> 16) & 255;
+    m[total - 2] = (bitsLo >>> 8) & 255;
+    m[total - 1] = bitsLo & 255;
+    var w = new Int32Array(64);
+    for (var off = 0; off < total; off += 64) {
+      for (var i = 0; i < 16; i++) {
+        w[i] = (m[off + i * 4] << 24) | (m[off + i * 4 + 1] << 16) | (m[off + i * 4 + 2] << 8) | m[off + i * 4 + 3];
+      }
+      for (var j = 16; j < 64; j++) {
+        var x15 = w[j - 15], x2 = w[j - 2];
+        var s0 = rotr(x15, 7) ^ rotr(x15, 18) ^ (x15 >>> 3);
+        var s1 = rotr(x2, 17) ^ rotr(x2, 19) ^ (x2 >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0;
+        d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = new Uint8Array(32);
+    for (var q = 0; q < 8; q++) {
+      out[q * 4] = (H[q] >>> 24) & 255;
+      out[q * 4 + 1] = (H[q] >>> 16) & 255;
+      out[q * 4 + 2] = (H[q] >>> 8) & 255;
+      out[q * 4 + 3] = H[q] & 255;
+    }
+    return out;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      try { return new TextEncoder().encode(str); } catch (e) {}
+    }
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else {
+        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function toHex(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+    return s;
+  }
+
+  function sha256Hex(str) {
+    var bytes = utf8Bytes(str);
+    var subtle = (typeof crypto !== 'undefined' && crypto && crypto.subtle && crypto.subtle.digest) ? crypto.subtle : null;
+    if (subtle) {
+      try {
+        return Promise.resolve(subtle.digest('SHA-256', bytes)).then(function (buf) {
+          return toHex(new Uint8Array(buf));
+        }, function () {
+          return toHex(sha256Fallback(bytes));
+        });
+      } catch (e) {}
+    }
+    return Promise.resolve(toHex(sha256Fallback(bytes)));
+  }
+
+  /* ---------- gate ---------- */
+  var lockScreen = document.getElementById('lockScreen');
+  var appRoot = document.getElementById('appRoot');
+  var card = document.getElementById('lockForm');
+  var passEl = document.getElementById('lockPass');
+  var rememberEl = document.getElementById('lockRemember');
+  var errEl = document.getElementById('lockErr');
+  var btnEl = document.getElementById('lockBtn');
+  var busy = false;
+
+  function unlock() {
+    if (lockScreen) lockScreen.hidden = true;
+    if (appRoot) appRoot.style.display = '';
+  }
+
+  function isUnlocked() {
+    if (lsGet(AUTH_KEY) === AUTH_HASH) return true;
+    if (ssGet(AUTH_KEY) === AUTH_HASH) return true;
+    return false;
+  }
+
+  function showError(msg) {
+    if (!errEl) return;
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  }
+  function clearError() { if (errEl) errEl.hidden = true; }
+
+  if (isUnlocked()) {
+    unlock();
+  } else {
+    if (lockScreen) lockScreen.hidden = false;
+    if (appRoot) appRoot.style.display = 'none';
+    if (passEl) {
+      try { passEl.focus(); } catch (e) {}
+      passEl.addEventListener('input', clearError);
+    }
+    if (card) card.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (busy) return;
+      var value = passEl ? passEl.value : '';
+      if (!value) {
+        showError('رمز عبور را وارد کنید.');
+        if (passEl) passEl.focus();
+        return;
+      }
+      busy = true;
+      if (btnEl) btnEl.disabled = true;
+      sha256Hex(value).then(function (h) {
+        busy = false;
+        if (btnEl) btnEl.disabled = false;
+        if (h === AUTH_HASH) {
+          var remember = !!(rememberEl && rememberEl.checked);
+          if (remember) {
+            if (safeSet(localStorage, AUTH_KEY, h)) safeDel(sessionStorage, AUTH_KEY);
+            else safeSet(sessionStorage, AUTH_KEY, h);
+          } else {
+            safeSet(sessionStorage, AUTH_KEY, h);
+            safeDel(localStorage, AUTH_KEY);
+          }
+          unlock();
+        } else {
+          showError('رمز عبور اشتباه است. دوباره امتحان کنید.');
+          if (passEl) { passEl.value = ''; passEl.focus(); }
+          if (card) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+          }
+        }
+      });
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= helpers ================= */
+  const FA = '۰۱۲۳۴۵۶۷۸۹';
+  const EN = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+  const $ = id => document.getElementById(id);
+
+  function toFa(s) { return String(s).replace(/[0-9]/g, d => FA[+d]); }
+  function fromFa(s) { return String(s).replace(/[۰-۹٠-٩]/g, d => EN[d] || d); }
+
+  function parseNum(v) {
+    if (typeof v === 'number') return isFinite(v) && v > 0 ? v : 0;
+    let s = fromFa(String(v == null ? '' : v)).replace(/[٬,\s]/g, '').replace(/٫/g, '.');
+    const m = s.match(/-?\d+(\.\d+)?/);
+    if (!m) return 0;
+    const n = parseFloat(m[0]);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function fmtNum(n) {
+    n = Number(n);
+    if (!isFinite(n)) n = 0;
+    const r = Math.round(n * 100) / 100;
+    const neg = r < 0;
+    const parts = String(Math.abs(r)).split('.');
+    let out = toFa(parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+    if (parts[1]) out += '٫' + toFa(parts[1]);
+    return (neg ? '−' : '') + out;
+  }
+  function fmtT(n) { return fmtNum(Math.round(n)); }
+  function fmtPer(n) { return fmtNum(Math.round(n * 10) / 10); }
+  function pctText(v, t) { return toFa(Math.round(t > 0 ? v / t * 100 : 0)) + '٪'; }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys(prefix) {
+      const out = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf(prefix) === 0) out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+  };
+  const SS = {
+    get(k, d) { try { const v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+
+  /* ================= Jalali date ================= */
+  function div(a, b) { return Math.trunc(a / b); }
+  function mod(a, b) { return a - Math.trunc(a / b) * b; }
+
+  function jalCal(jy, withoutLeap) {
+    const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    const gy = jy + 621;
+    let leapJ = -14, jp = breaks[0], jump = 0, leap = 0;
+    for (let i = 1; i < breaks.length; i++) {
+      const jm = breaks[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+      jp = jm;
+    }
+    let n = jy - jp;
+    leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+    if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+    const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+    const march = 20 + leapJ - leapG;
+    if (!withoutLeap) {
+      if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+      leap = mod(mod(n + 1, 33) - 1, 4);
+      if (leap === -1) leap = 4;
+    }
+    return { leap: leap, gy: gy, march: march };
+  }
+  function g2d(gy, gm, gd) {
+    let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+      + div(153 * mod(gm + 9, 12) + 2, 5)
+      + gd - 34840408;
+    d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+    return d;
+  }
+  function d2g(jdn) {
+    let j = 4 * jdn + 139361631;
+    j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+    const i = div(mod(j, 1461), 4) * 5 + 308;
+    const gd = div(mod(i, 153), 5) + 1;
+    const gm = mod(div(i, 153), 12) + 1;
+    const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+    return { gy: gy, gm: gm, gd: gd };
+  }
+  function d2j(jdn) {
+    const gy = d2g(jdn).gy;
+    let jy = gy - 621;
+    const r = jalCal(jy, false);
+    const jdn1f = g2d(gy, 3, r.march);
+    let k = jdn - jdn1f, jm, jd;
+    if (k >= 0) {
+      if (k <= 185) {
+        jm = 1 + div(k, 31);
+        jd = mod(k, 31) + 1;
+        return { jy: jy, jm: jm, jd: jd };
+      }
+      k -= 186;
+    } else {
+      jy -= 1;
+      k += 179;
+      if (r.leap === 1) k += 1;
+    }
+    jm = 7 + div(k, 30);
+    jd = mod(k, 30) + 1;
+    return { jy: jy, jm: jm, jd: jd };
+  }
+  function jDays(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    return jalCal(jy, false).leap === 0 ? 30 : 29;
+  }
+  const J_MONTHS = ['', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+
+  function todayJ() {
+    const t = new Date();
+    return d2j(g2d(t.getFullYear(), t.getMonth() + 1, t.getDate()));
+  }
+  function jDateStr(j) { return j.jy + '-' + pad2(j.jm) + '-' + pad2(j.jd); }
+  function parseJDateStr(s) {
+    const p = String(s).split('-').map(Number);
+    return { jy: p[0] || 0, jm: p[1] || 0, jd: p[2] || 0 };
+  }
+  function monthLabel(mk) {
+    const p = mk.split('-').map(Number);
+    return (J_MONTHS[p[1]] || '') + ' ' + toFa(p[0]);
+  }
+  function dateFa(dstr) {
+    const p = parseJDateStr(dstr);
+    return toFa(p.jd) + ' ' + (J_MONTHS[p.jm] || '') + ' ' + toFa(p.jy);
+  }
+  function todayStr() { return jDateStr(todayJ()); }
+
+  /* ================= data defaults ================= */
+  const MAT_DEFAULTS = [
+    { id: 'mdf3', name: 'MDF ۳ میل دو رو', unit: 'sheet', price: 1150000, w: 120, h: 90 },
+    { id: 'multi', name: 'مولتی استایل', unit: 'sheet', price: 1450000, w: 120, h: 90 },
+    { id: 'leather', name: 'چرم', unit: 'sheet', price: 600000, w: 60, h: 90 },
+    { id: 'fabric', name: 'پارچه', unit: 'sheet', price: 250000, w: 100, h: 150 }
+  ];
+  const MODEL_DEFAULTS = [
+    { id: 'spring', name: 'جعبه فنری', assembly: 2500,
+      parts: [
+        { count: 98, mat: 'mdf3', sheetMin: 65 },
+        { count: 420, mat: 'mdf3', sheetMin: 160 },
+        { count: 1400, mat: 'mdf3', sheetMin: 40 },
+        { count: 229, mat: 'multi', sheetMin: 180 },
+        { count: 2000, mat: 'multi', sheetMin: 180 }
+      ],
+      extras: [
+        { name: 'چسب ۱۲۳', price: 200000, pack: 1, perBox: 500 },
+        { name: 'سلفون ۲۰×۳۰', price: 650000, pack: 300, perBox: 12 }
+      ] },
+    { id: 'springpack', name: 'پک فنری', assembly: 5000 },
+    { id: 'crescent', name: 'پک هلالی', assembly: 9000 },
+    { id: 'agate', name: 'جعبه عقیق', assembly: 5000 },
+    { id: 'turquoise', name: 'جعبه فیروزه', assembly: 2500 }
+  ];
+  const DEFAULT_MODEL_IDS = MODEL_DEFAULTS.map(m => m.id);
+  const DEF = { 'set.laserRate': '3000', 'set.assembly': '2500' };
+  const FIXED_DEF = {
+    'fixed.rent': '15000000',
+    'fixed.electricity': '5000000',
+    'fixed.operator': '130000',
+    'fixed.hoursPerMonth': '600',
+    'fixed.boxesPerMonth': '0'
+  };
+  const HEADS = 4;
+
+  const TYPES = {
+    sale: { label: 'درآمد فروش', dot: 'd-green', income: true },
+    mat: { label: 'هزینه‌ی مواد', dot: 'd-red', income: false },
+    asm: { label: 'هزینه‌ی مونتاژ', dot: 'd-amber', income: false },
+    other: { label: 'هزینه‌ی دیگر', dot: 'd-gray', income: false }
+  };
+
+  const state = {
+    modelId: null, matId: 'mdf3', tab: 'calc',
+    filter: 'all', formType: 'sale', editId: null, confirmDel: null,
+    invItems: [], invLogoImg: null
+  };
+
+  /* ================= materials ================= */
+  function getCustomMatIds() {
+    try {
+      const a = JSON.parse(LS.get('mat.custom', '[]'));
+      return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+  function getMatIds() { return MAT_DEFAULTS.map(m => m.id).concat(getCustomMatIds()); }
+  function getMat(id) {
+    const b = MAT_DEFAULTS.find(m => m.id === id);
+    const unit = LS.get('mat.' + id + '.unit', b ? b.unit : 'sheet');
+    return {
+      id: id,
+      name: b ? b.name : LS.get('mat.' + id + '.name', 'جنس'),
+      unit: unit === 'cm2' ? 'cm2' : 'sheet',
+      price: parseNum(LS.get('mat.' + id + '.price', b ? String(b.price) : '0')),
+      w: parseNum(LS.get('mat.' + id + '.w', b ? String(b.w) : '120')),
+      h: parseNum(LS.get('mat.' + id + '.h', b ? String(b.h) : '90')),
+      builtin: !!b
+    };
+  }
+  function matPerCm2(m) {
+    if (m.unit === 'cm2') return m.price;
+    const area = m.w * m.h;
+    return area > 0 ? m.price / area : 0;
+  }
+  function matHintText(m) {
+    if (m.unit === 'sheet') {
+      return 'صفحه‌ی ' + fmtNum(m.w) + '×' + fmtNum(m.h) + ' سانتی‌متر · هر سانتی‌متر مربع ≈ ' + fmtPer(matPerCm2(m)) + ' تومان';
+    }
+    return 'قیمت بر حسب هر سانتی‌متر مربع است.';
+  }
+  function addMaterial(name) {
+    const id = 'c' + Date.now().toString(36);
+    const list = getCustomMatIds();
+    list.push(id);
+    LS.set('mat.custom', JSON.stringify(list));
+    LS.set('mat.' + id + '.name', name);
+    LS.set('mat.' + id + '.unit', 'sheet');
+    LS.set('mat.' + id + '.price', '0');
+    LS.set('mat.' + id + '.w', '120');
+    LS.set('mat.' + id + '.h', '90');
+    return id;
+  }
+
+  /* ================= models ================= */
+  function getModelIds() {
+    const raw = LS.get('model.list', null);
+    if (raw !== null) {
+      try {
+        const a = JSON.parse(raw);
+        if (Array.isArray(a) && a.length) return a.filter(x => typeof x === 'string');
+      } catch (e) {}
+    }
+    return DEFAULT_MODEL_IDS.slice();
+  }
+  function saveModelIds(ids) { LS.set('model.list', JSON.stringify(ids)); }
+
+  function normalizeExtra(x) {
+    const o = (x && typeof x === 'object') ? x : {};
+    const price = parseNum(o.price);
+    const pack = parseNum(o.pack);
+    const perBox = parseNum(o.perBox);
+    return {
+      name: typeof o.name === 'string' ? o.name : '',
+      price: price,
+      pack: pack > 0 ? pack : 1,
+      perBox: perBox > 0 ? perBox : 1
+    };
+  }
+  function normalizePart(x) {
+    if (x && typeof x === 'object') {
+      const c = parseNum(x.count);
+      const sm = parseNum(x.sheetMin);
+      return { count: c > 0 ? c : null, mat: (typeof x.mat === 'string' && x.mat) ? x.mat : null, sheetMin: sm > 0 ? sm : null };
+    }
+    const c = parseNum(x);
+    return { count: c > 0 ? c : null, mat: null, sheetMin: null };
+  }
+  function getModel(id) {
+    const b = MODEL_DEFAULTS.find(m => m.id === id);
+    let parts = null;
+    const rawParts = LS.get('model.' + id + '.parts', null);
+    if (rawParts !== null) {
+      try {
+        const a = JSON.parse(rawParts);
+        if (Array.isArray(a)) parts = a.map(normalizePart);
+      } catch (e) {}
+    }
+    if (!parts) parts = (b && b.parts) ? b.parts.map(normalizePart) : [];
+    let extras = null;
+    const rawExtras = LS.get('model.' + id + '.extras', null);
+    if (rawExtras !== null) {
+      try {
+        const ea = JSON.parse(rawExtras);
+        if (Array.isArray(ea)) extras = ea.map(normalizeExtra);
+      } catch (e) {}
+    }
+    if (!extras) extras = (b && b.extras) ? b.extras.map(normalizeExtra) : [];
+    return {
+      id: id,
+      name: LS.get('model.' + id + '.name', b ? b.name : 'مدل'),
+      minutes: LS.get('model.' + id + '.minutes', ''),
+      area: LS.get('model.' + id + '.area', ''),
+      assembly: LS.get('model.' + id + '.assembly', b ? String(b.assembly) : LS.get('set.assembly', DEF['set.assembly'])),
+      areaMode: LS.get('model.' + id + '.areaMode', 'cm2') === 'parts' ? 'parts' : 'cm2',
+      parts: parts,
+      extras: extras
+    };
+  }
+  function partMatId(p) {
+    return (p && p.mat && getMatIds().indexOf(p.mat) !== -1) ? p.mat : state.matId;
+  }
+  function partArea(p) {
+    if (!(p && p.count > 0)) return 0;
+    const mat = getMat(partMatId(p));
+    const sheet = mat.w * mat.h;
+    return sheet > 0 ? sheet / p.count : 0;
+  }
+  function partCost(p) {
+    if (!(p && p.count > 0)) return 0;
+    const mat = getMat(partMatId(p));
+    if (mat.unit === 'cm2') {
+      const sheet = mat.w * mat.h;
+      return sheet > 0 ? (sheet / p.count) * mat.price : 0;
+    }
+    return mat.price / p.count;
+  }
+  function modelPartsArea(m) {
+    let sum = 0;
+    m.parts.forEach(p => { sum += partArea(p); });
+    return sum;
+  }
+  function modelPartsCost(m) {
+    let sum = 0;
+    m.parts.forEach(p => { sum += partCost(p); });
+    return sum;
+  }
+  function getLaserRate() {
+    return parseNum(LS.get('set.laserRate', DEF['set.laserRate']));
+  }
+  /* دقیقه‌ی لیزر هر دونه از یک قطعه: (دقیقه‌ی صفحه‌ی دوهد × ۲) ÷ تعداد در صفحه */
+  function partLaserMin(p) {
+    if (!(p && p.count > 0 && p.sheetMin > 0)) return 0;
+    return (p.sheetMin * 2) / p.count;
+  }
+  function modelPartsLaserMin(m) {
+    let sum = 0;
+    m.parts.forEach(p => { sum += partLaserMin(p); });
+    return sum;
+  }
+  function modelPartsHasSheetMin(m) {
+    return m.parts.some(p => p && p.count > 0 && p.sheetMin > 0);
+  }
+  function saveParts(parts) {
+    const out = parts.map(p => ({
+      count: (p && p.count > 0) ? p.count : null,
+      mat: partMatId(p || {}),
+      sheetMin: (p && p.sheetMin > 0) ? p.sheetMin : null
+    }));
+    LS.set('model.' + state.modelId + '.parts', JSON.stringify(out));
+  }
+  function extraShare(x) {
+    const pack = x.pack > 0 ? x.pack : 1;
+    const perBox = x.perBox > 0 ? x.perBox : 1;
+    return x.price > 0 ? x.price / (pack * perBox) : 0;
+  }
+  function modelExtrasCost(m) {
+    let sum = 0;
+    m.extras.forEach(x => { sum += extraShare(x); });
+    return sum;
+  }
+  function saveExtras(extras) {
+    LS.set('model.' + state.modelId + '.extras', JSON.stringify(extras.map(normalizeExtra)));
+  }
+
+  /* ================= fixed workshop costs ================= */
+  function getFixed() {
+    const rent = parseNum(LS.get('fixed.rent', FIXED_DEF['fixed.rent']));
+    const electricity = parseNum(LS.get('fixed.electricity', FIXED_DEF['fixed.electricity']));
+    const operator = parseNum(LS.get('fixed.operator', FIXED_DEF['fixed.operator']));
+    const operatorMode = LS.get('fixed.operatorMode', 'hourly4') === 'monthly' ? 'monthly' : 'hourly4';
+    const basis = LS.get('fixed.basis', 'hours') === 'boxes' ? 'boxes' : 'hours';
+    const boxes = parseNum(LS.get('fixed.boxesPerMonth', FIXED_DEF['fixed.boxesPerMonth']));
+    const hours = parseNum(LS.get('fixed.hoursPerMonth', FIXED_DEF['fixed.hoursPerMonth']));
+    const operatorMonthly = operatorMode === 'hourly4' ? operator * hours : operator;
+    const monthly = rent + electricity + operatorMonthly;
+    return {
+      rent: rent, electricity: electricity, operator: operator,
+      operatorMode: operatorMode, basis: basis, boxes: boxes, hours: hours,
+      operatorMonthly: operatorMonthly, monthly: monthly
+    };
+  }
+
+  function fixedParts(fx, minutes) {
+    const rentElecMonthly = fx.rent + fx.electricity;
+    const workerMonthly = fx.operatorMonthly;
+    let rentElec = 0, worker = 0;
+    if (fx.basis === 'hours') {
+      const headMinutes = HEADS * fx.hours * 60;
+      if (headMinutes > 0) {
+        rentElec = rentElecMonthly / headMinutes * minutes;
+        worker = workerMonthly / headMinutes * minutes;
+      }
+    } else if (fx.boxes > 0) {
+      rentElec = rentElecMonthly / fx.boxes;
+      worker = workerMonthly / fx.boxes;
+    }
+    return { rentElec: rentElec, worker: worker, total: rentElec + worker };
+  }
+
+  /* ================= calculator render ================= */
+  function renderModelChips(scrollToSel) {
+    const ids = getModelIds();
+    let html = '';
+    ids.forEach(id => {
+      const m = getModel(id);
+      html += '<button type="button" class="chip" data-model="' + esc(id) + '" aria-pressed="' + (id === state.modelId ? 'true' : 'false') + '">' + esc(m.name || 'بدون نام') + '</button>';
+    });
+    html += '<button type="button" class="chip add" id="addModelChip"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>مدل جدید</button>';
+    const wrap = $('modelChips');
+    wrap.innerHTML = html;
+    if (scrollToSel) {
+      const sel = wrap.querySelector('[aria-pressed="true"]');
+      if (sel && sel.scrollIntoView) {
+        try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+      }
+    }
+  }
+
+  function loadModelInputs() {
+    const m = getModel(state.modelId);
+    $('inName').value = m.name;
+    $('inMinutes').value = m.minutes === '' ? '' : fmtNum(parseNum(m.minutes));
+    $('inArea').value = m.area === '' ? '' : fmtNum(parseNum(m.area));
+    $('inAssembly').value = fmtNum(parseNum(m.assembly));
+    $('modelDelBtn').hidden = getModelIds().length <= 1;
+    $('modelDelBar').hidden = true;
+  }
+
+  function renderMatChips() {
+    let html = '';
+    getMatIds().forEach(id => {
+      const m = getMat(id);
+      html += '<button type="button" class="chip" data-mat="' + esc(id) + '" aria-pressed="' + (id === state.matId ? 'true' : 'false') + '">' + esc(m.name || 'جنس') + '</button>';
+    });
+    html += '<button type="button" class="chip add" id="addMatChip"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>جنس دیگر</button>';
+    $('matChips').innerHTML = html;
+  }
+
+  function loadMatInputs() {
+    const m = getMat(state.matId);
+    $('inMatPrice').value = fmtNum(m.price);
+    $('matPriceLabel').textContent = m.unit === 'sheet' ? 'قیمت هر صفحه' : 'قیمت هر سانتی‌متر مربع';
+    $('matHint').textContent = matHintText(m);
+  }
+
+  function updateMatCaptions(id) {
+    const m = getMat(id);
+    document.querySelectorAll('.percm2[data-mat="' + id + '"]').forEach(el => { el.textContent = matHintText(m); });
+    if (id === state.matId) {
+      $('matPriceLabel').textContent = m.unit === 'sheet' ? 'قیمت هر صفحه' : 'قیمت هر سانتی‌متر مربع';
+      $('matHint').textContent = matHintText(m);
+    }
+  }
+
+  function renderAreaSection() {
+    const m = getModel(state.modelId);
+    const isParts = m.areaMode === 'parts';
+    document.querySelectorAll('#areaModeChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.amode === m.areaMode));
+    });
+    $('areaCm2Wrap').hidden = isParts;
+    $('areaPartsWrap').hidden = !isParts;
+    if (isParts) { renderParts(); updatePartsHint(); }
+  }
+
+  function partMatOptions(selectedId) {
+    let html = '';
+    getMatIds().forEach(id => {
+      const mat = getMat(id);
+      html += '<option value="' + esc(id) + '"' + (id === selectedId ? ' selected' : '') + '>' + esc(mat.name || 'جنس') + '</option>';
+    });
+    return html;
+  }
+
+  function renderParts() {
+    const m = getModel(state.modelId);
+    const parts = m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }];
+    let html = '';
+    parts.forEach((p, i) => {
+      const mid = partMatId(p);
+      html += '<div class="part-row">'
+        + '<div class="part-top">'
+        + '<span class="part-name">قطعه‌ی ' + toFa(i + 1) + '</span>'
+        + '<button type="button" class="iconbtn" data-remove-part="' + i + '" aria-label="حذف قطعه‌ی ' + toFa(i + 1) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>'
+        + '</div>'
+        + '<div class="part-fields">'
+        + '<div class="box"><input data-part="' + i + '" inputmode="numeric" autocomplete="off" placeholder="تعداد" value="' + (p && p.count ? fmtNum(p.count) : '') + '" aria-label="تعداد قطعه‌ی ' + toFa(i + 1) + ' در هر صفحه"><span class="suffix">در صفحه</span></div>'
+        + '<div class="sel part-mat"><select data-part-mat="' + i + '" aria-label="جنس قطعه‌ی ' + toFa(i + 1) + '">' + partMatOptions(mid) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>'
+        + '</div>'
+        + '<div class="part-fields laser">'
+        + '<div class="box"><input data-part-min="' + i + '" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + (p && p.sheetMin ? fmtNum(p.sheetMin) : '') + '" aria-label="دقیقه‌ی برش کل صفحه (دوهد) قطعه‌ی ' + toFa(i + 1) + '"><span class="suffix">دقیقه‌ی صفحه (دوهد)</span></div>'
+        + '</div>'
+        + '<div class="part-share" data-part-share="' + i + '"></div>'
+        + '</div>';
+    });
+    $('partsList').innerHTML = html;
+    updatePartShares();
+  }
+
+  function partShareHtml(p) {
+    if (!(p && p.count > 0)) return 'تعداد در صفحه را وارد کن تا قیمت جنس و دقیقه‌ی لیزر هر دونه حساب شود.';
+    let s = '<b>' + fmtT(partCost(p)) + ' تومان</b> جنس';
+    const pm = partLaserMin(p);
+    if (pm > 0) {
+      s += ' + <b>' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه</b> لیزر هر دونه (<b>' + fmtT(pm * getLaserRate()) + ' تومان</b>)';
+    } else {
+      s += ' · دقیقه‌ی صفحه (دوهد) را وارد کن تا لیزر هر دونه حساب شود';
+    }
+    return s;
+  }
+
+  function updatePartShares() {
+    const m = getModel(state.modelId);
+    m.parts.forEach((p, i) => {
+      const el = document.querySelector('[data-part-share="' + i + '"]');
+      if (!el) return;
+      el.innerHTML = partShareHtml(p);
+    });
+  }
+
+  function updatePartsHint() {
+    const m = getModel(state.modelId);
+    const el = $('partsHint');
+    let lines = [];
+    let missingDims = [];
+    let totalArea = 0;
+    let totalCost = 0;
+    let totalLaserMin = 0;
+    m.parts.forEach((p, i) => {
+      if (!(p && p.count > 0)) return;
+      const mat = getMat(partMatId(p));
+      const sheet = mat.w * mat.h;
+      if (mat.unit === 'cm2' && !(sheet > 0)) {
+        if (missingDims.indexOf(mat.name) === -1) missingDims.push(mat.name);
+        return;
+      }
+      const pa = sheet > 0 ? sheet / p.count : 0;
+      const pc = partCost(p);
+      const pm = partLaserMin(p);
+      totalArea += pa;
+      totalCost += pc;
+      totalLaserMin += pm;
+      let line = 'قطعه‌ی ' + toFa(i + 1) + ' (' + (mat.name || 'جنس') + '): ' + fmtT(pc) + ' تومان';
+      if (mat.unit === 'cm2') line += ' برای ' + fmtNum(Math.round(pa * 10) / 10) + ' سانتی‌متر مربع';
+      if (pm > 0) line += ' + ' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه لیزر (' + fmtT(pm * getLaserRate()) + ' تومان)';
+      lines.push(line);
+    });
+    let txt = '';
+    if (missingDims.length) txt += 'ابعاد صفحه‌ی «' + missingDims.join('»، «') + '» در «تنظیمات من» وارد نشده. ';
+    if (!lines.length) {
+      if (!missingDims.length) txt += 'تعداد قطعه در صفحه را وارد کن تا قیمت هر قطعه و جمع جنس حساب شود.';
+      el.textContent = txt.trim();
+      updatePartShares();
+      return;
+    }
+    txt += lines.join(' · ');
+    txt += ' · جمع جنس: ' + fmtT(totalCost) + ' تومان';
+    if (totalLaserMin > 0) txt += ' · جمع لیزر: ' + fmtNum(Math.round(totalLaserMin * 100) / 100) + ' دقیقه (' + fmtT(totalLaserMin * getLaserRate()) + ' تومان)';
+    txt += ' · متراژ مصرفی: ' + fmtNum(Math.round(totalArea * 10) / 10) + ' سانتی‌متر مربع';
+    el.textContent = txt;
+    updatePartShares();
+  }
+
+  function renderExtras() {
+    const m = getModel(state.modelId);
+    let html = '';
+    m.extras.forEach((x, i) => {
+      html += '<div class="extra-row">'
+        + '<div class="extra-head">'
+        + '<input class="name-input" data-extra="' + i + '" data-extra-prop="name" type="text" maxlength="40" autocomplete="off" placeholder="نام قلم" value="' + esc(x.name) + '" aria-label="نام قلم">'
+        + '<button type="button" class="iconbtn" data-remove-extra="' + i + '" aria-label="حذف قلم"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>'
+        + '</div>'
+        + '<div class="extra-grid">'
+        + '<label class="field"><span class="field-label">قیمت خرید</span><div class="box"><input data-extra="' + i + '" data-extra-prop="price" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + fmtNum(x.price) + '"><span class="suffix">تومان</span></div></label>'
+        + '<label class="field"><span class="field-label">تعداد در بسته/کیلو</span><div class="box"><input data-extra="' + i + '" data-extra-prop="pack" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.pack) + '"></div></label>'
+        + '<label class="field"><span class="field-label">هر عدد برای چند جعبه</span><div class="box"><input data-extra="' + i + '" data-extra-prop="perBox" inputmode="decimal" autocomplete="off" placeholder="۱" value="' + fmtNum(x.perBox) + '"><span class="suffix">جعبه</span></div></label>'
+        + '</div>'
+        + '<div class="extra-share" data-extra-share="' + i + '"></div>'
+        + '</div>';
+    });
+    $('extrasList').innerHTML = html;
+    updateExtrasShares();
+  }
+
+  function updateExtrasShares() {
+    const m = getModel(state.modelId);
+    m.extras.forEach((x, i) => {
+      const el = document.querySelector('[data-extra-share="' + i + '"]');
+      if (!el) return;
+      if (!(x.price > 0)) {
+        el.textContent = 'قیمت خرید را وارد کن.';
+      } else {
+        el.innerHTML = '<b>' + fmtT(extraShare(x)) + ' تومان</b> برای هر جعبه';
+      }
+    });
+    const hint = $('extrasHint');
+    const total = modelExtrasCost(m);
+    if (!m.extras.length) {
+      hint.textContent = 'قلمی برای این مدل ثبت نشده. مثلاً چسب، سلفون یا پلاستیک بسته‌بندی را با «افزودن قلم» اضافه کن.';
+    } else if (total > 0) {
+      hint.textContent = 'جمع مصرفی و بسته‌بندی این مدل: ' + fmtT(total) + ' تومان برای هر جعبه';
+    } else {
+      hint.textContent = '';
+    }
+  }
+
+  function renderMatList() {
+    let html = '';
+    getMatIds().forEach(id => {
+      const m = getMat(id);
+      const isSheet = m.unit === 'sheet';
+      html += '<div class="matblock" data-mat="' + esc(id) + '">'
+        + '<div class="mat-head">'
+        + (m.builtin
+          ? '<b class="mat-name">' + esc(m.name) + '</b>'
+          : '<input class="name-input" data-mat="' + esc(id) + '" data-prop="name" value="' + esc(m.name) + '" maxlength="30" aria-label="نام جنس">'
+            + '<button type="button" class="iconbtn" data-remove-mat="' + esc(id) + '" aria-label="حذف جنس"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>')
+        + '</div>'
+        + '<div class="chips" role="group" aria-label="واحد قیمت">'
+        + '<button type="button" class="chip sm" data-unit="' + esc(id) + '" data-val="sheet" aria-pressed="' + (isSheet ? 'true' : 'false') + '">هر صفحه</button>'
+        + '<button type="button" class="chip sm" data-unit="' + esc(id) + '" data-val="cm2" aria-pressed="' + (!isSheet ? 'true' : 'false') + '">هر سانتی‌متر مربع</button>'
+        + '</div>'
+        + '<label class="field"><span class="field-label">' + (isSheet ? 'قیمت هر صفحه' : 'قیمت هر سانتی‌متر مربع') + '</span>'
+        + '<div class="box"><input data-mat="' + esc(id) + '" data-prop="price" inputmode="decimal" autocomplete="off" value="' + fmtNum(m.price) + '"><span class="suffix">تومان</span></div></label>'
+        + (isSheet
+          ? '<div class="field"><span class="field-label">ابعاد صفحه (سانتی‌متر)</span>'
+            + '<div class="dims-boxes">'
+            + '<div class="box"><input data-mat="' + esc(id) + '" data-prop="w" inputmode="decimal" autocomplete="off" value="' + fmtNum(m.w) + '" aria-label="طول صفحه"></div>'
+            + '<span class="x">×</span>'
+            + '<div class="box"><input data-mat="' + esc(id) + '" data-prop="h" inputmode="decimal" autocomplete="off" value="' + fmtNum(m.h) + '" aria-label="عرض صفحه"></div>'
+            + '</div></div>'
+          : '')
+        + '<div class="hint percm2" data-mat="' + esc(id) + '">' + esc(matHintText(m)) + '</div>'
+        + '</div>';
+    });
+    $('matList').innerHTML = html;
+  }
+
+  function refreshBoundInputs() {
+    document.querySelectorAll('input[data-bind]').forEach(inp => {
+      const k = inp.dataset.bind;
+      inp.value = fmtNum(parseNum(LS.get(k, DEF[k])));
+    });
+  }
+
+  function refreshFixedInputs() {
+    document.querySelectorAll('input[data-bind-fixed]').forEach(inp => {
+      const k = inp.dataset.bindFixed;
+      inp.value = fmtNum(parseNum(LS.get(k, FIXED_DEF[k] || '0')));
+    });
+  }
+
+  function renderFixedUI(fx, m, minutes, fp) {
+    document.querySelectorAll('#opModeChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.opmode === fx.operatorMode));
+    });
+    document.querySelectorAll('#fixedBasisChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.basis === fx.basis));
+    });
+
+    $('opUnit').textContent = fx.operatorMode === 'hourly4' ? 'تومان در ساعت' : 'تومان در ماه';
+    $('boxesRow').hidden = fx.basis !== 'boxes';
+    $('hoursRow').hidden = !(fx.basis === 'hours' || fx.operatorMode === 'hourly4');
+    $('fixedSum').innerHTML = fmtT(fx.monthly) + ' <span>تومان</span>';
+
+    const opHint = $('opHint');
+    if (fx.operatorMode === 'hourly4') {
+      opHint.textContent = 'ساعتی ' + fmtT(fx.operator) + ' تومان برای ۴ هد ≈ ' + fmtT(fx.operator / (HEADS * 60)) + ' تومان در دقیقه برای هر هد'
+        + (fx.hours > 0 ? ' · با ' + fmtNum(fx.hours) + ' ساعت کار در ماه: ' + fmtT(fx.operator * fx.hours) + ' تومان در ماه' : '');
+    } else {
+      opHint.textContent = 'دستمزد ماهانه‌ی کارگر به هزینه‌های ثابت ماهانه اضافه می‌شود.';
+    }
+
+    const fh = $('fixedHint');
+    if (!(fx.monthly > 0)) {
+      fh.textContent = 'اجاره، برق و دستمزد کارگر را وارد کن تا سهم هر جعبه از هزینه‌های ثابت حساب شود.';
+      return;
+    }
+    if (fx.basis === 'boxes') {
+      if (!(fx.boxes > 0)) { fh.textContent = 'تعداد جعبه‌ی تولیدی در ماه را وارد کن.'; return; }
+      fh.textContent = 'سهم هر جعبه: ' + fmtT(fp.total) + ' تومان (' + fmtT(fx.monthly) + ' ÷ ' + fmtT(fx.boxes) + ' جعبه در ماه)';
+      return;
+    }
+    if (!(fx.hours > 0)) { fh.textContent = 'ساعت کار لیزر در ماه را وارد کن.'; return; }
+    const headMinutes = HEADS * fx.hours * 60;
+    const rentElecPerMin = (fx.rent + fx.electricity) / headMinutes;
+    const workerPerMin = fx.operatorMonthly / headMinutes;
+    fh.textContent = 'هر دقیقه‌ی یک هد: اجاره و برق ' + fmtNum(Math.round(rentElecPerMin * 10) / 10) + ' تومان + کارگر ' + fmtT(workerPerMin) + ' تومان · سهم «' + (m.name || 'این مدل') + '» با ' + fmtNum(minutes) + ' دقیقه: ' + fmtT(fp.total) + ' تومان';
+  }
+
+  function updateCalc() {
+    const mat = getMat(state.matId);
+    const m = getModel(state.modelId);
+    const laserRate = getLaserRate();
+    const useAutoMinutes = m.areaMode === 'parts' && modelPartsHasSheetMin(m);
+    const minutes = useAutoMinutes ? modelPartsLaserMin(m) : parseNum(m.minutes);
+    const minEl = $('inMinutes');
+    const minHint = $('minutesHint');
+    if (useAutoMinutes) {
+      minEl.value = fmtNum(Math.round(minutes * 100) / 100);
+      minEl.readOnly = true;
+      const terms = [];
+      m.parts.forEach((p, i) => {
+        const pm = partLaserMin(p);
+        if (pm > 0) terms.push('قطعه‌ی ' + toFa(i + 1) + ': (' + fmtNum(p.sheetMin) + ' × ۲) ÷ ' + fmtNum(p.count) + ' = ' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه');
+      });
+      minHint.hidden = false;
+      minHint.textContent = 'دقیقه‌ی لیزر خودکار از روی «دقیقه‌ی صفحه (دوهد)» قطعات حساب شد — ' + terms.join(' · ');
+    } else {
+      if (minEl.readOnly) {
+        minEl.readOnly = false;
+        minEl.value = m.minutes === '' ? '' : fmtNum(parseNum(m.minutes));
+      }
+      minHint.hidden = true;
+      minHint.textContent = '';
+    }
+    const area = m.areaMode === 'parts' ? modelPartsArea(m) : parseNum(m.area);
+    const assembly = parseNum(m.assembly);
+    const fx = getFixed();
+    const laser = minutes * laserRate;
+    const material = m.areaMode === 'parts' ? modelPartsCost(m) : area * matPerCm2(mat);
+    const extrasCost = modelExtrasCost(m);
+    const fp = fixedParts(fx, minutes);
+    const total = laser + material + extrasCost + fp.worker + fp.rentElec + assembly;
+
+    $('heroModel').textContent = m.name || 'بدون نام';
+    $('outPrice').textContent = fmtT(total);
+    $('o-laser').textContent = fmtT(laser);
+    $('o-mat').textContent = fmtT(material);
+    $('o-extras').textContent = fmtT(extrasCost);
+    $('o-worker').textContent = fmtT(fp.worker);
+    $('o-rentelec').textContent = fmtT(fp.rentElec);
+    $('o-asm').textContent = fmtT(assembly);
+    $('p-laser').textContent = pctText(laser, total);
+    $('p-mat').textContent = pctText(material, total);
+    $('p-extras').textContent = pctText(extrasCost, total);
+    $('p-worker').textContent = pctText(fp.worker, total);
+    $('p-rentelec').textContent = pctText(fp.rentElec, total);
+    $('p-asm').textContent = pctText(assembly, total);
+
+    $('segLaser').style.flexGrow = laser > 0 && total > 0 ? String(laser) : '0';
+    $('segMat').style.flexGrow = material > 0 && total > 0 ? String(material) : '0';
+    $('segExtras').style.flexGrow = extrasCost > 0 && total > 0 ? String(extrasCost) : '0';
+    $('segWorker').style.flexGrow = fp.worker > 0 && total > 0 ? String(fp.worker) : '0';
+    $('segRentElec').style.flexGrow = fp.rentElec > 0 && total > 0 ? String(fp.rentElec) : '0';
+    $('segAsm').style.flexGrow = assembly > 0 && total > 0 ? String(assembly) : '0';
+
+    const foot = $('heroFoot');
+    const rentElecMonthly = fx.rent + fx.electricity;
+    if (!(fx.monthly > 0)) {
+      foot.textContent = 'هزینه‌های ثابت کارگاه هنوز وارد نشده.';
+    } else if (fx.basis === 'hours') {
+      foot.innerHTML = 'اجاره و برق ماهانه: <b>' + fmtT(rentElecMonthly) + '</b> تومان ÷ ('
+        + (fx.hours > 0 ? '<b>' + fmtNum(fx.hours) + '</b> ساعت × ' : 'ساعت × ') + toFa(HEADS) + ' هد)'
+        + (fx.operatorMode === 'hourly4'
+          ? ' · کارگر: <b>' + fmtT(fx.operator) + '</b> تومان در ساعت برای ' + toFa(HEADS) + ' هد'
+          : ' · کارگر: <b>' + fmtT(fx.operator) + '</b> تومان در ماه');
+    } else {
+      foot.innerHTML = 'هزینه‌های ثابت ماهانه: <b>' + fmtT(fx.monthly) + '</b> تومان ÷ '
+        + (fx.boxes > 0 ? '<b>' + fmtT(fx.boxes) + '</b> جعبه در ماه' : 'تعداد جعبه در ماه');
+    }
+
+    const missing = [];
+    const addMissing = s => { if (missing.indexOf(s) === -1) missing.push(s); };
+    if (!(minutes > 0)) addMissing('دقیقه‌ی برش لیزر');
+    if (!(area > 0)) addMissing('مصرف جنس');
+    if (fx.basis === 'boxes' && fx.monthly > 0 && !(fx.boxes > 0)) addMissing('تعداد جعبه در ماه');
+    if (fx.basis === 'hours' && !(fx.hours > 0)) addMissing('ساعت کار لیزر در ماه');
+    if (fx.operatorMode === 'hourly4' && !(fx.hours > 0)) addMissing('ساعت کار لیزر در ماه');
+    const note = $('heroNote');
+    if (missing.length) {
+      note.hidden = false;
+      note.textContent = missing.join('، ') + ' هنوز وارد نشده.';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+
+    renderFixedUI(fx, m, minutes, fp);
+    updateExtrasShares();
+
+    if (m.areaMode === 'parts') updatePartsHint();
+    updatePlan();
+  }
+
+  function openSettings(open) {
+    $('setToggle').setAttribute('aria-expanded', String(open));
+    $('setBody').hidden = !open;
+    if (open) renderMatList();
+  }
+
+  function selectModel(id) {
+    if (getModelIds().indexOf(id) === -1) return;
+    state.modelId = id;
+    LS.set('calc.model', id);
+    loadModelInputs();
+    renderModelChips(true);
+    renderAreaSection();
+    renderExtras();
+    updateCalc();
+  }
+
+  function addModel() {
+    const id = 'm' + Date.now().toString(36);
+    const ids = getModelIds();
+    ids.push(id);
+    saveModelIds(ids);
+    LS.set('model.' + id + '.name', 'مدل جدید');
+    LS.set('model.' + id + '.assembly', LS.get('set.assembly', DEF['set.assembly']));
+    state.modelId = id;
+    LS.set('calc.model', id);
+    loadModelInputs();
+    renderModelChips(true);
+    renderAreaSection();
+    renderExtras();
+    renderPlanModels();
+    updateCalc();
+    const el = $('inName');
+    el.focus();
+    try { el.select(); } catch (e) {}
+  }
+
+  /* ================= ledger ================= */
+  function allTx() {
+    const out = [];
+    LS.keys('tx.').forEach(k => {
+      try {
+        const v = JSON.parse(LS.get(k, 'null'));
+        if (v && typeof v.a === 'number' && v.t && v.d) {
+          out.push({ id: k.slice(3), d: String(v.d), t: String(v.t), a: v.a, n: String(v.n || '') });
+        }
+      } catch (e) {}
+    });
+    out.sort((x, y) => {
+      if (x.d < y.d) return 1;
+      if (x.d > y.d) return -1;
+      if (x.id < y.id) return 1;
+      if (x.id > y.id) return -1;
+      return 0;
+    });
+    return out;
+  }
+  function newTxId() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function fillDateSelects() {
+    const cy = todayJ().jy;
+    let mh = '';
+    for (let m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + J_MONTHS[m] + '</option>';
+    $('txMonth').innerHTML = mh;
+    let yh = '';
+    [cy - 1, cy, cy + 1].forEach(y => { yh += '<option value="' + y + '">' + toFa(y) + '</option>'; });
+    $('txYear').innerHTML = yh;
+    syncDayOptions();
+  }
+  function syncDayOptions(keepDay) {
+    const jy = +$('txYear').value, jm = +$('txMonth').value;
+    const days = jDays(jy, jm);
+    let cur = keepDay ? keepDay : (+($('txDay').value) || 1);
+    cur = Math.min(cur, days);
+    let html = '';
+    for (let d = 1; d <= days; d++) html += '<option value="' + d + '">' + toFa(d) + '</option>';
+    $('txDay').innerHTML = html;
+    $('txDay').value = String(cur);
+  }
+  function setFormDate(dstr) {
+    const p = parseJDateStr(dstr);
+    const ySel = $('txYear');
+    let found = false;
+    for (let i = 0; i < ySel.options.length; i++) { if (+ySel.options[i].value === p.jy) { found = true; break; } }
+    if (!found) {
+      const o = document.createElement('option');
+      o.value = String(p.jy);
+      o.textContent = toFa(p.jy);
+      ySel.appendChild(o);
+    }
+    ySel.value = String(p.jy);
+    $('txMonth').value = String(p.jm);
+    syncDayOptions(p.jd);
+    $('txDay').value = String(p.jd);
+  }
+  function getFormDate() {
+    return $('txYear').value + '-' + pad2(+$('txMonth').value) + '-' + pad2(+$('txDay').value);
+  }
+
+  function setFormType(t) {
+    state.formType = TYPES[t] ? t : 'sale';
+    document.querySelectorAll('#typeChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.type === state.formType));
+    });
+  }
+  function clearErr() {
+    $('txErr').hidden = true;
+    $('amountBox').classList.remove('invalid');
+  }
+  function resetTxForm() {
+    state.editId = null;
+    $('txFormTitle').textContent = 'ثبت تراکنش';
+    $('txSave').textContent = 'ثبت تراکنش';
+    $('txCancel').hidden = true;
+    $('txAmount').value = '';
+    $('txNote').value = '';
+    setFormType('sale');
+    setFormDate(todayStr());
+    clearErr();
+  }
+  function startEdit(id) {
+    const tx = allTx().find(x => x.id === id);
+    if (!tx) return;
+    state.editId = id;
+    state.confirmDel = null;
+    $('txFormTitle').textContent = 'ویرایش تراکنش';
+    $('txSave').textContent = 'ذخیره‌ی تغییرات';
+    $('txCancel').hidden = false;
+    setFormType(tx.t);
+    $('txAmount').value = fmtNum(tx.a);
+    $('txNote').value = tx.n;
+    setFormDate(tx.d);
+    clearErr();
+    try { $('txFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function saveTx() {
+    const a = parseNum($('txAmount').value);
+    if (!(a > 0)) {
+      $('amountBox').classList.add('invalid');
+      $('txErr').hidden = false;
+      $('txAmount').focus();
+      return;
+    }
+    clearErr();
+    const rec = { d: getFormDate(), t: state.formType, a: Math.round(a), n: $('txNote').value.trim() };
+    const editing = state.editId;
+    if (editing) {
+      LS.set('tx.' + editing, JSON.stringify(rec));
+    } else {
+      const id = newTxId();
+      LS.set('tx.' + id, JSON.stringify(rec));
+      const mk = rec.d.slice(0, 7);
+      if (state.filter !== 'all' && state.filter !== mk) state.filter = 'all';
+    }
+    resetTxForm();
+    renderLedger();
+  }
+
+  function txRowHtml(x) {
+    const t = TYPES[x.t] || TYPES.other;
+    if (state.confirmDel === x.id) {
+      return '<li class="tx confirm" data-id="' + esc(x.id) + '">'
+        + '<div class="tx-info"><div class="tx-title">این تراکنش حذف شود؟</div>'
+        + '<div class="tx-meta">' + esc(x.n || t.label) + ' · ' + fmtT(x.a) + ' تومان</div></div>'
+        + '<div class="tx-confirm"><button type="button" class="chip danger" data-act="delYes">حذف</button>'
+        + '<button type="button" class="chip" data-act="delNo">نه</button></div>'
+        + '</li>';
+    }
+    const title = x.n || t.label;
+    const meta = (x.n ? t.label + ' · ' : '') + dateFa(x.d);
+    const amt = (t.income ? '+' : '−') + fmtT(x.a);
+    return '<li class="tx" data-id="' + esc(x.id) + '">'
+      + '<div class="tx-info"><div class="tx-title">' + esc(title) + '</div>'
+      + '<div class="tx-meta"><i class="dot ' + t.dot + '"></i>' + esc(meta) + '</div></div>'
+      + '<div class="tx-side"><div class="tx-amt ' + (t.income ? 'in' : 'out') + '">' + amt + '</div>'
+      + '<div class="tx-btns">'
+      + '<button type="button" class="iconbtn" data-act="edit" aria-label="ویرایش"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg></button>'
+      + '<button type="button" class="iconbtn" data-act="del" aria-label="حذف"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>'
+      + '</div></div></li>';
+  }
+
+  function renderMonthChips(all) {
+    const months = [];
+    all.forEach(x => {
+      const mk = x.d.slice(0, 7);
+      if (months.indexOf(mk) === -1) months.push(mk);
+    });
+    months.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+    if (state.filter !== 'all' && months.indexOf(state.filter) === -1) state.filter = 'all';
+    let html = '<button type="button" class="chip" data-month="all" aria-pressed="' + (state.filter === 'all' ? 'true' : 'false') + '">همه</button>';
+    months.forEach(mk => {
+      html += '<button type="button" class="chip" data-month="' + esc(mk) + '" aria-pressed="' + (state.filter === mk ? 'true' : 'false') + '">' + monthLabel(mk) + '</button>';
+    });
+    $('monthChips').innerHTML = html;
+  }
+
+  function renderLedger() {
+    const all = allTx();
+    renderMonthChips(all);
+    const list = state.filter === 'all' ? all : all.filter(x => x.d.indexOf(state.filter) === 0);
+    let inc = 0, exp = 0;
+    list.forEach(x => {
+      const t = TYPES[x.t];
+      if (!t) return;
+      if (t.income) inc += x.a; else exp += x.a;
+    });
+    const net = inc - exp;
+    $('sumScope').textContent = state.filter === 'all' ? 'همه‌ی ماه‌ها' : monthLabel(state.filter);
+    const netEl = $('netVal');
+    netEl.textContent = fmtT(net);
+    netEl.classList.toggle('neg', net < 0);
+    $('incVal').textContent = fmtT(inc);
+    $('expVal').textContent = fmtT(exp);
+    $('txCount').textContent = list.length ? fmtT(list.length) + ' مورد' : '';
+    if (!list.length) {
+      $('txList').innerHTML = '';
+      $('txEmpty').hidden = false;
+    } else {
+      $('txEmpty').hidden = true;
+      $('txList').innerHTML = list.map(txRowHtml).join('');
+    }
+  }
+
+  /* ================= monthly production plan ================= */
+  function planQty(id) {
+    return parseNum(LS.get('plan.qty.' + id, id === 'spring' ? '10000' : '0'));
+  }
+
+  function modelMinPerBox(m) {
+    return (m.areaMode === 'parts' && modelPartsHasSheetMin(m)) ? modelPartsLaserMin(m) : parseNum(m.minutes);
+  }
+
+  function planModelRowHtml(id) {
+    const m = getModel(id);
+    const q = planQty(id);
+    const nm = m.name || 'بدون نام';
+    return '<div class="plan-model" data-plan-model="' + esc(id) + '">'
+      + '<div class="plan-model-head">'
+      + '<span class="plan-model-name" data-plan-name="' + esc(id) + '">' + esc(nm) + '</span>'
+      + '<span class="plan-model-meta" data-plan-meta="' + esc(id) + '"></span>'
+      + '</div>'
+      + '<div class="plan-model-fields">'
+      + '<label class="plan-field"><span class="plan-field-label">تعداد در ماه</span>'
+      + '<div class="box"><input data-plan-qty="' + esc(id) + '" inputmode="numeric" autocomplete="off" placeholder="۰" value="' + (q > 0 ? fmtNum(q) : '') + '" aria-label="تعداد تولید ماهانه‌ی ' + esc(nm) + '"><span class="suffix">جعبه</span></div></label>'
+      + '<label class="plan-field"><span class="plan-field-label">مونتاژ هر جعبه</span>'
+      + '<div class="box"><input data-plan-asm="' + esc(id) + '" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + fmtNum(parseNum(m.assembly)) + '" aria-label="دستمزد مونتاژ هر جعبه‌ی ' + esc(nm) + '"><span class="suffix">تومان</span></div></label>'
+      + '</div></div>';
+  }
+
+  function renderPlanModels() {
+    let html = '';
+    getModelIds().forEach(id => { html += planModelRowHtml(id); });
+    $('planModels').innerHTML = html;
+  }
+
+  function computePlan() {
+    const ids = getModelIds();
+    const fx = getFixed();
+    const laserRate = getLaserRate();
+    const capacityMin = HEADS * fx.hours * 60;
+    const workerPerMin = capacityMin > 0 ? fx.operatorMonthly / capacityMin : 0;
+    const rentElecMonthly = fx.rent + fx.electricity;
+    const rentElecPerMin = capacityMin > 0 ? rentElecMonthly / capacityMin : 0;
+    const mats = [], matBy = {}, exts = [], extBy = {}, rows = [];
+    let totalQty = 0, totalMin = 0, matTotal = 0, extrasTotal = 0, asmTotal = 0;
+
+    function addMatUse(mid, kind, amount, cost) {
+      let o = matBy[mid];
+      if (!o) { o = { id: mid, sheets: 0, cm2: 0, cost: 0 }; matBy[mid] = o; mats.push(o); }
+      if (kind === 'sheet') o.sheets += amount; else o.cm2 += amount;
+      o.cost += cost;
+    }
+
+    ids.forEach(id => {
+      const qty = planQty(id);
+      if (!(qty > 0)) return;
+      const m = getModel(id);
+      const minPerBox = modelMinPerBox(m);
+      const minutes = qty * minPerBox;
+      let mMatCost = 0;
+      if (m.areaMode === 'parts') {
+        m.parts.forEach(p => {
+          if (!(p && p.count > 0)) return;
+          const mid = partMatId(p);
+          const mat = getMat(mid);
+          const c = partCost(p) * qty;
+          mMatCost += c;
+          if (mat.unit === 'sheet') addMatUse(mid, 'sheet', qty / p.count, c);
+          else addMatUse(mid, 'cm2', qty * (mat.w * mat.h) / p.count, c);
+        });
+      } else {
+        const a = parseNum(m.area);
+        if (a > 0) {
+          const mat = getMat(state.matId);
+          const c = a * matPerCm2(mat) * qty;
+          mMatCost += c;
+          if (mat.unit === 'sheet') {
+            const sa = mat.w * mat.h;
+            if (sa > 0) addMatUse(mat.id, 'sheet', a * qty / sa, c);
+          } else {
+            addMatUse(mat.id, 'cm2', a * qty, c);
+          }
+        }
+      }
+      let mExtCost = 0;
+      (m.extras || []).forEach(x => {
+        const pack = x.pack > 0 ? x.pack : 1;
+        const perBox = x.perBox > 0 ? x.perBox : 1;
+        const units = qty / (pack * perBox);
+        const c = units * (x.price > 0 ? x.price : 0);
+        mExtCost += c;
+        if (!(units > 0)) return;
+        const key = (x.name || '') + '|' + x.price + '|' + pack + '|' + perBox;
+        let e = extBy[key];
+        if (!e) {
+          e = { name: String(x.name || '').trim() || 'قلم بی‌نام', units: 0, cost: 0, price: x.price, pack: pack, perBox: perBox, covers: pack * perBox };
+          extBy[key] = e; exts.push(e);
+        }
+        e.units += units;
+        e.cost += c;
+      });
+      const asmCost = parseNum(m.assembly) * qty;
+      totalQty += qty;
+      totalMin += minutes;
+      matTotal += mMatCost;
+      extrasTotal += mExtCost;
+      asmTotal += asmCost;
+      rows.push({
+        id: id, name: m.name || 'بدون نام', qty: qty, minPerBox: minPerBox, minutes: minutes,
+        matCost: mMatCost, extrasCost: mExtCost, asmCost: asmCost,
+        workerCost: minutes * workerPerMin, rentElecCost: minutes * rentElecPerMin,
+        laserIncome: minutes * laserRate
+      });
+    });
+
+    const laserIncome = totalMin * laserRate;
+    const workerTotal = totalMin * workerPerMin;
+    const rentElecShare = totalMin * rentElecPerMin;
+    const costTotal = matTotal + extrasTotal + workerTotal + asmTotal + rentElecShare;
+    return {
+      fx: fx, laserRate: laserRate, capacityMin: capacityMin,
+      workerPerMin: workerPerMin, rentElecMonthly: rentElecMonthly, rentElecPerMin: rentElecPerMin,
+      mats: mats, exts: exts, rows: rows, totalQty: totalQty, totalMin: totalMin,
+      matTotal: matTotal, extrasTotal: extrasTotal, asmTotal: asmTotal,
+      workerTotal: workerTotal, rentElecShare: rentElecShare, costTotal: costTotal,
+      laserIncome: laserIncome, costWithLaser: costTotal + laserIncome,
+      laserNetShare: laserIncome - rentElecShare, laserNetFull: laserIncome - rentElecMonthly
+    };
+  }
+
+  function planItemHtml(name, amount, sub) {
+    return '<li class="plan-item"><div class="plan-item-main">'
+      + '<span class="plan-item-name">' + name + '</span>'
+      + '<span class="plan-item-amt">' + amount + '</span></div>'
+      + (sub ? '<div class="plan-item-sub">' + sub + '</div>' : '')
+      + '</li>';
+  }
+  function planRowHtml(label, amount, total) {
+    return '<div class="plan-row' + (total ? ' total' : '') + '"><span>' + label + '</span><b>' + amount + '</b></div>';
+  }
+
+  function renderPlanResults(p) {
+    const el = $('planResults');
+    if (!p.rows.length) {
+      el.innerHTML = '<div class="plan-empty">تعداد تولید ماهانه‌ی حداقل یکی از مدل‌های بالا را وارد کن تا مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب شود.</div>';
+      return;
+    }
+    const capTxt = fmtT(p.capacityMin);
+    let h = '';
+    h += '<div class="plan-hero">'
+      + '<div class="plan-hero-label">جمع دقیقه‌ی لیزر کل برنامه</div>'
+      + '<div class="plan-hero-row"><b>' + fmtPer(p.totalMin) + '</b><span>دقیقه-هد</span></div>'
+      + '<div class="plan-hero-sub">'
+      + (p.totalMin > 0 ? '≈ ' + fmtPer(p.totalMin / (HEADS * 60)) + ' ساعت کار ۴ هد · ' : '')
+      + fmtT(p.totalQty) + ' جعبه در ماه</div>'
+      + '</div>';
+
+    /* materials */
+    h += '<div class="plan-block"><div class="plan-block-title">مواد اولیه به تفکیک جنس</div>';
+    if (!p.mats.length) {
+      h += '<div class="plan-empty">مصرف جنسی برای این برنامه ثبت نشده؛ قطعه‌ها و «تعداد در صفحه» را در حساب‌گر قیمت کامل کن.</div>';
+    } else {
+      h += '<ul class="plan-list">';
+      p.mats.forEach(o => {
+        const mat = getMat(o.id);
+        let sub;
+        if (mat.unit === 'sheet') {
+          sub = fmtPer(o.sheets) + ' صفحه لازم است · هر صفحه ' + fmtNum(mat.w) + '×' + fmtNum(mat.h) + ' سانتی‌متر، ' + fmtT(mat.price) + ' تومان';
+        } else {
+          sub = fmtNum(Math.round(o.cm2)) + ' سانتی‌متر مربع (' + fmtPer(o.cm2 / 10000) + ' متر مربع) · هر سانتی‌متر مربع ' + fmtNum(matPerCm2(mat)) + ' تومان';
+        }
+        h += planItemHtml(esc(mat.name || 'جنس'), fmtT(o.cost) + ' تومان', sub);
+      });
+      h += '</ul>';
+      h += planRowHtml('جمع مواد اولیه', fmtT(p.matTotal) + ' تومان', false);
+    }
+    h += '</div>';
+
+    /* consumables */
+    h += '<div class="plan-block"><div class="plan-block-title">مصرفی و بسته‌بندی به تفکیک قلم</div>';
+    if (!p.exts.length) {
+      h += '<div class="plan-empty">قلم مصرفی‌ای برای این برنامه ثبت نشده.</div>';
+    } else {
+      h += '<ul class="plan-list">';
+      p.exts.forEach(e => {
+        const word = e.pack === 1 ? 'عدد' : 'بسته/کیلو';
+        h += planItemHtml(esc(e.name), fmtT(e.cost) + ' تومان',
+          fmtPer(e.units) + ' ' + word + ' لازم است · هر واحد برای ' + fmtNum(e.covers) + ' جعبه · قیمت هر واحد ' + fmtT(e.price) + ' تومان');
+      });
+      h += '</ul>';
+    }
+    h += planRowHtml('جمع کل مواد و مصرفی', fmtT(p.matTotal + p.extrasTotal) + ' تومان', false);
+    h += '</div>';
+
+    /* production costs */
+    h += '<div class="plan-block"><div class="plan-block-title">هزینه‌های تولید ماهانه</div><ul class="plan-list">';
+    h += planItemHtml('پول کارگر پا دستگاه', fmtT(p.workerTotal) + ' تومان',
+      p.capacityMin > 0
+        ? 'هر دقیقه-هد ' + fmtT(p.workerPerMin) + ' تومان · دستمزد ماهانه ' + fmtT(p.fx.operatorMonthly) + ' تومان ÷ ' + capTxt + ' دقیقه-هد ظرفیت'
+        : 'ساعت کار لیزر در ماه را در «تنظیمات سریع برنامه» وارد کن.');
+    h += planItemHtml('هزینه‌ی مونتاژ', fmtT(p.asmTotal) + ' تومان',
+      p.rows.filter(r => r.asmCost > 0).map(r => fmtT(r.asmCost / r.qty) + ' × ' + fmtT(r.qty) + ' ' + esc(r.name)).join(' + ') || 'دستمزد مونتاژی ثبت نشده.');
+    h += planItemHtml('سهم اجاره و برق', fmtT(p.rentElecShare) + ' تومان',
+      p.capacityMin > 0
+        ? 'هر دقیقه-هد ' + fmtT(p.rentElecPerMin) + ' تومان · (اجاره ' + fmtT(p.fx.rent) + ' + برق ' + fmtT(p.fx.electricity) + ') ÷ ' + capTxt + ' دقیقه-هد ظرفیت ماهانه'
+        : 'ظرفیت ماهانه‌ی لیزر صفر است.');
+    h += '</ul>';
+    if (p.capacityMin > 0 && p.totalMin > p.capacityMin) {
+      h += '<div class="plan-note">دقیقه‌ی این برنامه (' + fmtPer(p.totalMin) + ') از ظرفیت ماهانه (' + capTxt + ' دقیقه-هد) بیشتر است؛ سهم کارگر و اجاره و برق با همان نرخ ظرفیت حساب شده، یعنی در حکم اضافه‌کاری.</div>';
+    }
+    h += planRowHtml('جمع کل بهای تمام‌شده‌ی تولید ماهانه', fmtT(p.costTotal) + ' تومان', true);
+    h += '</div>';
+
+    /* laser */
+    h += '<div class="plan-block"><div class="plan-block-title">سود دقیقه‌ی لیزر</div><ul class="plan-list">';
+    h += planItemHtml('درآمد دقیقه‌ی لیزر', fmtT(p.laserIncome) + ' تومان',
+      fmtT(p.laserRate) + ' تومان × ' + fmtPer(p.totalMin) + ' دقیقه-هد');
+    h += planItemHtml('سود خالص لیزر پس از کسر اجاره و برق', fmtT(p.laserNetShare) + ' تومان',
+      'با سهم دقیقه‌ای: ' + fmtT(p.laserIncome) + ' − ' + fmtT(p.rentElecShare)
+      + ' · با کل اجاره و برق ماه: ' + fmtT(p.laserIncome) + ' − ' + fmtT(p.rentElecMonthly) + ' = ' + fmtT(p.laserNetFull) + ' تومان');
+    h += '</ul>';
+    h += '<div class="plan-note">سهم دقیقه‌ای = (اجاره + برق ماهانه) ÷ ظرفیت ماهانه‌ی لیزر (' + (p.fx.hours > 0 ? fmtNum(p.fx.hours) + ' ساعت × ۴ هد × ۶۰ دقیقه = ' + capTxt + ' دقیقه-هد' : 'هنوز وارد نشده') + ') × دقیقه‌ی این تولید. اگر بخشی از ظرفیت ماه پر نشود، اجاره و برق آن بخش به تولیدهای دیگر یا ماه‌های بعد می‌ماند.</div>';
+    h += planRowHtml('جمع هزینه‌ها با احتساب نرخ لیزر (قیمت تمام‌شده‌ی حساب‌گر)', fmtT(p.costWithLaser) + ' تومان', true);
+    h += '</div>';
+
+    /* per model */
+    h += '<div class="plan-block"><div class="plan-block-title">به تفکیک مدل</div><ul class="plan-list">';
+    p.rows.forEach(r => {
+      const sum = r.matCost + r.extrasCost + r.asmCost + r.workerCost + r.rentElecCost;
+      h += planItemHtml(esc(r.name) + ' × ' + fmtT(r.qty), fmtPer(r.minutes) + ' دقیقه',
+        'مواد ' + fmtT(r.matCost) + ' · مصرفی ' + fmtT(r.extrasCost) + ' · مونتاژ ' + fmtT(r.asmCost) + ' · کارگر ' + fmtT(r.workerCost) + ' · اجاره/برق ' + fmtT(r.rentElecCost) + ' → جمع ' + fmtT(sum) + ' تومان');
+    });
+    h += '</ul></div>';
+
+    el.innerHTML = h;
+  }
+
+  function planTxList(p) {
+    const out = [];
+    if (p.laserIncome > 0) out.push({ t: 'sale', a: p.laserIncome, n: 'درآمد دقیقه‌ی لیزر — برنامه‌ی تولید ماهانه' });
+    if (p.matTotal > 0) out.push({ t: 'mat', a: p.matTotal, n: 'مواد اولیه — برنامه‌ی تولید ماهانه' });
+    if (p.extrasTotal > 0) out.push({ t: 'other', a: p.extrasTotal, n: 'مصرفی و بسته‌بندی — برنامه‌ی تولید ماهانه' });
+    if (p.workerTotal > 0) out.push({ t: 'other', a: p.workerTotal, n: 'کارگر پا دستگاه — برنامه‌ی تولید ماهانه' });
+    if (p.rentElecShare > 0) out.push({ t: 'other', a: p.rentElecShare, n: 'اجاره و برق (سهم دقیقه‌ای) — برنامه‌ی تولید ماهانه' });
+    if (p.asmTotal > 0) out.push({ t: 'asm', a: p.asmTotal, n: 'مونتاژ — برنامه‌ی تولید ماهانه' });
+    return out;
+  }
+
+  function postPlanSummary() {
+    const p = computePlan();
+    const list = planTxList(p);
+    if (!list.length) return;
+    const d = todayStr();
+    list.forEach(x => {
+      const id = newTxId();
+      LS.set('tx.' + id, JSON.stringify({ d: d, t: x.t, a: Math.round(x.a), n: x.n.slice(0, 80) }));
+    });
+    const mk = d.slice(0, 7);
+    if (state.filter !== 'all' && state.filter !== mk) state.filter = 'all';
+    $('planPostBar').hidden = true;
+    $('planPostMsg').textContent = toFa(list.length) + ' تراکنش با تاریخ ' + dateFa(d) + ' در دفتر ثبت شد؛ در همین تب پایین‌تر می‌بینی‌شان.';
+    renderLedger();
+  }
+
+  function updatePlan() {
+    const res = $('planResults');
+    if (!res) return;
+    const fx = getFixed();
+    document.querySelectorAll('#planOpModeChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.planOpmode === fx.operatorMode));
+    });
+    const opUnit = $('planOpUnit');
+    if (opUnit) opUnit.textContent = fx.operatorMode === 'hourly4' ? 'تومان در ساعت' : 'تومان در ماه';
+    const capHint = $('planCapHint');
+    if (capHint) {
+      if (fx.hours > 0) {
+        const capMin = HEADS * fx.hours * 60;
+        const workerPerMin = fx.operatorMonthly / capMin;
+        const rentElecPerMin = (fx.rent + fx.electricity) / capMin;
+        capHint.textContent = 'ظرفیت ماهانه‌ی لیزر: ' + fmtNum(fx.hours) + ' ساعت × ۴ هد = ' + fmtT(capMin) + ' دقیقه-هد · سهم هر دقیقه-هد: کارگر ' + fmtT(workerPerMin) + ' تومان، اجاره و برق ' + fmtT(rentElecPerMin) + ' تومان. تقسیم هزینه‌های ثابت در برنامه بر اساس دقیقه‌ی کار لیزر است.';
+      } else {
+        capHint.textContent = 'ساعت کار لیزر در ماه را وارد کن تا سهم کارگر و اجاره و برق روی دقیقه‌های تولید حساب شود.';
+      }
+    }
+    getModelIds().forEach(id => {
+      const m = getModel(id);
+      const nmEl = document.querySelector('[data-plan-name="' + id + '"]');
+      if (nmEl) nmEl.textContent = m.name || 'بدون نام';
+      const meta = document.querySelector('[data-plan-meta="' + id + '"]');
+      if (!meta) return;
+      const mpb = modelMinPerBox(m);
+      const q = planQty(id);
+      if (mpb > 0) meta.textContent = fmtPer(mpb) + ' دقیقه لیزر هر جعبه' + (q > 0 ? ' · ' + fmtPer(mpb * q) + ' دقیقه برای ' + fmtT(q) + ' جعبه' : '');
+      else meta.textContent = 'دقیقه‌ی لیزر این مدل ثبت نشده';
+    });
+    const p = computePlan();
+    renderPlanResults(p);
+    const postBtn = $('planPostBtn');
+    if (postBtn) postBtn.hidden = !p.rows.length;
+    const postBar = $('planPostBar');
+    if (postBar && !p.rows.length) postBar.hidden = true;
+  }
+
+  /* ================= invoice ================= */
+  const INV_DEF = {
+    shopName: 'تولیدی محصولات فرهنگی معین',
+    shopPhone: '09127502680',
+    shopAddress: '',
+    number: '1405-101',
+    customer: '',
+    customerPhone: '',
+    discount: '0',
+    note: ''
+  };
+  const INV_DOC_LABELS = { sale: 'فاکتور فروش', order: 'سفارش تولید' };
+  const INV_C_FONT = 'Tahoma, "Geeza Pro", "SF Arabic", Arial, sans-serif';
+
+  function invDocType() {
+    return LS.get('inv.docType', 'sale') === 'order' ? 'order' : 'sale';
+  }
+  function invShop() {
+    return {
+      name: LS.get('inv.shopName', INV_DEF.shopName),
+      phone: LS.get('inv.shopPhone', INV_DEF.shopPhone),
+      address: LS.get('inv.shopAddress', INV_DEF.shopAddress),
+      logo: LS.get('inv.logo', '')
+    };
+  }
+  function normalizeInvItem(x) {
+    const o = (x && typeof x === 'object') ? x : {};
+    return {
+      model: typeof o.model === 'string' ? o.model : 'custom',
+      name: typeof o.name === 'string' ? o.name : '',
+      qty: parseNum(o.qty),
+      unitPrice: parseNum(o.unitPrice)
+    };
+  }
+  function loadInvItems() {
+    let arr = null;
+    try {
+      const a = JSON.parse(LS.get('inv.items', 'null'));
+      if (Array.isArray(a)) arr = a.map(normalizeInvItem);
+    } catch (e) {}
+    if (!arr || !arr.length) arr = [{ model: 'custom', name: '', qty: 1, unitPrice: 0 }];
+    return arr;
+  }
+  function saveInvItems() {
+    LS.set('inv.items', JSON.stringify(state.invItems.map(it => ({
+      model: it.model || 'custom',
+      name: it.name || '',
+      qty: parseNum(it.qty),
+      unitPrice: parseNum(it.unitPrice)
+    }))));
+  }
+  function invRowTotal(it) {
+    return Math.round(parseNum(it.qty) * parseNum(it.unitPrice));
+  }
+  function invDateStr() {
+    const raw = LS.get('inv.date', '');
+    const p = parseJDateStr(raw);
+    if (p.jy > 1200 && p.jm >= 1 && p.jm <= 12 && p.jd >= 1 && p.jd <= 31) return raw;
+    return todayStr();
+  }
+  function invModelCost(id) {
+    const m = getModel(id);
+    const mat = getMat(state.matId);
+    const laserRate = getLaserRate();
+    const useAutoMinutes = m.areaMode === 'parts' && modelPartsHasSheetMin(m);
+    const minutes = useAutoMinutes ? modelPartsLaserMin(m) : parseNum(m.minutes);
+    const laser = minutes * laserRate;
+    const material = m.areaMode === 'parts' ? modelPartsCost(m) : parseNum(m.area) * matPerCm2(mat);
+    const extrasCost = modelExtrasCost(m);
+    const fx = getFixed();
+    const fp = fixedParts(fx, minutes);
+    const assembly = parseNum(m.assembly);
+    return laser + material + extrasCost + fp.worker + fp.rentElec + assembly;
+  }
+
+  /* ---- invoice date selects ---- */
+  function fillInvDateSelects() {
+    const cy = todayJ().jy;
+    let mh = '';
+    for (let m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + J_MONTHS[m] + '</option>';
+    $('invMonth').innerHTML = mh;
+    let yh = '';
+    [cy - 1, cy, cy + 1].forEach(y => { yh += '<option value="' + y + '">' + toFa(y) + '</option>'; });
+    $('invYear').innerHTML = yh;
+    setInvDateForm(invDateStr());
+  }
+  function syncInvDayOptions(keepDay) {
+    const jy = +$('invYear').value, jm = +$('invMonth').value;
+    const days = jDays(jy, jm);
+    let cur = keepDay ? keepDay : (+($('invDay').value) || 1);
+    cur = Math.min(cur, days);
+    let html = '';
+    for (let d = 1; d <= days; d++) html += '<option value="' + d + '">' + toFa(d) + '</option>';
+    $('invDay').innerHTML = html;
+    $('invDay').value = String(cur);
+  }
+  function setInvDateForm(dstr) {
+    let p = parseJDateStr(dstr);
+    if (!p.jy || !p.jm || !p.jd || p.jm < 1 || p.jm > 12) {
+      dstr = todayStr();
+      p = parseJDateStr(dstr);
+    }
+    const ySel = $('invYear');
+    let found = false;
+    for (let i = 0; i < ySel.options.length; i++) { if (+ySel.options[i].value === p.jy) { found = true; break; } }
+    if (!found) {
+      const o = document.createElement('option');
+      o.value = String(p.jy);
+      o.textContent = toFa(p.jy);
+      ySel.appendChild(o);
+    }
+    ySel.value = String(p.jy);
+    $('invMonth').value = String(p.jm);
+    syncInvDayOptions(p.jd);
+    $('invDay').value = String(p.jd);
+  }
+  function getInvDate() {
+    return $('invYear').value + '-' + pad2(+$('invMonth').value) + '-' + pad2(+$('invDay').value);
+  }
+
+  /* ---- invoice logo ---- */
+  function compressLogo(file) {
+    return new Promise((resolve, reject) => {
+      try {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const max = 240;
+              const iw = img.naturalWidth || img.width;
+              const ih = img.naturalHeight || img.height;
+              const scale = Math.min(1, max / iw, max / ih);
+              const w = Math.max(1, Math.round(iw * scale));
+              const h = Math.max(1, Math.round(ih * scale));
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const cx = c.getContext('2d');
+              const isPng = file.type === 'image/png';
+              if (!isPng) { cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, w, h); }
+              cx.drawImage(img, 0, 0, w, h);
+              resolve(isPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
+            } catch (err) { reject(err); }
+          };
+          img.onerror = () => reject(new Error('image'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('read'));
+        reader.readAsDataURL(file);
+      } catch (err) { reject(err); }
+    });
+  }
+  function loadInvLogoImage(src) {
+    state.invLogoImg = null;
+    if (!src) return;
+    try {
+      const img = new Image();
+      img.onload = () => { state.invLogoImg = img; };
+      img.src = src;
+    } catch (e) {}
+  }
+  function currentInvLogoImg() {
+    if (state.invLogoImg && state.invLogoImg.complete && state.invLogoImg.naturalWidth > 0) return state.invLogoImg;
+    const src = LS.get('inv.logo', '');
+    if (!src) return null;
+    try {
+      const img = new Image();
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) { state.invLogoImg = img; return img; }
+    } catch (e) {}
+    return null;
+  }
+  function refreshInvLogoUI() {
+    const logo = LS.get('inv.logo', '');
+    const img = $('invLogoImg');
+    if (!img) return;
+    if (logo) {
+      img.src = logo;
+      img.hidden = false;
+      $('invLogoEmpty').hidden = true;
+      $('invLogoDel').hidden = false;
+    } else {
+      img.removeAttribute('src');
+      img.hidden = true;
+      $('invLogoEmpty').hidden = false;
+      $('invLogoDel').hidden = true;
+    }
+  }
+
+  /* ---- invoice items ---- */
+  function invModelOptionsHtml(selected) {
+    const ids = getModelIds();
+    let html = '';
+    ids.forEach(id => {
+      const m = getModel(id);
+      html += '<option value="' + esc(id) + '"' + (id === selected ? ' selected' : '') + '>' + esc(m.name || 'بدون نام') + '</option>';
+    });
+    const custom = ids.indexOf(selected) === -1;
+    html += '<option value="custom"' + (custom ? ' selected' : '') + '>آیتم دلخواه</option>';
+    return html;
+  }
+  function renderInvoiceItems() {
+    const el = $('invItems');
+    if (!el) return;
+    let html = '';
+    state.invItems.forEach((it, i) => {
+      const n = toFa(i + 1);
+      const hasModel = it.model && it.model !== 'custom' && getModelIds().indexOf(it.model) !== -1;
+      html += '<div class="inv-item" data-inv-item="' + i + '">'
+        + '<div class="inv-item-head">'
+        + '<span class="inv-item-num">ردیف ' + n + '</span>'
+        + (state.invItems.length > 1
+          ? '<button type="button" class="iconbtn danger" data-inv-remove="' + i + '" aria-label="حذف ردیف ' + n + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>'
+          : '')
+        + '</div>'
+        + '<div class="sel"><select data-inv-model="' + i + '" aria-label="انتخاب مدل ردیف ' + n + '">' + invModelOptionsHtml(it.model) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>'
+        + '<div class="box grow"><input data-inv-row="' + i + '" data-inv-field="name" type="text" maxlength="60" autocomplete="off" placeholder="نام کالا" value="' + esc(it.name) + '" aria-label="نام کالای ردیف ' + n + '"></div>'
+        + '<div class="inv-item-grid">'
+        + '<label class="inv-mini"><span class="inv-mini-label">تعداد</span><div class="box"><input data-inv-row="' + i + '" data-inv-field="qty" inputmode="numeric" autocomplete="off" placeholder="۱" value="' + (it.qty > 0 ? fmtNum(it.qty) : '') + '" aria-label="تعداد ردیف ' + n + '"></div></label>'
+        + '<label class="inv-mini"><span class="inv-mini-label">فی (تومان)</span><div class="box"><input data-inv-row="' + i + '" data-inv-field="price" inputmode="numeric" autocomplete="off" placeholder="۰" value="' + (it.unitPrice > 0 ? fmtNum(it.unitPrice) : '') + '" aria-label="فی ردیف ' + n + '"></div></label>'
+        + '</div>'
+        + '<div class="inv-item-foot"><span>جمع ردیف</span><b data-inv-row-total="' + i + '">' + fmtT(invRowTotal(it)) + ' تومان</b></div>'
+        + '<div class="hint" data-inv-live="' + i + '"' + (hasModel ? '' : ' hidden') + '></div>'
+        + '</div>';
+    });
+    el.innerHTML = html;
+    updateInvRowDisplays();
+  }
+  function updateInvRowDisplays() {
+    state.invItems.forEach((it, i) => {
+      const tot = document.querySelector('[data-inv-row-total="' + i + '"]');
+      if (tot) tot.textContent = fmtT(invRowTotal(it)) + ' تومان';
+      const live = document.querySelector('[data-inv-live="' + i + '"]');
+      if (!live) return;
+      if (it.model && it.model !== 'custom' && getModelIds().indexOf(it.model) !== -1) {
+        live.hidden = false;
+        live.textContent = 'بهای تمام‌شده‌ی زنده‌ی حساب‌گر: ' + fmtT(invModelCost(it.model)) + ' تومان · فی را برای قیمت فروش می‌توانی ویرایش کنی.';
+      } else {
+        live.hidden = true;
+        live.textContent = '';
+      }
+    });
+  }
+  function applyInvModel(idx, modelId) {
+    const it = state.invItems[idx];
+    if (!it) return;
+    if (modelId === 'custom' || getModelIds().indexOf(modelId) === -1) {
+      it.model = 'custom';
+    } else {
+      const m = getModel(modelId);
+      it.model = modelId;
+      it.name = m.name || 'بدون نام';
+      it.unitPrice = Math.round(invModelCost(modelId));
+      if (!(it.qty > 0)) it.qty = 1;
+    }
+    saveInvItems();
+    renderInvoiceItems();
+    invalidateInvPost();
+    renderInvoicePreview();
+  }
+
+  /* ---- invoice data & preview ---- */
+  function invItemRows() {
+    const out = [];
+    state.invItems.forEach(it => {
+      const qty = parseNum(it.qty);
+      const price = parseNum(it.unitPrice);
+      const name = String(it.name || '').trim();
+      if (!name && !(price > 0) && !(it.model && it.model !== 'custom')) return;
+      let label = name;
+      if (!label) {
+        if (it.model && it.model !== 'custom' && getModelIds().indexOf(it.model) !== -1) label = getModel(it.model).name || 'کالا';
+        else label = 'کالای بدون نام';
+      }
+      out.push({ name: label, qty: qty, unitPrice: price, total: Math.round(qty * price) });
+    });
+    return out;
+  }
+  function invTotals(rows) {
+    let subtotal = 0;
+    rows.forEach(r => { subtotal += r.total; });
+    const discount = Math.max(0, Math.round(parseNum(LS.get('inv.discount', INV_DEF.discount))));
+    return { subtotal: subtotal, discount: discount, payable: Math.max(0, subtotal - discount) };
+  }
+  function getInvoiceData() {
+    const shop = invShop();
+    const rows = invItemRows();
+    const tt = invTotals(rows);
+    const dt = invDocType();
+    const dateStr = invDateStr();
+    return {
+      docType: dt,
+      docLabel: INV_DOC_LABELS[dt],
+      customerLabel: dt === 'order' ? 'سفارش‌دهنده' : 'خریدار',
+      shopName: shop.name || INV_DEF.shopName,
+      shopPhone: shop.phone || '',
+      shopAddress: shop.address || '',
+      logo: shop.logo || '',
+      number: LS.get('inv.number', INV_DEF.number) || '',
+      date: dateStr,
+      dateLabel: dateFa(dateStr),
+      customer: LS.get('inv.customer', INV_DEF.customer),
+      customerPhone: LS.get('inv.customerPhone', INV_DEF.customerPhone),
+      note: LS.get('inv.note', INV_DEF.note),
+      rows: rows,
+      subtotal: tt.subtotal,
+      discount: tt.discount,
+      payable: tt.payable
+    };
+  }
+  function renderInvoicePreview() {
+    const el = $('invPreview');
+    if (!el) return;
+    const d = getInvoiceData();
+    let rowsHtml = '';
+    if (!d.rows.length) {
+      rowsHtml = '<tr class="pv-empty-row"><td colspan="5">هنوز ردیفی اضافه نشده؛ از بالا مدل را انتخاب کن یا «افزودن ردیف» را بزن.</td></tr>';
+    } else {
+      d.rows.forEach((r, i) => {
+        rowsHtml += '<tr>'
+          + '<td class="pv-c">' + toFa(i + 1) + '</td>'
+          + '<td>' + esc(r.name) + '</td>'
+          + '<td class="pv-c">' + (r.qty > 0 ? fmtNum(r.qty) : '—') + '</td>'
+          + '<td class="pv-num">' + (r.unitPrice > 0 ? fmtT(r.unitPrice) : '—') + '</td>'
+          + '<td class="pv-num">' + fmtT(r.total) + '</td>'
+          + '</tr>';
+      });
+    }
+    let html = '<div class="pv-head">'
+      + '<div class="pv-brand">'
+      + (d.logo ? '<img class="pv-logo" src="' + esc(d.logo) + '" alt="لوگوی کارگاه">' : '')
+      + '<div class="pv-brand-text">'
+      + '<div class="pv-shop">' + esc(d.shopName || 'نام کارگاه') + '</div>'
+      + (d.shopPhone ? '<div class="pv-sub">تلفن: <span dir="ltr">' + esc(toFa(d.shopPhone)) + '</span></div>' : '')
+      + (d.shopAddress ? '<div class="pv-sub">' + esc(d.shopAddress) + '</div>' : '')
+      + '</div></div>'
+      + '<div class="pv-doc">'
+      + '<div class="pv-doc-title">' + esc(d.docLabel) + '</div>'
+      + (d.number ? '<div class="pv-meta">شماره: <b>' + esc(toFa(d.number)) + '</b></div>' : '')
+      + '<div class="pv-meta">تاریخ: <b>' + esc(d.dateLabel) + '</b></div>'
+      + '</div></div>'
+      + '<div class="pv-customer">'
+      + '<div><span>' + esc(d.customerLabel) + ':</span> <b>' + esc(d.customer || '—') + '</b></div>'
+      + '<div><span>تلفن:</span> <b dir="ltr">' + esc(d.customerPhone ? toFa(d.customerPhone) : '—') + '</b></div>'
+      + '</div>'
+      + '<table class="pv-table"><thead><tr>'
+      + '<th class="pv-c">ردیف</th><th>شرح کالا</th><th class="pv-c">تعداد</th><th class="pv-num">فی (تومان)</th><th class="pv-num">جمع (تومان)</th>'
+      + '</tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+      + '<div class="pv-totals">'
+      + '<div class="pv-total-row"><span>جمع کل</span><b>' + fmtT(d.subtotal) + ' تومان</b></div>'
+      + '<div class="pv-total-row"><span>تخفیف</span><b>' + fmtT(d.discount) + ' تومان</b></div>'
+      + '<div class="pv-total-row pv-pay"><span>مبلغ قابل پرداخت</span><b>' + fmtT(d.payable) + ' تومان</b></div>'
+      + '</div>'
+      + (d.note ? '<div class="pv-note"><b>یادداشت:</b> ' + esc(d.note) + '</div>' : '')
+      + '<div class="pv-thanks">' + esc(d.shopName || '') + (d.shopPhone ? ' · ' + toFa(d.shopPhone) : '') + '</div>';
+    el.innerHTML = html;
+  }
+
+  /* ---- invoice canvas PNG ---- */
+  function invCanvasFont(ctx, weight, size) {
+    ctx.font = weight + ' ' + size + 'px ' + INV_C_FONT;
+  }
+  function invWrapLines(ctx, text, maxWidth) {
+    const out = [];
+    String(text == null ? '' : text).replace(/\r\n?/g, '\n').split('\n').forEach(par => {
+      if (par === '') { out.push(''); return; }
+      const words = par.split(/\s+/).filter(w => w.length);
+      let line = '';
+      const pushLine = () => { if (line) { out.push(line); line = ''; } };
+      words.forEach(wd => {
+        const test = line ? line + ' ' + wd : wd;
+        if (ctx.measureText(test).width <= maxWidth) { line = test; return; }
+        pushLine();
+        if (ctx.measureText(wd).width <= maxWidth) { line = wd; return; }
+        let chunk = '';
+        for (let i = 0; i < wd.length; i++) {
+          const t = chunk + wd[i];
+          if (ctx.measureText(t).width <= maxWidth || !chunk) chunk = t;
+          else { out.push(chunk); chunk = wd[i]; }
+        }
+        line = chunk;
+      });
+      pushLine();
+    });
+    return out.length ? out : [''];
+  }
+  function invRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+  function drawInvoiceCanvas() {
+    const d = getInvoiceData();
+    const W = 1000, M = 48;
+    const scratch = document.createElement('canvas').getContext('2d');
+
+    const logoImg = currentInvLogoImg();
+    const logoSize = 112;
+    const logoX = W - M - logoSize;
+    const logoY = 42;
+    const brandRight = logoImg ? (logoX - 26) : (W - M);
+    const brandMaxW = Math.max(240, brandRight - (M + 300));
+
+    invCanvasFont(scratch, 800, 34);
+    const shopLines = invWrapLines(scratch, d.shopName || 'نام کارگاه', brandMaxW);
+    const phoneLine = d.shopPhone ? ('تلفن: ' + toFa(d.shopPhone)) : '';
+    invCanvasFont(scratch, 400, 19);
+    const addrLines = d.shopAddress ? invWrapLines(scratch, d.shopAddress, brandMaxW) : [];
+    invCanvasFont(scratch, 800, 30);
+    const docTitleLines = invWrapLines(scratch, d.docLabel, 280);
+
+    const brandH = shopLines.length * 46 + (phoneLine ? 32 : 0) + addrLines.length * 28;
+    const docH = docTitleLines.length * 42 + 4 + (d.number ? 34 : 0) + 30;
+    const headerH = Math.max(brandH, docH, logoImg ? logoSize : 0);
+    const lineY1 = 42 + headerH + 18;
+
+    const custLines = [d.customerLabel + ': ' + (d.customer || '—')];
+    if (d.customerPhone) custLines.push('تلفن: ' + toFa(d.customerPhone));
+    const tableTop = lineY1 + 26 + custLines.length * 34 + 14;
+
+    const xRight = W - M, xLeft = M, cw = xRight - xLeft;
+    const col = [xRight, xRight - 64, xRight - 424, xRight - 524, xRight - 704, xLeft];
+    const headH = 48;
+    const rowLineH = 27;
+    const descMaxW = col[1] - col[2] - 24;
+    invCanvasFont(scratch, 500, 19);
+    const rowLayouts = d.rows.map(r => {
+      const lines = invWrapLines(scratch, r.name, descMaxW);
+      return { r: r, lines: lines, h: Math.max(50, lines.length * rowLineH + 22) };
+    });
+    let tableBodyH = 0;
+    rowLayouts.forEach(rl => { tableBodyH += rl.h; });
+    if (!rowLayouts.length) tableBodyH = 52;
+    const tableBottom = tableTop + headH + tableBodyH;
+
+    const simpleRowH = 38, payRowH = 54, totW = 430;
+    const totX = xRight - totW;
+    const totalsTop = tableBottom + 26;
+    const totalsBoxH = simpleRowH * 2 + 8 + payRowH;
+    const totalsBottom = totalsTop + totalsBoxH;
+
+    const noteTop = totalsBottom + 26;
+    let noteLines = [];
+    if (d.note && d.note.trim()) {
+      invCanvasFont(scratch, 400, 19);
+      noteLines = invWrapLines(scratch, 'یادداشت: ' + d.note.trim(), cw - 32);
+    }
+    const noteH = noteLines.length ? noteLines.length * 28 + 28 : 0;
+    const footerY = noteTop + noteH + (noteH ? 30 : 14);
+    const H = Math.ceil(footerY + 44);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+    try { ctx.direction = 'rtl'; } catch (e) {}
+    ctx.textBaseline = 'alphabetic';
+
+    let by = 42;
+    ctx.textAlign = 'right';
+    invCanvasFont(ctx, 800, 34);
+    ctx.fillStyle = '#14181F';
+    shopLines.forEach(ln => { ctx.fillText(ln, brandRight, by + 34, brandMaxW); by += 46; });
+    if (phoneLine) {
+      invCanvasFont(ctx, 500, 21);
+      ctx.fillStyle = '#3A3F47';
+      ctx.fillText(phoneLine, brandRight, by + 24, brandMaxW);
+      by += 32;
+    }
+    invCanvasFont(ctx, 400, 19);
+    ctx.fillStyle = '#5B6169';
+    addrLines.forEach(ln => { ctx.fillText(ln, brandRight, by + 21, brandMaxW); by += 28; });
+
+    if (logoImg) {
+      const ratio = Math.min(logoSize / logoImg.naturalWidth, logoSize / logoImg.naturalHeight);
+      const lw = logoImg.naturalWidth * ratio, lh = logoImg.naturalHeight * ratio;
+      ctx.drawImage(logoImg, logoX + (logoSize - lw) / 2, logoY + (logoSize - lh) / 2, lw, lh);
+    }
+
+    ctx.textAlign = 'left';
+    let dy = 42;
+    invCanvasFont(ctx, 800, 30);
+    ctx.fillStyle = '#14181F';
+    docTitleLines.forEach(ln => { ctx.fillText(ln, M, dy + 30, 280); dy += 42; });
+    dy += 4;
+    invCanvasFont(ctx, 500, 20);
+    ctx.fillStyle = '#3A3F47';
+    if (d.number) { ctx.fillText('شماره: ' + toFa(d.number), M, dy + 22, 280); dy += 34; }
+    ctx.fillText('تاریخ: ' + d.dateLabel, M, dy + 22, 280);
+
+    ctx.strokeStyle = '#D9DEE5';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(M, lineY1); ctx.lineTo(xRight, lineY1); ctx.stroke();
+
+    let cy2 = lineY1 + 26;
+    ctx.textAlign = 'right';
+    invCanvasFont(ctx, 600, 21);
+    ctx.fillStyle = '#14181F';
+    custLines.forEach(ln => { ctx.fillText(ln, xRight, cy2 + 24, cw); cy2 += 34; });
+
+    ctx.fillStyle = '#EEF1F5';
+    invRoundRect(ctx, xLeft, tableTop, cw, headH, 10);
+    ctx.fill();
+    invCanvasFont(ctx, 700, 18);
+    ctx.fillStyle = '#3A3F47';
+    const hy = tableTop + 31;
+    ctx.textAlign = 'center';
+    ctx.fillText('ردیف', (col[0] + col[1]) / 2, hy);
+    ctx.fillText('تعداد', (col[2] + col[3]) / 2, hy);
+    ctx.textAlign = 'right';
+    ctx.fillText('شرح کالا', col[1] - 12, hy);
+    ctx.fillText('فی (تومان)', col[3] - 10, hy);
+    ctx.fillText('جمع (تومان)', col[4] - 10, hy);
+
+    let ry = tableTop + headH;
+    if (!rowLayouts.length) {
+      invCanvasFont(ctx, 400, 19);
+      ctx.fillStyle = '#7A8088';
+      ctx.textAlign = 'right';
+      ctx.fillText('ردیفی ثبت نشده.', col[1] - 12, ry + 32);
+      ry += 52;
+    } else {
+      rowLayouts.forEach((rl, i) => {
+        if (i % 2 === 1) { ctx.fillStyle = '#FAFBFC'; ctx.fillRect(xLeft, ry, cw, rl.h); }
+        invCanvasFont(ctx, 500, 19);
+        ctx.fillStyle = '#16181D';
+        ctx.textAlign = 'center';
+        ctx.fillText(toFa(i + 1), (col[0] + col[1]) / 2, ry + 31);
+        ctx.fillText(rl.r.qty > 0 ? fmtNum(rl.r.qty) : '—', (col[2] + col[3]) / 2, ry + 31);
+        ctx.textAlign = 'right';
+        rl.lines.forEach((ln, j) => { ctx.fillText(ln, col[1] - 12, ry + 31 + j * rowLineH, descMaxW); });
+        ctx.fillText(rl.r.unitPrice > 0 ? fmtT(rl.r.unitPrice) : '—', col[3] - 10, ry + 31);
+        invCanvasFont(ctx, 600, 19);
+        ctx.fillText(fmtT(rl.r.total), col[4] - 10, ry + 31);
+        ctx.strokeStyle = '#EAEDF1';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(xLeft, ry + rl.h); ctx.lineTo(xRight, ry + rl.h); ctx.stroke();
+        ry += rl.h;
+      });
+    }
+    ctx.strokeStyle = '#D9DEE5';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(xLeft + 0.5, tableTop + 0.5, cw - 1, headH + tableBodyH - 1);
+
+    ctx.fillStyle = '#F6F7F9';
+    invRoundRect(ctx, totX, totalsTop, totW, totalsBoxH, 12);
+    ctx.fill();
+    function totRow(label, val, yy) {
+      ctx.textAlign = 'right';
+      invCanvasFont(ctx, 500, 20);
+      ctx.fillStyle = '#5B6169';
+      ctx.fillText(label, xRight - 16, yy + 27);
+      ctx.textAlign = 'left';
+      invCanvasFont(ctx, 600, 21);
+      ctx.fillStyle = '#16181D';
+      ctx.fillText(val, totX + 16, yy + 27);
+    }
+    totRow('جمع کل', fmtT(d.subtotal) + ' تومان', totalsTop + 4);
+    totRow('تخفیف', fmtT(d.discount) + ' تومان', totalsTop + 4 + simpleRowH);
+    const py = totalsTop + 4 + simpleRowH * 2 + 4;
+    ctx.fillStyle = '#14181F';
+    invRoundRect(ctx, totX + 6, py, totW - 12, payRowH, 10);
+    ctx.fill();
+    ctx.textAlign = 'right';
+    invCanvasFont(ctx, 700, 21);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('مبلغ قابل پرداخت', xRight - 20, py + 34);
+    ctx.textAlign = 'left';
+    invCanvasFont(ctx, 800, 24);
+    ctx.fillText(fmtT(d.payable) + ' تومان', totX + 20, py + 35);
+
+    if (noteLines.length) {
+      ctx.fillStyle = '#F6F7F9';
+      invRoundRect(ctx, xLeft, noteTop, cw, noteH, 12);
+      ctx.fill();
+      ctx.textAlign = 'right';
+      invCanvasFont(ctx, 400, 19);
+      ctx.fillStyle = '#3A3F47';
+      noteLines.forEach((ln, i) => { ctx.fillText(ln, xRight - 16, noteTop + 35 + i * 28, cw - 32); });
+    }
+
+    ctx.textAlign = 'center';
+    invCanvasFont(ctx, 500, 17);
+    ctx.fillStyle = '#7A8088';
+    ctx.fillText((d.shopName || '') + (d.shopPhone ? ' · ' + toFa(d.shopPhone) : ''), W / 2, footerY + 18, cw);
+    return canvas;
+  }
+  function invFileName() {
+    const d = getInvoiceData();
+    let core = fromFa(String(d.number || '')).replace(/[^0-9A-Za-z_-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!core) core = fromFa(d.date).replace(/[^0-9A-Za-z_-]+/g, '-');
+    return 'moein-invoice-' + (core || 'invoice') + '.png';
+  }
+  function downloadInvoicePng() {
+    const msg = $('invExportMsg');
+    try {
+      const canvas = drawInvoiceCanvas();
+      const dataUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = invFileName();
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { document.body.removeChild(a); } catch (e) {} }, 500);
+      if (msg) msg.textContent = 'تصویر فاکتور ساخته شد؛ اگر پنجره‌ی ذخیره یا ارسال باز نشد، دوباره دکمه را بزن.';
+    } catch (err) {
+      if (msg) msg.textContent = 'ساخت تصویر فاکتور ممکن نشد. دوباره امتحان کن.';
+    }
+  }
+
+  /* ---- ledger posting ---- */
+  function invalidateInvPost() {
+    const bar = $('invPostBar');
+    if (bar) bar.hidden = true;
+    const msg = $('invPostMsg');
+    if (msg) msg.textContent = '';
+  }
+  function syncInvDocUI() {
+    const dt = invDocType();
+    document.querySelectorAll('#invDocChips .chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.doctype === dt));
+    });
+    const wrap = $('invPostWrap');
+    if (wrap) wrap.hidden = dt !== 'sale';
+    if (dt !== 'sale') {
+      const bar = $('invPostBar');
+      if (bar) bar.hidden = true;
+    }
+  }
+  function showInvPostBar() {
+    const d = getInvoiceData();
+    if (d.docType !== 'sale') return;
+    if (!(d.payable > 0)) {
+      $('invPostMsg').textContent = 'اول ردیف‌ها و فی را کامل کن تا مبلغ قابل پرداخت حساب شود.';
+      return;
+    }
+    $('invPostMsg').textContent = '';
+    $('invPostText').textContent = 'مبلغ ' + fmtT(d.payable) + ' تومان'
+      + (d.customer ? ' از ' + d.customer : '') + ' با تاریخ ' + d.dateLabel
+      + ' به عنوان درآمد فروش در دفتر ثبت شود؟';
+    $('invPostBar').hidden = false;
+  }
+  function postInvoiceToLedger() {
+    const d = getInvoiceData();
+    if (d.docType !== 'sale' || !(d.payable > 0)) { $('invPostBar').hidden = true; return; }
+    const id = newTxId();
+    let label = 'فروش فاکتور';
+    if (d.number) label += ' ' + toFa(d.number);
+    if (d.customer) label += ' — ' + d.customer;
+    LS.set('tx.' + id, JSON.stringify({ d: d.date, t: 'sale', a: Math.round(d.payable), n: label.slice(0, 80) }));
+    const mk = d.date.slice(0, 7);
+    if (state.filter !== 'all' && state.filter !== mk) state.filter = 'all';
+    $('invPostBar').hidden = true;
+    $('invPostMsg').textContent = 'درآمد ' + fmtT(d.payable) + ' تومان با تاریخ ' + d.dateLabel + ' در دفتر ثبت شد؛ در تب «درآمد و هزینه» می‌بینی‌اش.';
+    renderLedger();
+  }
+
+  function fillInvoiceFields() {
+    $('invShopName').value = LS.get('inv.shopName', INV_DEF.shopName);
+    $('invShopPhone').value = LS.get('inv.shopPhone', INV_DEF.shopPhone);
+    $('invShopAddress').value = LS.get('inv.shopAddress', INV_DEF.shopAddress);
+    $('invNumber').value = LS.get('inv.number', INV_DEF.number);
+    const disc = parseNum(LS.get('inv.discount', INV_DEF.discount));
+    $('invDiscount').value = disc > 0 ? fmtNum(disc) : '';
+    $('invCustomer').value = LS.get('inv.customer', INV_DEF.customer);
+    $('invCustomerPhone').value = LS.get('inv.customerPhone', INV_DEF.customerPhone);
+    $('invNote').value = LS.get('inv.note', INV_DEF.note);
+  }
+  function refreshInvoiceTab() {
+    fillInvoiceFields();
+    setInvDateForm(invDateStr());
+    syncInvDocUI();
+    refreshInvLogoUI();
+    renderInvoiceItems();
+    renderInvoicePreview();
+  }
+
+  function bindInvoiceEvents() {
+    $('invShopToggle').addEventListener('click', () => {
+      const open = $('invShopToggle').getAttribute('aria-expanded') === 'true';
+      $('invShopToggle').setAttribute('aria-expanded', String(!open));
+      $('invShopBody').hidden = open;
+    });
+
+    function bindInvText(id, key, isNumber) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (isNumber) LS.set('inv.' + key, String(parseNum(el.value)));
+        else LS.set('inv.' + key, el.value);
+        invalidateInvPost();
+        renderInvoicePreview();
+      });
+    }
+    bindInvText('invShopName', 'shopName');
+    bindInvText('invShopPhone', 'shopPhone');
+    bindInvText('invShopAddress', 'shopAddress');
+    bindInvText('invNumber', 'number');
+    bindInvText('invCustomer', 'customer');
+    bindInvText('invCustomerPhone', 'customerPhone');
+    bindInvText('invDiscount', 'discount', true);
+    bindInvText('invNote', 'note');
+
+    $('invDiscount').addEventListener('blur', () => {
+      const n = parseNum($('invDiscount').value);
+      $('invDiscount').value = n > 0 ? fmtNum(n) : '';
+    });
+
+    $('invDocChips').addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('[data-doctype]') : null;
+      if (!b) return;
+      LS.set('inv.docType', b.dataset.doctype === 'order' ? 'order' : 'sale');
+      syncInvDocUI();
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+
+    $('invMonth').addEventListener('change', () => {
+      syncInvDayOptions();
+      LS.set('inv.date', getInvDate());
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+    $('invYear').addEventListener('change', () => {
+      syncInvDayOptions();
+      LS.set('inv.date', getInvDate());
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+    $('invDay').addEventListener('change', () => {
+      LS.set('inv.date', getInvDate());
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+
+    $('invLogoInput').addEventListener('change', e => {
+      const input = e.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      $('invLogoMsg').textContent = '';
+      compressLogo(file).then(dataUrl => {
+        LS.set('inv.logo', dataUrl);
+        loadInvLogoImage(dataUrl);
+        refreshInvLogoUI();
+        renderInvoicePreview();
+        input.value = '';
+        $('invLogoMsg').textContent = 'لوگو ذخیره شد.';
+      }).catch(() => {
+        input.value = '';
+        $('invLogoMsg').textContent = 'خواندن این تصویر ممکن نشد؛ یک عکس دیگر انتخاب کن.';
+      });
+    });
+    $('invLogoDel').addEventListener('click', () => {
+      LS.del('inv.logo');
+      loadInvLogoImage('');
+      refreshInvLogoUI();
+      renderInvoicePreview();
+      $('invLogoMsg').textContent = 'لوگو حذف شد.';
+    });
+
+    $('invItems').addEventListener('change', e => {
+      const sel = e.target.closest ? e.target.closest('select[data-inv-model]') : null;
+      if (!sel) return;
+      applyInvModel(+sel.dataset.invModel, sel.value);
+    });
+    $('invItems').addEventListener('input', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-inv-row]') : null;
+      if (!inp) return;
+      const idx = +inp.dataset.invRow;
+      const it = state.invItems[idx];
+      if (!it) return;
+      const f = inp.dataset.invField;
+      if (f === 'name') it.name = inp.value;
+      else if (f === 'qty') it.qty = parseNum(inp.value);
+      else if (f === 'price') it.unitPrice = parseNum(inp.value);
+      saveInvItems();
+      updateInvRowDisplays();
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+    $('invItems').addEventListener('focusout', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-inv-row]') : null;
+      if (!inp) return;
+      const f = inp.dataset.invField;
+      if (f === 'qty' || f === 'price') {
+        const n = parseNum(inp.value);
+        inp.value = n > 0 ? fmtNum(n) : '';
+      }
+    });
+    $('invItems').addEventListener('click', e => {
+      const rm = e.target.closest ? e.target.closest('[data-inv-remove]') : null;
+      if (!rm) return;
+      if (state.invItems.length <= 1) return;
+      state.invItems.splice(+rm.dataset.invRemove, 1);
+      saveInvItems();
+      renderInvoiceItems();
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+    $('invAddRow').addEventListener('click', () => {
+      state.invItems.push({ model: 'custom', name: '', qty: 1, unitPrice: 0 });
+      saveInvItems();
+      renderInvoiceItems();
+      invalidateInvPost();
+      renderInvoicePreview();
+      const inputs = $('invItems').querySelectorAll('input[data-inv-field="name"]');
+      const last = inputs[inputs.length - 1];
+      if (last) last.focus();
+    });
+
+    $('invPngBtn').addEventListener('click', downloadInvoicePng);
+    $('invPostBtn').addEventListener('click', showInvPostBar);
+    $('invPostNo').addEventListener('click', () => { $('invPostBar').hidden = true; });
+    $('invPostYes').addEventListener('click', postInvoiceToLedger);
+  }
+
+  /* ================= tabs ================= */
+  function applyTab() {
+    document.querySelectorAll('.tab').forEach(b => {
+      b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
+    });
+    $('pane-calc').hidden = state.tab !== 'calc';
+    $('pane-ledger').hidden = state.tab !== 'ledger';
+    $('pane-invoice').hidden = state.tab !== 'invoice';
+  }
+  function setTab(t) {
+    state.tab = (t === 'ledger' || t === 'invoice') ? t : 'calc';
+    SS.set('ui.tab', state.tab);
+    applyTab();
+    if (state.tab === 'invoice') refreshInvoiceTab();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ================= setup ================= */
+  function initState() {
+    const ids = getModelIds();
+    let mid = LS.get('calc.model', '');
+    if (ids.indexOf(mid) === -1) mid = ids[0];
+    state.modelId = mid;
+    const mids = getMatIds();
+    let mat = LS.get('calc.mat', 'mdf3');
+    if (mids.indexOf(mat) === -1) mat = 'mdf3';
+    state.matId = mat;
+    const savedTab = SS.get('ui.tab', 'calc');
+    state.tab = (savedTab === 'ledger' || savedTab === 'invoice') ? savedTab : 'calc';
+    state.filter = 'all';
+    state.formType = 'sale';
+    state.editId = null;
+    state.confirmDel = null;
+    state.invItems = loadInvItems();
+    state.invLogoImg = null;
+  }
+
+  function bindModelNum(elId, field, keepBlank) {
+    const el = $(elId);
+    el.addEventListener('input', () => {
+      LS.set('model.' + state.modelId + '.' + field, String(parseNum(el.value)));
+      updateCalc();
+    });
+    el.addEventListener('blur', () => {
+      const blank = el.value.trim() === '';
+      el.value = (blank && keepBlank) ? '' : fmtNum(parseNum(el.value));
+    });
+  }
+
+  function bindEvents() {
+    /* tabs */
+    document.querySelectorAll('.tab').forEach(b => {
+      b.addEventListener('click', () => setTab(b.dataset.tab));
+    });
+
+    /* ---- calculator: models ---- */
+    $('modelChips').addEventListener('click', e => {
+      const chip = e.target.closest('[data-model]');
+      if (chip) { selectModel(chip.dataset.model); return; }
+      if (e.target.closest('#addModelChip')) addModel();
+    });
+
+    $('modelDelBtn').addEventListener('click', () => {
+      const m = getModel(state.modelId);
+      $('modelDelText').textContent = 'مدل «' + (m.name || 'بدون نام') + '» حذف شود؟';
+      $('modelDelBar').hidden = false;
+    });
+    $('modelDelNo').addEventListener('click', () => { $('modelDelBar').hidden = true; });
+    $('modelDelYes').addEventListener('click', () => {
+      let ids = getModelIds();
+      if (ids.length <= 1) { $('modelDelBar').hidden = true; return; }
+      const del = state.modelId;
+      ids = ids.filter(x => x !== del);
+      saveModelIds(ids);
+      ['name', 'minutes', 'area', 'assembly', 'areaMode', 'parts', 'extras'].forEach(p => LS.del('model.' + del + '.' + p));
+      state.modelId = ids[0];
+      LS.set('calc.model', ids[0]);
+      loadModelInputs();
+      renderModelChips(true);
+      renderAreaSection();
+      renderExtras();
+      renderPlanModels();
+      updateCalc();
+    });
+
+    $('inName').addEventListener('input', e => {
+      const v = e.target.value;
+      LS.set('model.' + state.modelId + '.name', v);
+      const chip = document.querySelector('#modelChips [data-model="' + state.modelId + '"]');
+      if (chip) chip.textContent = v.trim() ? v : 'بدون نام';
+      $('heroModel').textContent = v.trim() ? v : 'بدون نام';
+      const pn = document.querySelector('[data-plan-name="' + state.modelId + '"]');
+      if (pn) pn.textContent = v.trim() ? v : 'بدون نام';
+    });
+
+    bindModelNum('inMinutes', 'minutes', true);
+    bindModelNum('inArea', 'area', true);
+    bindModelNum('inAssembly', 'assembly', false);
+
+    /* ---- calculator: fixed workshop costs ---- */
+    document.querySelectorAll('input[data-bind-fixed]').forEach(inp => {
+      const k = inp.dataset.bindFixed;
+      inp.addEventListener('input', () => {
+        LS.set(k, String(parseNum(inp.value)));
+        document.querySelectorAll('input[data-bind-fixed="' + k + '"]').forEach(o => { if (o !== inp) o.value = inp.value; });
+        updateCalc();
+      });
+      inp.addEventListener('blur', () => {
+        const v = fmtNum(parseNum(inp.value));
+        inp.value = v;
+        document.querySelectorAll('input[data-bind-fixed="' + k + '"]').forEach(o => { o.value = v; });
+      });
+    });
+
+    $('opModeChips').addEventListener('click', e => {
+      const b = e.target.closest('[data-opmode]');
+      if (!b) return;
+      LS.set('fixed.operatorMode', b.dataset.opmode === 'monthly' ? 'monthly' : 'hourly4');
+      updateCalc();
+    });
+    $('fixedBasisChips').addEventListener('click', e => {
+      const b = e.target.closest('[data-basis]');
+      if (!b) return;
+      LS.set('fixed.basis', b.dataset.basis === 'hours' ? 'hours' : 'boxes');
+      updateCalc();
+    });
+
+    /* ---- calculator: material ---- */
+    $('matChips').addEventListener('click', e => {
+      const chip = e.target.closest('[data-mat]');
+      if (chip) {
+        state.matId = chip.dataset.mat;
+        LS.set('calc.mat', state.matId);
+        renderMatChips();
+        loadMatInputs();
+        renderAreaSection();
+        updateCalc();
+        return;
+      }
+      if (e.target.closest('#addMatChip')) {
+        const id = addMaterial('جنس جدید');
+        state.matId = id;
+        LS.set('calc.mat', id);
+        renderMatChips();
+        loadMatInputs();
+        renderMatList();
+        renderAreaSection();
+        updateCalc();
+        openSettings(true);
+        const inp = document.querySelector('#matList input[data-mat="' + id + '"][data-prop="name"]');
+        if (inp) { inp.focus(); try { inp.select(); } catch (err) {} }
+      }
+    });
+
+    $('inMatPrice').addEventListener('input', () => {
+      LS.set('mat.' + state.matId + '.price', String(parseNum($('inMatPrice').value)));
+      const mi = document.querySelector('#matList input[data-mat="' + state.matId + '"][data-prop="price"]');
+      if (mi) mi.value = $('inMatPrice').value;
+      updateMatCaptions(state.matId);
+      updateCalc();
+    });
+    $('inMatPrice').addEventListener('blur', () => {
+      $('inMatPrice').value = fmtNum(parseNum($('inMatPrice').value));
+      const mi = document.querySelector('#matList input[data-mat="' + state.matId + '"][data-prop="price"]');
+      if (mi) mi.value = $('inMatPrice').value;
+    });
+
+    /* ---- calculator: area ---- */
+    $('areaModeChips').addEventListener('click', e => {
+      const b = e.target.closest('[data-amode]');
+      if (!b) return;
+      const mode = b.dataset.amode === 'parts' ? 'parts' : 'cm2';
+      const m = getModel(state.modelId);
+      if (m.areaMode === mode) return;
+      LS.set('model.' + state.modelId + '.areaMode', mode);
+      if (mode === 'parts' && !m.parts.length) LS.set('model.' + state.modelId + '.parts', JSON.stringify([{ count: null, mat: state.matId, sheetMin: null }]));
+      renderAreaSection();
+      updateCalc();
+    });
+
+    $('partsList').addEventListener('input', e => {
+      const inp = e.target.closest('input[data-part], input[data-part-min]');
+      if (!inp) return;
+      const isMin = inp.dataset.partMin !== undefined;
+      const idx = +(isMin ? inp.dataset.partMin : inp.dataset.part);
+      const m = getModel(state.modelId);
+      const parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
+      while (parts.length <= idx) parts.push({ count: null, mat: null, sheetMin: null });
+      const cur = parts[idx] || { count: null, mat: null, sheetMin: null };
+      const n = parseNum(inp.value);
+      parts[idx] = isMin
+        ? { count: cur.count, mat: partMatId(cur), sheetMin: n > 0 ? n : null }
+        : { count: n > 0 ? n : null, mat: partMatId(cur), sheetMin: cur.sheetMin > 0 ? cur.sheetMin : null };
+      saveParts(parts);
+      updatePartsHint();
+      updateCalc();
+    });
+    $('partsList').addEventListener('change', e => {
+      const sel = e.target.closest('select[data-part-mat]');
+      if (!sel) return;
+      const idx = +sel.dataset.partMat;
+      const m = getModel(state.modelId);
+      const parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
+      while (parts.length <= idx) parts.push({ count: null, mat: null, sheetMin: null });
+      const cur = parts[idx] || { count: null, mat: null, sheetMin: null };
+      parts[idx] = { count: cur.count, mat: sel.value, sheetMin: cur.sheetMin > 0 ? cur.sheetMin : null };
+      saveParts(parts);
+      updatePartsHint();
+      updateCalc();
+    });
+    $('partsList').addEventListener('focusout', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-part], input[data-part-min]') : null;
+      if (!inp) return;
+      const n = parseNum(inp.value);
+      inp.value = n > 0 ? fmtNum(n) : '';
+    });
+    $('partsList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-remove-part]');
+      if (!btn) return;
+      const idx = +btn.dataset.removePart;
+      const m = getModel(state.modelId);
+      let parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
+      if (parts.length <= 1) parts = [{ count: null, mat: partMatId(parts[0]), sheetMin: null }]; else parts.splice(idx, 1);
+      saveParts(parts);
+      renderParts();
+      updatePartsHint();
+      updateCalc();
+    });
+    $('addPartBtn').addEventListener('click', () => {
+      const m = getModel(state.modelId);
+      const parts = (m.parts.length ? m.parts : []).slice();
+      parts.push({ count: null, mat: state.matId, sheetMin: null });
+      saveParts(parts);
+      renderParts();
+      updatePartsHint();
+      updateCalc();
+      const inputs = $('partsList').querySelectorAll('input[data-part]');
+      const last = inputs[inputs.length - 1];
+      if (last) last.focus();
+    });
+
+    /* ---- calculator: consumables & packaging ---- */
+    $('extrasList').addEventListener('input', e => {
+      const inp = e.target.closest('input[data-extra]');
+      if (!inp) return;
+      const idx = +inp.dataset.extra;
+      const prop = inp.dataset.extraProp;
+      const m = getModel(state.modelId);
+      const extras = (m.extras || []).slice();
+      while (extras.length <= idx) extras.push({ name: '', price: 0, pack: 1, perBox: 1 });
+      const cur = extras[idx];
+      if (prop === 'name') cur.name = inp.value;
+      else if (prop === 'price') cur.price = parseNum(inp.value);
+      else if (prop === 'pack') { const n = parseNum(inp.value); cur.pack = n > 0 ? n : 1; }
+      else if (prop === 'perBox') { const n = parseNum(inp.value); cur.perBox = n > 0 ? n : 1; }
+      extras[idx] = cur;
+      saveExtras(extras);
+      updateExtrasShares();
+      updateCalc();
+    });
+    $('extrasList').addEventListener('focusout', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-extra]') : null;
+      if (!inp) return;
+      const prop = inp.dataset.extraProp;
+      if (prop === 'name') return;
+      let v = parseNum(inp.value);
+      if ((prop === 'pack' || prop === 'perBox') && !(v > 0)) v = 1;
+      inp.value = fmtNum(v);
+    });
+    $('extrasList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-remove-extra]');
+      if (!btn) return;
+      const idx = +btn.dataset.removeExtra;
+      const m = getModel(state.modelId);
+      const extras = (m.extras || []).slice();
+      extras.splice(idx, 1);
+      saveExtras(extras);
+      renderExtras();
+      updateCalc();
+    });
+    $('addExtraBtn').addEventListener('click', () => {
+      const m = getModel(state.modelId);
+      const extras = (m.extras || []).slice();
+      extras.push({ name: '', price: 0, pack: 1, perBox: 1 });
+      saveExtras(extras);
+      renderExtras();
+      updateCalc();
+      const rows = $('extrasList').querySelectorAll('.extra-head input');
+      const last = rows[rows.length - 1];
+      if (last) last.focus();
+    });
+
+    /* ---- calculator: settings ---- */
+    $('setToggle').addEventListener('click', () => {
+      const open = $('setToggle').getAttribute('aria-expanded') === 'true';
+      openSettings(!open);
+    });
+
+    document.querySelectorAll('input[data-bind]').forEach(inp => {
+      const k = inp.dataset.bind;
+      inp.addEventListener('input', () => {
+        LS.set(k, String(parseNum(inp.value)));
+        document.querySelectorAll('input[data-bind="' + k + '"]').forEach(o => { if (o !== inp) o.value = inp.value; });
+        updateCalc();
+      });
+      inp.addEventListener('blur', () => {
+        const v = fmtNum(parseNum(inp.value));
+        inp.value = v;
+        document.querySelectorAll('input[data-bind="' + k + '"]').forEach(o => { o.value = v; });
+      });
+    });
+
+    $('matList').addEventListener('click', e => {
+      const unitBtn = e.target.closest('[data-unit]');
+      if (unitBtn) {
+        const id = unitBtn.dataset.unit;
+        const val = unitBtn.dataset.val === 'cm2' ? 'cm2' : 'sheet';
+        if (getMat(id).unit !== val) {
+          LS.set('mat.' + id + '.unit', val);
+          renderMatList();
+          if (id === state.matId) loadMatInputs();
+          updateCalc();
+        }
+        return;
+      }
+      const rm = e.target.closest('[data-remove-mat]');
+      if (rm) {
+        const id = rm.dataset.removeMat;
+        LS.set('mat.custom', JSON.stringify(getCustomMatIds().filter(x => x !== id)));
+        ['name', 'unit', 'price', 'w', 'h'].forEach(p => LS.del('mat.' + id + '.' + p));
+        if (state.matId === id) { state.matId = 'mdf3'; LS.set('calc.mat', 'mdf3'); loadMatInputs(); }
+        renderMatChips();
+        renderMatList();
+        if (getModel(state.modelId).areaMode === 'parts') renderParts();
+        updateCalc();
+      }
+    });
+    $('matList').addEventListener('input', e => {
+      const inp = e.target.closest('input[data-mat]');
+      if (!inp) return;
+      const id = inp.dataset.mat, prop = inp.dataset.prop;
+      if (prop === 'name') {
+        LS.set('mat.' + id + '.name', inp.value);
+        renderMatChips();
+        if (getModel(state.modelId).areaMode === 'parts') renderParts();
+        updateCalc();
+        return;
+      }
+      LS.set('mat.' + id + '.' + prop, String(parseNum(inp.value)));
+      if (id === state.matId && prop === 'price') $('inMatPrice').value = inp.value;
+      updateMatCaptions(id);
+      updateCalc();
+    });
+    $('matList').addEventListener('focusout', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-mat]') : null;
+      if (!inp) return;
+      const id = inp.dataset.mat, prop = inp.dataset.prop;
+      if (prop === 'name') {
+        if (!inp.value.trim()) {
+          inp.value = 'جنس';
+          LS.set('mat.' + id + '.name', 'جنس');
+          renderMatChips();
+          if (getModel(state.modelId).areaMode === 'parts') renderParts();
+          updateCalc();
+        }
+        return;
+      }
+      inp.value = fmtNum(parseNum(inp.value));
+    });
+
+    $('addMatBtn').addEventListener('click', () => {
+      const id = addMaterial('جنس جدید');
+      state.matId = id;
+      LS.set('calc.mat', id);
+      renderMatChips();
+      loadMatInputs();
+      renderMatList();
+      if (getModel(state.modelId).areaMode === 'parts') renderParts();
+      updateCalc();
+      const inp = document.querySelector('#matList input[data-mat="' + id + '"][data-prop="name"]');
+      if (inp) { inp.focus(); try { inp.select(); } catch (err) {} }
+    });
+
+    /* ---- ledger: monthly production plan ---- */
+    $('planModels').addEventListener('input', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-plan-qty], input[data-plan-asm]') : null;
+      if (!inp) return;
+      if (inp.dataset.planQty !== undefined) {
+        LS.set('plan.qty.' + inp.dataset.planQty, String(parseNum(inp.value)));
+        updatePlan();
+      } else if (inp.dataset.planAsm !== undefined) {
+        const id = inp.dataset.planAsm;
+        LS.set('model.' + id + '.assembly', String(parseNum(inp.value)));
+        if (state.modelId === id) $('inAssembly').value = fmtNum(parseNum(inp.value));
+        updateCalc();
+      }
+    });
+    $('planModels').addEventListener('focusout', e => {
+      const inp = e.target.closest ? e.target.closest('input[data-plan-qty], input[data-plan-asm]') : null;
+      if (!inp) return;
+      inp.value = fmtNum(parseNum(inp.value));
+    });
+    $('planSetToggle').addEventListener('click', () => {
+      const open = $('planSetToggle').getAttribute('aria-expanded') === 'true';
+      $('planSetToggle').setAttribute('aria-expanded', String(!open));
+      $('planSetBody').hidden = open;
+    });
+    $('planOpModeChips').addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('[data-plan-opmode]') : null;
+      if (!b) return;
+      LS.set('fixed.operatorMode', b.dataset.planOpmode === 'monthly' ? 'monthly' : 'hourly4');
+      updateCalc();
+    });
+    $('planPostBtn').addEventListener('click', () => {
+      $('planPostMsg').textContent = '';
+      $('planPostBar').hidden = false;
+    });
+    $('planPostNo').addEventListener('click', () => { $('planPostBar').hidden = true; });
+    $('planPostYes').addEventListener('click', postPlanSummary);
+
+    /* ---- ledger ---- */
+    $('monthChips').addEventListener('click', e => {
+      const b = e.target.closest('[data-month]');
+      if (!b) return;
+      state.filter = b.dataset.month;
+      state.confirmDel = null;
+      renderLedger();
+    });
+
+    $('typeChips').addEventListener('click', e => {
+      const b = e.target.closest('[data-type]');
+      if (b) setFormType(b.dataset.type);
+    });
+
+    $('txAmount').addEventListener('input', clearErr);
+    $('txAmount').addEventListener('blur', () => {
+      const n = parseNum($('txAmount').value);
+      $('txAmount').value = n > 0 ? fmtNum(n) : '';
+    });
+    $('txMonth').addEventListener('change', () => syncDayOptions());
+    $('txYear').addEventListener('change', () => syncDayOptions());
+    $('txSave').addEventListener('click', saveTx);
+    $('txCancel').addEventListener('click', () => { resetTxForm(); });
+
+    $('txList').addEventListener('click', e => {
+      const li = e.target.closest('li[data-id]');
+      if (!li) return;
+      const act = e.target.closest('[data-act]');
+      if (!act) return;
+      const id = li.dataset.id;
+      const a = act.dataset.act;
+      if (a === 'edit') startEdit(id);
+      else if (a === 'del') { state.confirmDel = id; renderLedger(); }
+      else if (a === 'delNo') { state.confirmDel = null; renderLedger(); }
+      else if (a === 'delYes') {
+        LS.del('tx.' + id);
+        if (state.editId === id) resetTxForm();
+        state.confirmDel = null;
+        renderLedger();
+      }
+    });
+  }
+
+  /* ================= go ================= */
+  initState();
+  bindEvents();
+  bindInvoiceEvents();
+
+  $('setToggle').setAttribute('aria-expanded', 'false');
+  $('setBody').hidden = true;
+
+  fillDateSelects();
+  applyTab();
+  refreshBoundInputs();
+  refreshFixedInputs();
+  renderModelChips(false);
+  loadModelInputs();
+  renderMatChips();
+  loadMatInputs();
+  renderAreaSection();
+  renderExtras();
+  renderPlanModels();
+  updateCalc();
+  resetTxForm();
+  renderLedger();
+  fillInvDateSelects();
+  refreshInvoiceTab();
+})();
+</script>
+</body>
+</html>

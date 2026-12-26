@@ -14,92 +14,92 @@
 <title>مالی جعبه‌های لیزری</title>
 <style>
 /* ================= look & feel =================
-   سه ایده برای این صفحه: (۱) کارگاه چوب و لیزر با بوی چوب تازه و نور فیروزه‌ای دستگاه،
-   (۲) دفترچه‌ی مالی کارگاهی با کاغذ کرم و مهر رنگی، (۳) نرم‌افزار حرفه‌ای تولید با
-   پنل‌های شیشه‌ای — آنچه به این خواسته می‌آید: نرم‌افزار حرفه‌ای تولید با ظاهر
-   شیشه‌ای (Glassmorphism): زمینه‌ی بسیار آرام با آبی آسمانی روشن، نعنایی ملایم و
-   اسطوخودوسی کم‌رنگ (و سرمه‌ای مخملی در تم تاریک) که با @keyframes آهسته نورهایش
-   جابه‌جا می‌شوند؛ کارت‌های شیشه‌ای rgba(255,255,255,.72) با backdrop-filter:
-   blur(18px) saturate(160%) و حاشیه‌ی نورانی ۱px، در تم تاریک شیشه‌ی تیره‌ی
-   rgba(28,32,44,.72)؛ آیکون‌های شیشه‌ای چندلایه (گرادیان + بازتاب سفید + خط دور)
-   با انیمیشن لطیف در نوار تب و بخش‌های اصلی؛ هدر شیشه‌ای جمع‌وجور و نوار تب
-   شیشه‌ای پایین مثل اپ‌های بومی آیفون.
+   تم روشن، تمیز و تلگرامی با شیشه‌ی شفاف:
+   آبی تلگرام (#54C4FF → #2AABEE → #229ED9) روی پس‌زمینه‌ی خیلی روشن (#F4F9FE → #FFFFFF)،
+   کارت‌های شیشه‌ای روشن rgba(255,255,255,.88) با backdrop-filter: blur(20px) saturate(180%)
+   و حاشیه‌ی سفید تمیز؛ آیکون‌های خطیِ گرد تلگرامی با پرشدنِ شیشه‌ای آبی و بازتاب سفید
+   و انیمیشن نرم؛ فونت‌های بزرگ‌تر برای بخش‌های اصلی؛ و جزییاتِ بسته با دکمه‌ی «جزییات · ...»
+   تا صفحه‌ها خلوت و کم‌حجم بمانند. در تم تاریک: سرمه‌ای تلگرامی.
    ================================================ */
 :root{
   color-scheme: light dark;
-  --ground:#F1F7FB;
-  --glow-sky:rgb(178 220 255 / .80);
-  --glow-mint:rgb(186 240 224 / .70);
-  --glow-lav:rgb(224 216 255 / .65);
-  --sheen:rgb(255 255 255 / .50);
-  --glass:rgb(255 255 255 / .72);
-  --glass-strong:rgb(255 255 255 / .86);
-  --glass-border:rgb(255 255 255 / .55);
-  --glass-inner:inset 0 1px 0 rgb(255 255 255 / .65);
-  --card-shadow:0 10px 28px rgb(18 62 76 / .10), 0 1px 2px rgb(18 62 76 / .06);
-  --fill:rgb(255 255 255 / .56);
-  --fill-border:rgb(255 255 255 / .70);
-  --text:#17212B;
-  --quiet:#4E5A66;
-  --faint:#6E7C88;
-  --key:#0B7A72;
-  --key-grad:linear-gradient(135deg, #0C7E76 0%, #0A625C 100%);
-  --key-soft:rgb(11 122 114 / .12);
-  --key-text:#0A625C;
+  --ground:#F4F9FE;
+  --ground-grad:linear-gradient(180deg, #F4F9FE 0%, #FFFFFF 62%, #F7FBFF 100%);
+  --glow-sky:rgb(84 196 255 / .22);
+  --glow-mint:rgb(42 171 238 / .10);
+  --glow-lav:rgb(190 232 255 / .35);
+  --glass:rgb(255 255 255 / .88);
+  --glass-strong:rgb(255 255 255 / .95);
+  --glass-border:rgb(255 255 255 / .95);
+  --glass-inner:inset 0 1px 0 rgb(255 255 255 / .95);
+  --card-shadow:0 10px 30px rgb(34 158 217 / .10), 0 0 0 1px rgb(42 171 238 / .07);
+  --fill:rgb(242 249 255 / .86);
+  --fill-border:rgb(42 171 238 / .16);
+  --row-bg:rgb(244 249 254 / .80);
+  --text:#0E2233;
+  --quiet:#44576A;
+  --faint:#5B6F82;
+  --key:#2AABEE;
+  --key-grad:linear-gradient(135deg, #1578B2 0%, #12699D 60%, #0F5C8A 100%);
+  --key-soft:rgb(42 171 238 / .12);
+  --key-text:#1272AC;
   --on-key:#FFFFFF;
+  --hero-num:#0A6DA6;
   --coral:#E4572E;
   --green:#147A48;
   --red:#C0392B;
   --on-red:#FFFFFF;
   --amber:#8A5C00;
-  --gray-dot:#7C828C;
-  --head-bg:rgb(255 255 255 / .62);
-  --tab-bg:rgb(255 255 255 / .66);
-  --hair:rgb(18 62 76 / .10);
-  --chip-shadow:0 2px 6px rgb(18 62 76 / .08);
-  --key-shadow:0 6px 14px rgb(11 122 114 / .26);
-  --hero-shadow:0 12px 26px rgb(11 100 110 / .24);
-  --c-laser:#FFE066;
-  --c-mat:#5CD6F2;
-  --c-extras:#FF9A7A;
-  --c-worker:#C4B5FD;
-  --c-rentelec:#6FE3A1;
-  --c-asm:#FFB454;
+  --gray-dot:#7C8B99;
+  --head-bg:rgb(255 255 255 / .78);
+  --tab-bg:rgb(255 255 255 / .82);
+  --hair:rgb(42 171 238 / .12);
+  --chip-shadow:0 2px 6px rgb(42 171 238 / .08);
+  --key-shadow:0 6px 16px rgb(34 158 217 / .28);
+  --hero-shadow:0 14px 34px rgb(34 158 217 / .20);
+  --c-laser:#FFD43B;
+  --c-mat:#2AABEE;
+  --c-extras:#FF8A65;
+  --c-worker:#A78BFA;
+  --c-rentelec:#34C759;
+  --c-asm:#FF9F0A;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --ground:#0B1324;
-    --glow-sky:rgb(30 64 175 / .40);
-    --glow-mint:rgb(13 110 100 / .30);
-    --glow-lav:rgb(76 29 149 / .32);
-    --sheen:rgb(140 190 255 / .10);
-    --glass:rgb(28 32 44 / .72);
-    --glass-strong:rgb(34 39 53 / .86);
-    --glass-border:rgb(255 255 255 / .14);
-    --glass-inner:inset 0 1px 0 rgb(255 255 255 / .08);
-    --card-shadow:0 10px 26px rgb(0 0 0 / .34);
-    --fill:rgb(255 255 255 / .08);
+    --ground:#0E1621;
+    --ground-grad:linear-gradient(180deg, #0C141E 0%, #0E1621 55%, #0B121B 100%);
+    --glow-sky:rgb(42 171 238 / .18);
+    --glow-mint:rgb(84 196 255 / .10);
+    --glow-lav:rgb(28 60 90 / .40);
+    --glass:rgb(23 33 43 / .78);
+    --glass-strong:rgb(28 39 50 / .90);
+    --glass-border:rgb(255 255 255 / .10);
+    --glass-inner:inset 0 1px 0 rgb(255 255 255 / .07);
+    --card-shadow:0 10px 30px rgb(0 0 0 / .38), 0 0 0 1px rgb(84 196 255 / .08);
+    --fill:rgb(255 255 255 / .07);
     --fill-border:rgb(255 255 255 / .12);
-    --text:#F4F7FA;
-    --quiet:#B4BFCC;
-    --faint:#8391A1;
-    --key:#2DD4BF;
-    --key-grad:linear-gradient(135deg, #2DD4BF 0%, #1CB8A4 100%);
-    --key-soft:rgb(45 212 191 / .16);
-    --key-text:#5EEAD4;
-    --on-key:#052622;
+    --row-bg:rgb(255 255 255 / .05);
+    --text:#F1F6FB;
+    --quiet:#A9B9C9;
+    --faint:#7E90A1;
+    --key:#54C4FF;
+    --key-grad:linear-gradient(135deg, #1578B2 0%, #12699D 60%, #0F5C8A 100%);
+    --key-soft:rgb(42 171 238 / .16);
+    --key-text:#6CCBFF;
+    --on-key:#FFFFFF;
+    --hero-num:#6CCBFF;
     --coral:#FF8A5C;
     --green:#4ADE80;
     --red:#F87171;
     --on-red:#111214;
     --amber:#FBBF24;
     --gray-dot:#9AA0A8;
-    --head-bg:rgb(20 24 34 / .72);
-    --tab-bg:rgb(28 32 44 / .72);
-    --hair:rgb(255 255 255 / .10);
-    --chip-shadow:0 2px 6px rgb(0 0 0 / .35);
-    --key-shadow:0 6px 14px rgb(0 0 0 / .38);
-    --hero-shadow:0 12px 26px rgb(0 0 0 / .42);
+    --head-bg:rgb(14 22 33 / .80);
+    --tab-bg:rgb(17 26 36 / .84);
+    --hair:rgb(255 255 255 / .09);
+    --chip-shadow:0 2px 6px rgb(0 0 0 / .30);
+    --key-shadow:0 6px 16px rgb(0 0 0 / .35);
+    --hero-shadow:0 14px 34px rgb(0 0 0 / .40);
   }
 }
 *{ box-sizing:border-box; }
@@ -111,38 +111,31 @@ body{
   color:var(--text);
   font-family:Pretendard, -apple-system, "SF Pro Text", "SF Arabic", system-ui, sans-serif;
   font-variant-numeric:tabular-nums;
-  font-size:14.5px;
-  line-height:1.5;
+  font-size:15.5px;
+  line-height:1.55;
   -webkit-tap-highlight-color:transparent;
   overflow-wrap:break-word;
-  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
 }
 body::before{
   content:"";
-  position:fixed; inset:-8%; z-index:-1; pointer-events:none;
-  background-color:var(--ground);
-  background-image:
-    radial-gradient(52% 42% at 100% 0%, var(--glow-sky) 0%, transparent 70%),
-    radial-gradient(48% 40% at 0% 12%, var(--glow-mint) 0%, transparent 72%),
-    radial-gradient(50% 40% at 90% 96%, var(--glow-lav) 0%, transparent 72%);
-  background-repeat:no-repeat;
-  animation:ambient 34s ease-in-out infinite alternate;
-  will-change:transform;
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:var(--ground-grad);
 }
 body::after{
   content:"";
-  position:fixed; inset:-12%; z-index:-1; pointer-events:none;
-  background:radial-gradient(30% 26% at 50% 45%, var(--sheen) 0%, transparent 70%);
-  animation:ambient2 46s ease-in-out infinite alternate;
+  position:fixed; inset:-10%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(46% 34% at 100% 0%, var(--glow-sky) 0%, transparent 70%),
+    radial-gradient(40% 30% at 0% 8%, var(--glow-mint) 0%, transparent 72%),
+    radial-gradient(46% 36% at 85% 100%, var(--glow-lav) 0%, transparent 72%);
+  background-repeat:no-repeat;
+  animation:ambient 40s ease-in-out infinite alternate;
   will-change:transform;
 }
 @keyframes ambient{
   0%{ transform:translate3d(0,0,0) scale(1); }
-  100%{ transform:translate3d(-2.5%,2.5%,0) scale(1.09); }
-}
-@keyframes ambient2{
-  0%{ transform:translate3d(-4%,-3%,0) scale(1); }
-  100%{ transform:translate3d(5%,4%,0) scale(1.14); }
+  100%{ transform:translate3d(-2%,2%,0) scale(1.06); }
 }
 button, input, select, textarea{ font:inherit; color:inherit; }
 button{ border:0; background:none; padding:0; cursor:pointer; }
@@ -164,21 +157,22 @@ summary::-webkit-details-marker{ display:none; }
   z-index:30;
   padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
   background:var(--head-bg);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
   box-shadow:0 0.5px 0 var(--hair);
 }
 .head-row{ display:flex; align-items:center; gap:8px; max-width:560px; margin:0 auto; min-width:0; }
 .shop-title{
-  font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.35;
+  font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.35;
+  color:var(--text);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
 }
-.shop-kicker{ margin-inline-start:auto; flex:none; font-size:11px; font-weight:500; color:var(--quiet); white-space:nowrap; }
+.shop-kicker{ margin-inline-start:auto; flex:none; font-size:11.5px; font-weight:600; color:var(--key-text); white-space:nowrap; }
 .model-strip{ max-width:560px; margin:6px auto 0; min-width:0; }
 .model-strip .chips{ flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:1px 1px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .model-strip .chips::-webkit-scrollbar{ display:none; }
-.model-strip .chip{ background:var(--glass-strong); border-color:var(--glass-border); box-shadow:var(--chip-shadow); }
-.model-strip .chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:0 4px 10px rgb(11 122 114 / .30); }
+.model-strip .chip{ background:var(--glass-strong); border-color:var(--fill-border); box-shadow:var(--chip-shadow); }
+.model-strip .chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:var(--key-shadow); }
 .model-strip .chip.add{ color:var(--key-text); background:var(--key-soft); border-color:transparent; box-shadow:none; }
 
 /* ---- page ---- */
@@ -186,38 +180,50 @@ summary::-webkit-details-marker{ display:none; }
 .pane{ display:flex; flex-direction:column; gap:12px; }
 .card{
   background:var(--glass);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
   border:1px solid var(--glass-border);
-  border-radius:16px;
+  border-radius:20px;
   padding:14px;
   min-width:0;
   box-shadow:var(--card-shadow), var(--glass-inner);
 }
-.card-label{ font-size:12px; font-weight:700; color:var(--quiet); margin-bottom:6px; }
+.card-label{ font-size:13px; font-weight:700; color:var(--quiet); margin-bottom:6px; }
 
-/* ---- hero result ---- */
+/* ---- hero result: glassy Telegram-blue card ---- */
 .hero{
   position:relative;
-  border-radius:16px;
-  padding:14px 14px 12px;
+  border-radius:22px;
+  padding:16px 16px 14px;
   overflow:hidden;
-  color:#fff;
+  color:var(--text);
   background:
-    linear-gradient(135deg, rgb(11 122 114 / .62) 0%, rgb(37 99 235 / .46) 100%),
-    #14181F url(_platform/backdrops/a2.jpg) center / cover;
-  border:1px solid rgb(255 255 255 / .28);
-  box-shadow:var(--hero-shadow), inset 0 1px 0 rgb(255 255 255 / .32);
+    linear-gradient(135deg, rgb(84 196 255 / .34) 0%, rgb(42 171 238 / .18) 48%, rgb(255 255 255 / .80) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgb(255 255 255 / .95);
+  box-shadow:var(--hero-shadow), var(--glass-inner), 0 0 0 1px rgb(42 171 238 / .10);
+}
+@media (prefers-color-scheme: dark){
+  .hero{
+    background:linear-gradient(135deg, rgb(42 171 238 / .24) 0%, rgb(34 158 217 / .12) 48%, rgb(23 33 43 / .72) 100%);
+    border-color:rgb(255 255 255 / .10);
+  }
 }
 .hero-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
-.hero-label{ font-size:12.5px; color:rgb(255 255 255 / .88); }
-.hero-model{ font-size:11.5px; color:#fff; background:rgb(10 26 36 / .32); border:1px solid rgb(255 255 255 / .24); padding:2px 9px; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:55%; }
-.hero-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-top:2px; }
-.hero-price b{ font-size:36px; font-weight:800; line-height:1.12; letter-spacing:-.02em; }
-.hero-unit{ font-size:13px; font-weight:500; color:rgb(255 255 255 / .85); }
+.hero-label{ font-size:14.5px; font-weight:600; color:var(--quiet); }
+.hero-model{ font-size:13.5px; font-weight:700; color:#fff; background:var(--key-grad); border:1px solid rgb(255 255 255 / .35); padding:4px 12px; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:56%; box-shadow:0 4px 10px rgb(34 158 217 / .25); }
+.hero-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin-top:6px; }
+.hero-price b{ font-size:clamp(34px, 9vw, 44px); font-weight:800; line-height:1.1; letter-spacing:-.02em; color:var(--hero-num); }
+.hero-unit{ font-size:16px; font-weight:600; color:var(--quiet); }
+.hero-foot{ margin-top:6px; font-size:13.5px; line-height:1.6; color:var(--quiet); }
+.hero-foot b{ color:var(--text); font-weight:700; }
+.hero-note{ margin-top:4px; font-size:13px; font-weight:600; color:var(--amber); }
+
+/* ---- stacked bar + 6-row breakdown ---- */
 .stack{
-  display:flex; gap:2px; height:8px; border-radius:999px; overflow:hidden;
-  background:rgb(255 255 255 / .24); margin:10px 0 8px;
+  display:flex; gap:2px; height:10px; border-radius:999px; overflow:hidden;
+  background:rgb(42 171 238 / .14); margin:2px 0 12px;
 }
 .stack i{ display:block; flex:0 0 0%; min-width:0; height:100%; }
 .stack i:nth-child(1){ background:var(--c-laser); }
@@ -226,26 +232,23 @@ summary::-webkit-details-marker{ display:none; }
 .stack i:nth-child(4){ background:var(--c-worker); }
 .stack i:nth-child(5){ background:var(--c-rentelec); }
 .stack i:nth-child(6){ background:var(--c-asm); }
-.legend{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+.legend{ display:flex; flex-direction:column; gap:6px; }
 .leg{
-  display:flex; flex-direction:column; gap:2px; min-width:0;
-  background:rgb(255 255 255 / .14); border:1px solid rgb(255 255 255 / .16);
-  border-radius:12px; padding:6px 8px 7px;
+  display:flex; align-items:center; gap:8px; min-width:0;
+  background:var(--row-bg); border:1px solid rgb(42 171 238 / .12);
+  border-radius:14px; padding:8px 12px;
 }
-.leg-name{ display:flex; align-items:center; gap:4px; font-size:11px; line-height:1.35; color:rgb(255 255 255 / .96); min-width:0; }
-.leg-name .dot{ width:7px; height:7px; }
-.leg-val{ display:flex; align-items:baseline; gap:4px; min-width:0; }
-.leg-val b{ font-size:14px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.leg-pct{ font-size:10.5px; color:rgb(255 255 255 / .95); white-space:nowrap; flex:none; }
+.leg-name{ flex:1 1 auto; display:flex; align-items:center; gap:7px; font-size:14px; font-weight:600; color:var(--text); min-width:0; }
+.leg-name .dot{ width:9px; height:9px; }
+.leg-val{ display:flex; align-items:baseline; gap:6px; min-width:0; flex:none; }
+.leg-val b{ font-size:15.5px; font-weight:800; color:var(--text); white-space:nowrap; }
+.leg-pct{ font-size:12.5px; color:var(--quiet); white-space:nowrap; flex:none; min-width:40px; text-align:left; }
 .leg .dot.laser{ background:var(--c-laser); }
 .leg .dot.mat{ background:var(--c-mat); }
 .leg .dot.extras{ background:var(--c-extras); }
 .leg .dot.asm{ background:var(--c-asm); }
 .leg .dot.worker{ background:var(--c-worker); }
 .leg .dot.rentelec{ background:var(--c-rentelec); }
-.hero-foot{ margin-top:8px; font-size:11.5px; line-height:1.55; color:rgb(255 255 255 / .84); }
-.hero-foot b{ color:#fff; font-weight:600; }
-.hero-note{ margin-top:3px; font-size:11.5px; line-height:1.5; color:#FFE9B0; }
 
 /* ---- chips (glassy pills) ---- */
 .chips{ display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
@@ -253,52 +256,59 @@ summary::-webkit-details-marker{ display:none; }
 .chips.scroll::-webkit-scrollbar{ display:none; }
 .chips.two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
 .chip{
-  min-height:44px; padding:0 13px; border-radius:999px;
+  min-height:46px; padding:0 14px; border-radius:999px;
   background:var(--fill); color:var(--text);
   border:1px solid var(--fill-border);
-  font-size:13.5px; font-weight:600;
+  font-size:14.5px; font-weight:600;
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
   white-space:nowrap; flex:none; min-width:0;
   transition:transform .12s ease-out;
 }
-.chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:0 4px 10px rgb(11 122 114 / .24); }
+.chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:0 4px 10px rgb(34 158 217 / .26); }
 .chip:active{ transform:scale(.97); }
-.chip.sm{ padding:0 11px; font-size:12.5px; }
+.chip.sm{ padding:0 12px; font-size:13.5px; min-height:44px; }
 .chip.add{ color:var(--key-text); background:var(--key-soft); border-color:transparent; }
 .chip .glyph{ width:17px; height:17px; }
 .chip.danger{ background:var(--red); color:var(--on-red); border-color:transparent; }
 .chip.key{ background:var(--key-grad); color:var(--on-key); border-color:transparent; }
 
 /* ---- forms ----- */
-.form-card{ display:flex; flex-direction:column; gap:10px; }
+.form-card{ display:flex; flex-direction:column; gap:11px; }
 .field{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; min-height:44px; }
-.field-label{ flex:1 1 auto; min-width:0; font-size:14px; }
+.field-label{ flex:1 1 auto; min-width:0; font-size:14.5px; }
 .field-label.fixed, .name-row .field-label, .amount-row .field-label, .date-row .field-label{ flex:0 0 auto; }
-.field-label small{ font-size:11px; font-weight:400; color:var(--quiet); }
+.field-label small{ font-size:11.5px; font-weight:400; color:var(--quiet); }
 .group{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.group-label{ font-size:12px; font-weight:700; color:var(--quiet); }
-.hint{ font-size:11.5px; color:var(--quiet); line-height:1.55; }
+.group-label{ font-size:13.5px; font-weight:700; color:var(--quiet); }
+.hint{ font-size:12.5px; color:var(--quiet); line-height:1.6; }
 .box{
   display:flex; align-items:center; gap:5px;
-  background:var(--fill); border:1px solid var(--fill-border); border-radius:12px;
-  padding:0 10px; height:44px; min-width:0; flex:0 1 auto;
+  background:var(--fill); border:1px solid var(--fill-border); border-radius:14px;
+  padding:0 11px; height:46px; min-width:0; flex:0 1 auto;
 }
 .box input{
   flex:0 1 auto; width:7em; min-width:0; height:100%;
   border:0; outline:0; background:transparent; padding:0;
-  font-size:16px; font-weight:600; color:var(--text);
+  font-size:17px; font-weight:600; color:var(--text);
   direction:ltr; text-align:right;
 }
 .box input::placeholder{ color:var(--faint); opacity:1; }
 .box input[type="text"]{ direction:rtl; text-align:right; font-weight:500; }
-.box .suffix{ font-size:11px; color:var(--quiet); white-space:nowrap; flex:none; }
+.box .suffix{ font-size:11.5px; color:var(--quiet); white-space:nowrap; flex:none; }
 .box:focus-within{ box-shadow:inset 0 0 0 2px var(--key); }
 .box.grow{ flex:1 1 auto; width:100%; }
 .box.grow input{ flex:1 1 auto; width:auto; }
-.box.big{ height:50px; }
-.box.big input{ font-size:21px; font-weight:700; }
+.box.big{ height:54px; }
+.box.big input{ font-size:22px; font-weight:700; }
 .box.invalid{ box-shadow:inset 0 0 0 2px var(--red); }
-.err{ color:var(--red); font-size:11.5px; margin-top:-4px; }
+.err{ color:var(--red); font-size:12.5px; margin-top:-4px; }
+.box input.ltr-input{ direction:ltr; text-align:right; }
+
+/* main inputs card (minutes + assembly) */
+.main-card{ padding:14px; }
+.main-fields .mini-label{ font-size:14px; font-weight:600; color:var(--quiet); }
+.main-fields .box{ height:54px; border-radius:16px; }
+.main-fields .box input{ font-size:20px; font-weight:800; }
 
 /* compact 2/3-column field grids */
 .fgrid{ display:grid; gap:8px; min-width:0; align-items:stretch; }
@@ -306,17 +316,17 @@ summary::-webkit-details-marker{ display:none; }
 .fgrid.three{ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.12fr); }
 .fgrid.extra{ grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1fr); }
 .mini{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-.mini-label{ flex:1 1 auto; display:flex; align-items:flex-end; font-size:10.5px; line-height:1.3; color:var(--quiet); min-width:0; }
-.mini-label small{ font-size:10px; font-weight:400; color:var(--faint); margin-inline-start:3px; white-space:nowrap; }
+.mini-label{ flex:1 1 auto; display:flex; align-items:flex-end; font-size:11.5px; line-height:1.35; color:var(--quiet); min-width:0; }
+.mini-label small{ font-size:10.5px; font-weight:400; color:var(--faint); margin-inline-start:3px; white-space:nowrap; }
 .mini .box{ width:100%; }
 .mini .box input{ flex:1 1 auto; width:100%; }
 .mini .sel{ width:100%; }
 
 .name-row{ display:flex; align-items:center; gap:6px; min-width:0; }
-.name-row .box input{ font-weight:600; }
+.name-row .box input{ font-weight:700; }
 
 .iconbtn{
-  width:44px; height:44px; border-radius:12px; flex:none;
+  width:46px; height:46px; border-radius:14px; flex:none;
   background:var(--fill); border:1px solid var(--fill-border); color:var(--quiet);
   display:inline-flex; align-items:center; justify-content:center;
   transition:transform .12s ease-out;
@@ -324,51 +334,57 @@ summary::-webkit-details-marker{ display:none; }
 .iconbtn:active{ transform:scale(.94); }
 .iconbtn.danger{ color:var(--red); }
 
-.confirm-bar{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; }
+.confirm-bar{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; }
 .confirm-bar span{ flex:1 1 120px; min-width:0; }
 
-.fixed-total{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; background:var(--fill); border:1px solid var(--fill-border); border-radius:12px; padding:8px 11px; }
-.fixed-total > span{ font-size:12px; color:var(--quiet); }
-.fixed-total b{ margin-inline-start:auto; font-size:16px; font-weight:800; white-space:nowrap; }
-.fixed-total b span{ font-size:11px; font-weight:500; color:var(--quiet); }
+.fixed-total{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; background:var(--row-bg); border:1px solid var(--fill-border); border-radius:14px; padding:9px 12px; }
+.fixed-total > span{ font-size:13px; color:var(--quiet); }
+.fixed-total b{ margin-inline-start:auto; font-size:17px; font-weight:800; white-space:nowrap; }
+.fixed-total b span{ font-size:11.5px; font-weight:500; color:var(--quiet); }
 
-/* ---- collapsible sections (details) ---- */
+/* ---- collapsible "جزییات" sections (details) ---- */
 details.card{ padding:0; overflow:hidden; }
-.set-toggle{
-  display:flex; align-items:center; gap:8px; width:100%; min-height:48px;
-  padding:0 14px; text-align:start; font-size:14px; font-weight:700; cursor:pointer;
+.more-toggle, .set-toggle{
+  display:flex; align-items:center; gap:9px; width:100%; min-height:54px;
+  padding:0 16px; text-align:start; font-size:15.5px; font-weight:700; color:var(--key-text); cursor:pointer;
+  transition:background .15s ease-out;
 }
-.set-toggle .glyph, .plan-set-toggle .glyph{ color:var(--quiet); }
-.set-sub{
-  margin-inline-start:auto; font-size:11px; font-weight:400; color:var(--quiet);
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
-}
-.set-toggle .chev, .plan-set-toggle .chev{ color:var(--quiet); transition:transform .15s ease-out; flex:none; }
+.more-toggle:active, .set-toggle:active{ background:rgb(42 171 238 / .07); }
+.more-toggle .gico, .set-toggle .gico{ width:26px; height:26px; }
+.more-toggle .chev, .set-toggle .chev{ margin-inline-start:auto; color:var(--key-text); transition:transform .18s ease-out; flex:none; }
 details[open] > summary .chev{ transform:rotate(180deg); }
-.set-body{ display:flex; flex-direction:column; gap:10px; padding:0 14px 14px; }
+details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-shadow:0 1px 0 var(--hair); }
+.more-body, .set-body{ display:flex; flex-direction:column; gap:12px; padding:12px 16px 16px; }
+.set-sub{ margin-inline-start:auto; font-size:12px; font-weight:500; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.set-sub + .chev{ margin-inline-start:0; }
+/* inline details inside form cards */
+.more-inline{ border-radius:14px; background:var(--row-bg); border:1px solid var(--fill-border); overflow:hidden; }
+.more-inline > summary.more-toggle{ min-height:48px; padding:0 13px; font-size:14.5px; }
+.more-inline > summary.more-toggle .gico{ width:23px; height:23px; }
+.more-inline > .more-body{ padding:2px 13px 13px; gap:10px; }
 :focus-visible{ outline:2px solid var(--key); outline-offset:2px; border-radius:12px; }
 
-.sub-title{ font-size:13.5px; font-weight:700; margin-top:2px; }
+.sub-title{ font-size:15px; font-weight:800; margin-top:4px; color:var(--text); }
 .matblock{ display:flex; flex-direction:column; gap:6px; min-width:0; }
 #matList{ display:flex; flex-direction:column; gap:14px; }
 .mat-head{ display:flex; align-items:center; gap:6px; min-width:0; }
-.mat-name{ font-size:14px; font-weight:700; }
+.mat-name{ font-size:15px; font-weight:700; }
 .name-input{
-  flex:1 1 auto; min-width:0; height:44px; border:1px solid var(--fill-border); outline:0;
-  border-radius:12px; background:var(--fill); padding:0 10px;
-  font-size:16px; font-weight:600; color:var(--text);
+  flex:1 1 auto; min-width:0; height:46px; border:1px solid var(--fill-border); outline:0;
+  border-radius:14px; background:var(--fill); padding:0 11px;
+  font-size:17px; font-weight:600; color:var(--text);
 }
 .name-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .dims-boxes{ display:flex; align-items:center; gap:5px; }
-.dims-boxes .box{ width:4.4em; padding:0 8px; }
+.dims-boxes .box{ width:4.6em; padding:0 8px; }
 .dims-boxes .box input{ width:100%; }
 .dims-boxes .x{ color:var(--quiet); }
 
 .part-row{ display:flex; flex-direction:column; gap:4px; min-width:0; }
 .part-row + .part-row{ margin-top:10px; }
 .part-top{ display:flex; align-items:center; gap:6px; min-width:0; }
-.part-name{ flex:1 1 auto; min-width:0; font-size:12px; font-weight:700; color:var(--quiet); }
-.part-share{ font-size:11px; color:var(--quiet); line-height:1.5; min-width:0; }
+.part-name{ flex:1 1 auto; min-width:0; font-size:13px; font-weight:700; color:var(--quiet); }
+.part-share{ font-size:12px; color:var(--quiet); line-height:1.55; min-width:0; }
 .part-share b{ color:var(--text); font-weight:600; }
 #partsList{ margin-top:2px; }
 .add-part{ margin-top:6px; }
@@ -376,41 +392,40 @@ details[open] > summary .chev{ transform:rotate(180deg); }
 .extra-row{ display:flex; flex-direction:column; gap:4px; min-width:0; }
 .extra-head{ display:flex; align-items:center; gap:6px; min-width:0; }
 .extra-head .name-input{ flex:1 1 auto; }
-.extra-share{ font-size:11px; color:var(--quiet); }
+.extra-share{ font-size:12px; color:var(--quiet); }
 .extra-share b{ color:var(--text); font-weight:600; }
 
 .btn{
-  min-height:46px; border-radius:14px; padding:0 14px;
-  font-size:14px; font-weight:700; text-decoration:none;
-  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:50px; border-radius:16px; padding:0 15px;
+  font-size:16.5px; font-weight:700; text-decoration:none;
+  display:flex; align-items:center; justify-content:center; gap:7px;
   transition:transform .12s ease-out;
 }
 .btn:active{ transform:scale(.97); }
-.btn.primary{ background:var(--key-grad); color:var(--on-key); box-shadow:var(--key-shadow); }
+.btn.primary{ background:var(--key-grad); color:var(--on-key); box-shadow:var(--key-shadow); font-size:17px; font-weight:800; }
 .btn.ghost{ background:var(--fill); border:1px solid var(--fill-border); color:var(--text); }
-.btn .glyph{ width:17px; height:17px; }
-.btn .gico{ width:20px; height:20px; }
-.set-toggle .gico, .plan-set-toggle .gico{ width:21px; height:21px; }
-.prompt-link{ background:var(--key-soft); border-color:transparent; color:var(--key-text); box-shadow:none; }
+.btn .glyph{ width:18px; height:18px; }
+.btn .gico{ width:21px; height:21px; }
+.prompt-link{ background:var(--key-soft); border-color:transparent; color:var(--key-text); box-shadow:none; font-size:15px; }
 
 /* ---- selects & dates ---- */
 .sel{ position:relative; min-width:0; }
 .sel select{
   appearance:none; -webkit-appearance:none;
-  width:100%; height:44px; border:1px solid var(--fill-border); outline:0; border-radius:12px;
+  width:100%; height:46px; border:1px solid var(--fill-border); outline:0; border-radius:14px;
   background:var(--fill); color:var(--text);
-  font-size:13px; font-weight:600;
-  padding-inline:8px 24px;
+  font-size:14.5px; font-weight:600;
+  padding-inline:10px 26px;
   text-overflow:ellipsis;
 }
 .sel select:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .sel .chev{
-  position:absolute; inset-inline-end:5px; top:50%; transform:translateY(-50%);
-  width:15px; height:15px; color:var(--quiet); pointer-events:none;
+  position:absolute; inset-inline-end:6px; top:50%; transform:translateY(-50%);
+  width:16px; height:16px; color:var(--quiet); pointer-events:none;
 }
-.sel.day{ flex:0 0 60px; }
+.sel.day{ flex:0 0 62px; }
 .sel.mon{ flex:1 1 auto; }
-.sel.year{ flex:0 0 76px; }
+.sel.year{ flex:0 0 80px; }
 .date-selects{ display:flex; gap:5px; flex:1 1 auto; min-width:0; }
 .date-row{ display:flex; align-items:center; gap:8px; min-height:44px; }
 
@@ -420,125 +435,143 @@ details[open] > summary .chev{ transform:rotate(180deg); }
 
 /* ---- ledger ---- */
 .sum-card{ display:flex; flex-direction:column; gap:2px; }
-.sum-label{ font-size:12px; color:var(--quiet); display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
-.sum-big{ display:flex; align-items:baseline; gap:6px; }
-.sum-big b{ font-size:30px; font-weight:800; line-height:1.12; letter-spacing:-.02em; }
+.sum-label{ font-size:14px; font-weight:600; color:var(--quiet); display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.sum-big{ display:flex; align-items:baseline; gap:7px; }
+.sum-big b{ font-size:clamp(32px, 9vw, 40px); font-weight:800; line-height:1.12; letter-spacing:-.02em; color:var(--text); }
 .sum-big b.neg{ color:var(--red); }
-.sum-big .unit{ font-size:12.5px; color:var(--quiet); }
+.sum-big .unit{ font-size:14px; color:var(--quiet); }
 .sum-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; margin-top:8px; }
-.sum-item{ display:flex; align-items:center; gap:5px; min-width:0; font-size:12px; color:var(--quiet); background:var(--fill); border:1px solid var(--fill-border); border-radius:10px; padding:6px 9px; }
-.sum-item b{ margin-inline-start:auto; font-size:13.5px; font-weight:700; color:var(--text); white-space:nowrap; }
+.sum-item{ display:flex; align-items:center; gap:5px; min-width:0; font-size:13.5px; color:var(--quiet); background:var(--row-bg); border:1px solid var(--fill-border); border-radius:12px; padding:8px 10px; }
+.sum-item b{ margin-inline-start:auto; font-size:15px; font-weight:800; color:var(--text); white-space:nowrap; }
 
-.form-title{ font-size:14px; font-weight:700; }
-.type-chips .chip{ justify-content:flex-start; padding:0 10px; font-size:12.5px; gap:5px; }
+.form-title{ font-size:18px; font-weight:800; color:var(--text); }
+.type-chips .chip{ justify-content:flex-start; padding:0 11px; font-size:13.5px; gap:5px; }
 
 .list-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:2px 4px 0; }
-.list-title{ font-size:13.5px; font-weight:700; }
+.list-title{ font-size:16px; font-weight:800; }
 .list-card{ padding:4px 14px 6px; }
 .txlist{ list-style:none; margin:0; padding:0; }
-.tx{ display:flex; align-items:flex-start; gap:8px; padding:8px 0; }
+.tx{ display:flex; align-items:flex-start; gap:8px; padding:9px 0; }
 .tx-info{ flex:1 1 auto; min-width:0; }
-.tx-title{ font-size:14px; font-weight:600; overflow-wrap:anywhere; }
-.tx-meta{ display:flex; align-items:center; gap:5px; margin-top:1px; font-size:11.5px; color:var(--quiet); flex-wrap:wrap; }
+.tx-title{ font-size:15px; font-weight:600; overflow-wrap:anywhere; }
+.tx-meta{ display:flex; align-items:center; gap:5px; margin-top:1px; font-size:12px; color:var(--quiet); flex-wrap:wrap; }
 .tx-side{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex:none; }
-.tx-amt{ font-size:14px; font-weight:800; white-space:nowrap; }
+.tx-amt{ font-size:15px; font-weight:800; white-space:nowrap; }
 .tx-amt.in{ color:var(--green); }
 .tx-amt.out{ color:var(--red); }
 .tx-btns{ display:flex; gap:4px; }
 .tx-confirm{ display:flex; gap:6px; flex:none; align-items:center; }
 .empty{ padding:8px 0 4px; display:flex; flex-direction:column; gap:3px; }
-.empty-title{ font-size:14px; font-weight:600; }
+.empty-title{ font-size:15px; font-weight:600; }
 
 /* ---- monthly production plan ---- */
-.plan-card{ display:flex; flex-direction:column; gap:10px; }
+.plan-card{ display:flex; flex-direction:column; gap:11px; }
 .plan-head{ display:flex; flex-direction:column; gap:2px; }
-.plan-title{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; }
-#planModels{ display:flex; flex-direction:column; gap:10px; }
-.plan-model{ display:flex; flex-direction:column; gap:4px; min-width:0; }
-.plan-model + .plan-model{ padding-top:10px; }
+.plan-title{ font-size:19px; font-weight:800; letter-spacing:-.01em; color:var(--text); }
+#planModels{ display:flex; flex-direction:column; gap:11px; }
+.plan-model{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+.plan-model + .plan-model{ padding-top:11px; border-top:1px solid var(--hair); }
 .plan-model-head{ display:flex; align-items:baseline; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
-.plan-model-name{ font-size:14px; font-weight:700; }
-.plan-model-meta{ font-size:11px; color:var(--quiet); }
+.plan-model-name{ font-size:16px; font-weight:700; }
+.plan-model-meta{ font-size:12.5px; color:var(--quiet); }
 .plan-model-fields{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
 .plan-field{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-.plan-field-label{ font-size:10.5px; color:var(--quiet); }
+.plan-field-label{ font-size:12px; color:var(--quiet); }
 .plan-field .box{ width:100%; }
 .plan-field .box input{ flex:1 1 auto; width:100%; }
-.plan-set-toggle{
-  display:flex; align-items:center; gap:8px; width:100%; min-height:48px;
-  text-align:start; font-size:13.5px; font-weight:700; cursor:pointer;
+.plan-summary{ display:flex; flex-direction:column; gap:8px; }
+.plan-stats{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.plan-stat{
+  display:flex; flex-direction:column; gap:1px; min-width:0;
+  background:var(--row-bg); border:1px solid rgb(42 171 238 / .12); border-radius:16px; padding:10px 12px 9px;
 }
-#planSetBody, .plan-set-body{ display:flex; flex-direction:column; gap:10px; }
+.plan-stat.main{ grid-column:1 / -1; background:linear-gradient(135deg, rgb(84 196 255 / .26) 0%, rgb(42 171 238 / .12) 100%); border-color:rgb(42 171 238 / .20); }
+.plan-stat-label{ font-size:12.5px; color:var(--quiet); line-height:1.4; }
+.plan-stat-val{ font-size:clamp(19px, 5.6vw, 24px); font-weight:800; color:var(--text); line-height:1.25; overflow-wrap:anywhere; }
+.plan-stat.main .plan-stat-val{ font-size:clamp(24px, 7vw, 30px); color:var(--hero-num); }
+.plan-stat-val.blue{ color:var(--key-text); }
+.plan-stat-val.pos{ color:var(--green); }
+.plan-stat-val.neg{ color:var(--red); }
+.plan-stat-unit{ font-size:11.5px; color:var(--quiet); }
+.plan-total-line{ font-size:13px; color:var(--quiet); line-height:1.6; }
+.plan-set-toggle{
+  display:flex; align-items:center; gap:9px; width:100%; min-height:52px;
+  text-align:start; font-size:15px; font-weight:700; color:var(--key-text); cursor:pointer;
+}
+#planSetBody, .plan-set-body{ display:flex; flex-direction:column; gap:11px; }
+.plan-set{ border-radius:16px; background:var(--row-bg); border:1px solid var(--fill-border); padding:0 13px; }
+.plan-set > summary{ padding:0; }
+.plan-set[open] > summary{ box-shadow:0 1px 0 var(--hair); }
+.plan-set > #planSetBody{ padding:2px 0 13px; }
 .plan-results{ display:flex; flex-direction:column; gap:14px; padding-top:4px; }
 .plan-hero{
   background:var(--key-grad);
-  color:#fff; border-radius:14px; padding:12px 14px;
+  color:#fff; border-radius:16px; padding:13px 15px;
   border:1px solid rgb(255 255 255 / .22);
-  box-shadow:0 8px 18px rgb(11 122 114 / .24);
+  box-shadow:var(--key-shadow);
 }
-.plan-hero-label{ font-size:11.5px; opacity:.88; }
+.plan-hero-label{ font-size:12.5px; opacity:.94; }
 .plan-hero-row{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:1px; }
-.plan-hero-row b{ font-size:26px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
-.plan-hero-row span{ font-size:12px; opacity:.88; }
-.plan-hero-sub{ font-size:11.5px; opacity:.88; margin-top:1px; }
+.plan-hero-row b{ font-size:28px; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+.plan-hero-row span{ font-size:13px; opacity:.94; }
+.plan-hero-sub{ font-size:12.5px; opacity:.94; margin-top:1px; }
 .plan-block{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-.plan-block-title{ font-size:12.5px; font-weight:700; margin-bottom:2px; }
+.plan-block-title{ font-size:14px; font-weight:800; margin-bottom:2px; }
 .plan-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
-.plan-item{ display:flex; flex-direction:column; gap:1px; padding:6px 0; }
-.plan-item:first-child{ padding-top:2px; }
+.plan-item{ display:flex; flex-direction:column; gap:1px; padding:7px 0; }
+.plan-item:first-child{ padding-top:3px; }
 .plan-item-main{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0; }
-.plan-item-name{ font-size:13px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
-.plan-item-amt{ font-size:13px; font-weight:700; white-space:nowrap; flex:none; }
-.plan-item-sub{ font-size:11px; color:var(--quiet); line-height:1.55; }
-.plan-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:5px 0; font-size:13px; }
+.plan-item-name{ font-size:14px; font-weight:600; min-width:0; overflow-wrap:anywhere; }
+.plan-item-amt{ font-size:14px; font-weight:800; white-space:nowrap; flex:none; }
+.plan-item-sub{ font-size:12px; color:var(--quiet); line-height:1.55; }
+.plan-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:6px 0; font-size:14px; }
 .plan-row span{ color:var(--quiet); min-width:0; }
-.plan-row b{ font-weight:700; white-space:nowrap; }
-.plan-row.total{ background:var(--fill); border:1px solid var(--fill-border); border-radius:10px; margin-top:3px; padding:8px 10px; }
-.plan-row.total span{ color:var(--text); font-weight:700; font-size:13px; }
-.plan-row.total b{ font-size:14.5px; font-weight:800; }
-.plan-note{ font-size:11px; color:var(--quiet); line-height:1.6; }
-.plan-empty{ font-size:12px; color:var(--quiet); line-height:1.6; }
-.plan-post{ display:flex; flex-direction:column; gap:6px; padding-top:4px; }
+.plan-row b{ font-weight:800; white-space:nowrap; }
+.plan-row.total{ background:var(--row-bg); border:1px solid var(--fill-border); border-radius:12px; margin-top:3px; padding:9px 11px; }
+.plan-row.total span{ color:var(--text); font-weight:700; font-size:13.5px; }
+.plan-row.total b{ font-size:15px; font-weight:800; }
+.plan-note{ font-size:12px; color:var(--quiet); line-height:1.6; }
+.plan-empty{ font-size:13px; color:var(--quiet); line-height:1.65; }
+.plan-post{ display:flex; flex-direction:column; gap:6px; padding-top:2px; }
 
 /* ---- invoice ---- */
-.inv-shop-body{ display:flex; flex-direction:column; gap:10px; padding:0 14px 14px; }
+.inv-shop-body{ display:flex; flex-direction:column; gap:11px; padding:12px 16px 16px; }
 .inv-logo-row{ display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
 .inv-logo-box{
-  width:84px; height:84px; flex:none; border-radius:14px; background:var(--fill);
+  width:84px; height:84px; flex:none; border-radius:16px; background:var(--fill);
   border:1px solid var(--fill-border);
   display:flex; align-items:center; justify-content:center; overflow:hidden;
   padding:6px; text-align:center;
 }
 .inv-logo-box img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
-.inv-logo-box .hint{ font-size:11px; line-height:1.4; }
+.inv-logo-box .hint{ font-size:11.5px; line-height:1.4; }
 .inv-logo-actions{ display:flex; flex-direction:column; gap:8px; flex:1 1 140px; min-width:0; }
 .inv-upload{ position:relative; overflow:hidden; cursor:pointer; }
 .inv-upload input{ position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
 .inv-upload span{ pointer-events:none; }
 .inv-field{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-.inv-field-label{ font-size:11px; color:var(--quiet); }
+.inv-field-label{ font-size:12.5px; color:var(--quiet); }
 .inv-field .box{ width:100%; }
 .inv-field .box input{ flex:1 1 auto; width:100%; }
 .inv-field .date-selects{ width:100%; }
-.box input.ltr-input{ direction:ltr; text-align:right; }
 .inv-item{ display:flex; flex-direction:column; gap:6px; min-width:0; }
 .inv-item + .inv-item{ padding-top:10px; }
 .inv-item-head{ display:flex; align-items:center; gap:8px; }
-.inv-item-num{ flex:1 1 auto; font-size:12px; font-weight:700; color:var(--quiet); }
+.inv-item-num{ flex:1 1 auto; font-size:13px; font-weight:700; color:var(--quiet); }
 .inv-item-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:6px; }
 .inv-mini{ display:flex; flex-direction:column; gap:3px; min-width:0; }
-.inv-mini-label{ font-size:10.5px; color:var(--quiet); }
+.inv-mini-label{ font-size:11.5px; color:var(--quiet); }
 .inv-mini .box{ width:100%; }
 .inv-mini .box input{ flex:1 1 auto; width:100%; }
-.inv-item-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; color:var(--quiet); }
-.inv-item-foot b{ font-size:13.5px; font-weight:700; color:var(--text); white-space:nowrap; }
+.inv-item-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--quiet); }
+.inv-item-foot b{ font-size:14px; font-weight:800; color:var(--text); white-space:nowrap; }
 .inv-note-input{
-  width:100%; min-height:68px; resize:vertical; border:1px solid var(--fill-border); outline:0; border-radius:12px;
+  width:100%; min-height:68px; resize:vertical; border:1px solid var(--fill-border); outline:0; border-radius:14px;
   background:var(--fill); color:var(--text); padding:10px 12px; font:inherit; font-size:16px; line-height:1.6;
 }
 .inv-note-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .inv-preview{
-  background:#FFFFFF; color:#16181D; border-radius:12px; padding:16px 10px 14px;
+  background:#FFFFFF; color:#16181D; border-radius:14px; padding:16px 10px 14px;
   font-size:12px; line-height:1.7; box-shadow:0 2px 8px rgb(18 42 56 / .10);
   overflow-wrap:anywhere;
 }
@@ -574,34 +607,50 @@ details[open] > summary .chev{ transform:rotate(180deg); }
 .pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
 .pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
 
-/* ---- iOS frosted-glass bottom tab bar ---- */
+/* ---- Telegram-style frosted-glass bottom tab bar + sliding pill ---- */
 .tabbar{
   position:fixed; bottom:0; left:0; right:0; z-index:40;
   display:flex; gap:2px;
   padding:6px 10px calc(6px + env(safe-area-inset-bottom));
   background:var(--tab-bg);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:0 -0.5px 0 var(--hair), 0 -10px 28px rgb(10 40 50 / .10);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 -0.5px 0 var(--hair), 0 -10px 28px rgb(42 171 238 / .10);
+  touch-action:none;
+  -webkit-user-select:none; user-select:none;
 }
+.tab-pill{
+  position:absolute; top:6px; bottom:calc(6px + env(safe-area-inset-bottom)); left:0; width:0;
+  border-radius:16px;
+  background:linear-gradient(160deg, rgb(84 196 255 / .32) 0%, rgb(42 171 238 / .18) 100%);
+  border:1px solid rgb(42 171 238 / .34);
+  box-shadow:0 5px 16px rgb(42 171 238 / .22), inset 0 1px 0 rgb(255 255 255 / .95);
+  -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%);
+  pointer-events:none; z-index:0;
+  transition:transform .24s cubic-bezier(.3,1.25,.5,1), width .24s ease;
+}
+.tabbar.dragging .tab-pill{ transition:none; }
 .tab{
-  flex:1 1 0; min-width:0; min-height:52px; border-radius:16px;
+  position:relative; z-index:1;
+  flex:1 1 0; min-width:0; min-height:54px; border-radius:16px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  color:var(--quiet); font-size:11px; font-weight:600;
+  color:var(--quiet); font-size:12px; font-weight:600;
   transition:transform .12s ease-out, color .15s ease-out;
 }
-.tab[aria-selected="true"]{ color:var(--key-text); font-weight:700; }
+.tab[aria-selected="true"]{ color:var(--key-text); font-weight:800; }
 .tab:active{ transform:scale(.97); }
+.tabbar.dragging .tab{ transition:color .12s ease-out; }
 
-/* ---- glass icons: multi-layer, softly animated ---- */
-.gico{ width:22px; height:22px; flex:none; overflow:visible; transition:transform .3s cubic-bezier(.34,1.56,.64,1), filter .3s ease-out; }
-.tab .gico{ width:27px; height:27px; }
+/* ---- Telegram-style glass icons: rounded lines + blue gradient fill + white shine ---- */
+.gico{ width:24px; height:24px; flex:none; overflow:visible; transition:transform .3s cubic-bezier(.34,1.56,.64,1), filter .3s ease-out, opacity .2s ease-out; }
+.tab .gico{ width:29px; height:29px; opacity:.78; }
 .tab[aria-selected="true"] .gico{
-  filter:drop-shadow(0 3px 7px rgb(11 122 114 / .38));
-  animation:iconIn .44s cubic-bezier(.34,1.56,.64,1), iconFloat 3.8s ease-in-out .44s infinite;
+  opacity:1;
+  filter:drop-shadow(0 3px 8px rgb(42 171 238 / .42));
+  animation:iconIn .44s cubic-bezier(.34,1.56,.64,1), iconFloat 4s ease-in-out .44s infinite;
 }
 .tab:active .gico{ transform:scale(.84); }
-.ti-shine{ opacity:.6; }
+.ti-shine{ opacity:.72; }
 .tab[aria-selected="true"] .ti-shine{ animation:shinePulse 3.8s ease-in-out infinite; }
 .tab[aria-selected="true"] .ti-dot{ animation:dotPulse 2.6s ease-in-out var(--d, 0s) infinite; }
 .tab[aria-selected="true"] .ti-line{ animation:lineSweep 3.4s ease-in-out var(--d, 0s) infinite; }
@@ -612,26 +661,26 @@ details[open] > summary .chev{ transform:rotate(180deg); }
 }
 @keyframes iconFloat{
   0%,100%{ transform:translateY(0) scale(1); }
-  50%{ transform:translateY(-2px) scale(1.045); }
+  50%{ transform:translateY(-1.5px) scale(1.04); }
 }
 @keyframes shinePulse{
-  0%,100%{ opacity:.42; }
+  0%,100%{ opacity:.55; }
   50%{ opacity:.95; }
 }
 @keyframes dotPulse{
-  0%,100%{ opacity:.55; }
+  0%,100%{ opacity:.6; }
   50%{ opacity:1; }
 }
 @keyframes lineSweep{
-  0%,100%{ opacity:.55; }
+  0%,100%{ opacity:.6; }
   50%{ opacity:1; }
 }
 summary:active .gico, .btn:active .gico{ transform:scale(.88); }
-details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
 .btn:active .gico-plus{ transform:rotate(90deg) scale(.9); }
 @keyframes gearTurn{ to{ transform:rotate(360deg); } }
+details[open] > summary .gico-gear{ animation:gearTurn 8s linear infinite; }
 
-#txFormCard, .calc-form{ scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
+#txFormCard, .calc-form, #mainInputsCard{ scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
 
 @media (min-width:780px){
   .wrap{ max-width:920px; }
@@ -639,13 +688,15 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
   #pane-calc{
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"hero fixed" "hero form" "hero settings" "hero link";
+    grid-template-areas:"hero breakdown" "main parts" "extras parts" "settings settings" "link link";
     gap:14px; align-items:start;
   }
   #pane-calc > .hero{ grid-area:hero; }
-  #pane-calc > .fixed-card{ grid-area:fixed; }
-  #pane-calc > .calc-form{ grid-area:form; }
-  #pane-calc > .settings-card{ grid-area:settings; }
+  #pane-calc > #breakdownDetails{ grid-area:breakdown; }
+  #pane-calc > #mainInputsCard{ grid-area:main; }
+  #pane-calc > #partsDetails{ grid-area:parts; }
+  #pane-calc > #extrasDetails{ grid-area:extras; }
+  #pane-calc > #setDetails{ grid-area:settings; }
   #pane-calc > .prompt-link{ grid-area:link; }
   #pane-ledger, #pane-invoice{ max-width:620px; width:100%; margin-inline:auto; }
   .tabbar{ max-width:620px; margin-inline:auto; border-radius:20px 20px 0 0; }
@@ -726,49 +777,120 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
 </div>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
   <defs>
+    <linearGradient id="tg-blue" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FD4FF" stop-opacity=".96"/>
+      <stop offset=".45" stop-color="#2AABEE" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#229ED9" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="tg-sky" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A9E4FF" stop-opacity=".96"/>
+      <stop offset=".5" stop-color="#54C4FF" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#2AABEE" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="tg-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="gg-teal" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#99F6E4" stop-opacity=".92"/>
-      <stop offset=".55" stop-color="#2DD4BF" stop-opacity=".62"/>
-      <stop offset="1" stop-color="#0F766E" stop-opacity=".58"/>
+      <stop offset="0" stop-color="#7FD4FF" stop-opacity=".94"/>
+      <stop offset=".55" stop-color="#2AABEE" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#229ED9" stop-opacity=".58"/>
     </linearGradient>
     <linearGradient id="gg-sky" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#BAE6FD" stop-opacity=".92"/>
-      <stop offset=".55" stop-color="#38BDF8" stop-opacity=".62"/>
-      <stop offset="1" stop-color="#2563EB" stop-opacity=".58"/>
+      <stop offset="0" stop-color="#A9E4FF" stop-opacity=".94"/>
+      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#229ED9" stop-opacity=".58"/>
     </linearGradient>
     <linearGradient id="gg-coral" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FED7AA" stop-opacity=".94"/>
-      <stop offset=".55" stop-color="#FB923C" stop-opacity=".66"/>
-      <stop offset="1" stop-color="#EA580C" stop-opacity=".58"/>
+      <stop offset="0" stop-color="#FFD1B8" stop-opacity=".94"/>
+      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#2AABEE" stop-opacity=".58"/>
     </linearGradient>
     <linearGradient id="gg-violet" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#DDD6FE" stop-opacity=".92"/>
-      <stop offset=".55" stop-color="#A78BFA" stop-opacity=".64"/>
-      <stop offset="1" stop-color="#6D28D9" stop-opacity=".58"/>
+      <stop offset="0" stop-color="#BFEAFF" stop-opacity=".94"/>
+      <stop offset=".55" stop-color="#54C4FF" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#1E8BC9" stop-opacity=".58"/>
     </linearGradient>
     <linearGradient id="hl-white" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
+
+  <!-- section icons: rounded blue glass tiles -->
   <symbol id="gi-settings" viewBox="0 0 24 24">
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" fill="url(#gg-sky)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="12" cy="12" r="3.1" fill="url(#hl-white)" fill-opacity=".85" stroke="currentColor" stroke-width="1.4"/>
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8zm0 1.7a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z" fill="#fff" fill-rule="evenodd"/>
+    <path d="M12 5.5v1.5M12 17v1.5M5.5 12H7M17 12h1.5M7.4 7.4l1 1M15.6 15.6l1 1M16.6 7.4l-1 1M8.4 15.6l-1 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
   </symbol>
   <symbol id="gi-plus" viewBox="0 0 24 24">
-    <path d="M10.2 4.8c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v5.4h5.4c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8h-5.4v5.4c0 1-.8 1.8-1.8 1.8s-1.8-.8-1.8-1.8v-5.4H4.8c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8h5.4V4.8z" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M7.4 7.6c.3-.5.8-.9 1.4-.9h1.9c-1.2.7-1.8 1.8-1.9 3.1 0 .4-.4.6-.8.5-.4-.1-.6-.4-.5-.8.1-.6-.1-1.3-.1-1.9z" fill="url(#hl-white)" opacity=".75"/>
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 7.6v8.8M7.6 12h8.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
   </symbol>
   <symbol id="gi-download" viewBox="0 0 24 24">
-    <path d="M12 3.2c.9 0 1.6.7 1.6 1.6v6.9l2-2c.6-.6 1.6-.6 2.2 0 .6.6.6 1.6 0 2.2l-4.7 4.7c-.6.6-1.6.6-2.2 0L6.2 12c-.6-.6-.6-1.6 0-2.2.6-.6 1.6-.6 2.2 0l2 2V4.8c0-.9.7-1.6 1.6-1.6z" fill="url(#gg-violet)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M4.4 17.2c0-.7.6-1.3 1.3-1.3s1.3.6 1.3 1.3v1.2h10v-1.2c0-.7.6-1.3 1.3-1.3s1.3.6 1.3 1.3v1.5c0 1.4-1.1 2.6-2.6 2.6H7c-1.4 0-2.6-1.1-2.6-2.6v-1.5z" fill="url(#gg-violet)" fill-opacity=".65" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 6.6v7.2M8.8 10.8L12 14l3.2-3.2M7 17.2h10" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="gi-spark" viewBox="0 0 24 24">
-    <path d="M11 2.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8 1.8-5z" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M18.4 14.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3z" fill="url(#gg-coral)" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M8.1 5.1c.4-.6 1-.9 1.7-1-.8.9-1.2 2-1.2 3.1 0 .4-.4.6-.7.5-.4-.1-.6-.4-.5-.8.2-.6.4-1.2.7-1.8z" fill="url(#hl-white)" opacity=".75"/>
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M11.7 5.8l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5 1.5-3.8z" fill="#fff" fill-opacity=".95"/>
+    <path d="M16.9 14.8l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" fill="#fff" fill-opacity=".85"/>
+  </symbol>
+  <symbol id="gi-chart" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M8 16.4V12M12 16.4V7.6M16 16.4v-6.4" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M6.2 6c.5-.7 1.2-1.1 2.1-1.1h3c-1.5.8-2.4 2.1-2.6 3.9-.1.5-.6.7-1 .6-.5-.1-.7-.6-.6-1 .2-.8.1-1.6-.1-2.4z" fill="url(#tg-shine)"/>
+  </symbol>
+  <symbol id="gi-box" viewBox="0 0 24 24">
+    <path d="M12 2.9l8 4.2v9.8l-8 4.2-8-4.2V7.1l8-4.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M4.2 7.2L12 11.4l7.8-4.2M12 11.4v9.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+    <path d="M6.7 5.1c.7-.5 1.6-.5 2.4-.1l2.7 1.4c-1.7.2-2.9 1.1-3.6 2.6-.2.4-.7.5-1.1.3-.4-.2-.6-.7-.4-1.1.3-.7.1-1.4 0-2.1.1-.4 0-.8 0-1z" fill="url(#tg-shine)"/>
+  </symbol>
+  <symbol id="gi-package" viewBox="0 0 24 24">
+    <rect x="3.2" y="7.4" width="17.6" height="13" rx="4" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M8.2 7.4V6a3.8 3.8 0 0 1 7.6 0v1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M8.6 13.2h6.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M6.4 9c.6-.6 1.4-.8 2.3-.6l2.5.5c-1.5.5-2.3 1.5-2.6 3-.1.4-.5.6-.9.5-.4-.1-.6-.5-.5-.9.1-.8.2-1.7-.8-2.5z" fill="url(#tg-shine)"/>
+  </symbol>
+  <symbol id="gi-sliders" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M7 8.4h5.6M16 8.4h1M7 12h1.4M12 12h5M7 15.6h6.4M17 15.6h0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="15" cy="8.4" r="1.7" fill="#fff"/>
+    <circle cx="10.2" cy="12" r="1.7" fill="#fff"/>
+    <circle cx="15.9" cy="15.6" r="1.7" fill="#fff"/>
+  </symbol>
+  <symbol id="gi-card" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="6.4" y="8" width="11.2" height="8" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/>
+    <path d="M6.6 11.1h10.8" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="15.1" cy="13.6" r="1" fill="#fff"/>
+  </symbol>
+  <symbol id="gi-doc" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5.5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="8" y="6" width="8" height="12" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/>
+    <path d="M10.2 9.4h3.6M10.2 12h3.6M10.2 14.6h2.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- small line glyphs used by the script -->
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24">
+    <path d="M6.5 9.5l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24">
+    <path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24">
+    <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24">
+    <path d="M5.5 7.5h13M9.5 7.5V5.6c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v1.9M7.2 7.5l.8 10.4c.1.9.8 1.6 1.7 1.6h4.6c.9 0 1.6-.7 1.7-1.6l.8-10.4M10.2 11v5.2M13.8 11v5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24">
+    <path d="M5 19l1-4.2L16.6 4.2a1.6 1.6 0 0 1 2.2 0l1 1a1.6 1.6 0 0 1 0 2.2L9.2 18 5 19zM14.8 6l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
 </svg>
+
 <div id="appRoot" style="display:none">
 <header class="app-head">
   <div class="head-row">
@@ -793,107 +915,51 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
         <b id="outPrice">۰</b>
         <span class="hero-unit">تومان</span>
       </div>
-      <div class="stack" aria-hidden="true">
-        <i id="segLaser"></i><i id="segMat"></i><i id="segExtras"></i><i id="segWorker"></i><i id="segRentElec"></i><i id="segAsm"></i>
-      </div>
-      <div class="legend">
-        <div class="leg">
-          <span class="leg-name"><i class="dot laser"></i>برش لیزر</span>
-          <span class="leg-val"><b id="o-laser">۰</b><span class="leg-pct" id="p-laser">۰٪</span></span>
-        </div>
-        <div class="leg">
-          <span class="leg-name"><i class="dot mat"></i>جنس</span>
-          <span class="leg-val"><b id="o-mat">۰</b><span class="leg-pct" id="p-mat">۰٪</span></span>
-        </div>
-        <div class="leg">
-          <span class="leg-name"><i class="dot extras"></i>مصرفی و بسته‌بندی</span>
-          <span class="leg-val"><b id="o-extras">۰</b><span class="leg-pct" id="p-extras">۰٪</span></span>
-        </div>
-        <div class="leg">
-          <span class="leg-name"><i class="dot worker"></i>کارگر پا دستگاه</span>
-          <span class="leg-val"><b id="o-worker">۰</b><span class="leg-pct" id="p-worker">۰٪</span></span>
-        </div>
-        <div class="leg">
-          <span class="leg-name"><i class="dot rentelec"></i>اجاره و برق کارگاه</span>
-          <span class="leg-val"><b id="o-rentelec">۰</b><span class="leg-pct" id="p-rentelec">۰٪</span></span>
-        </div>
-        <div class="leg">
-          <span class="leg-name"><i class="dot asm"></i>مونتاژ</span>
-          <span class="leg-val"><b id="o-asm">۰</b><span class="leg-pct" id="p-asm">۰٪</span></span>
-        </div>
-      </div>
       <div class="hero-foot" id="heroFoot"></div>
       <div class="hero-note" id="heroNote" hidden></div>
     </section>
 
-    <section class="card form-card fixed-card" id="fixedCard">
-      <div class="card-label">هزینه‌های ثابت کارگاه (ماهانه)</div>
-
-      <div class="fgrid two">
-        <label class="mini">
-          <span class="mini-label">اجاره کارگاه <small>تومان در ماه</small></span>
-          <div class="box"><input id="inRent" data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="اجاره کارگاه در ماه"></div>
-        </label>
-        <label class="mini">
-          <span class="mini-label">هزینه برق <small>تومان در ماه</small></span>
-          <div class="box"><input id="inElectricity" data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="هزینه برق در ماه"></div>
-        </label>
-      </div>
-
-      <div class="group">
-        <div class="group-label">کارگر پا دستگاه</div>
-        <div class="chips" id="opModeChips" role="group" aria-label="نوع دستمزد کارگر">
-          <button type="button" class="chip sm" data-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
-          <button type="button" class="chip sm" data-opmode="monthly" aria-pressed="false">ماهانه</button>
+    <details class="card more-card" id="breakdownDetails">
+      <summary class="more-toggle" id="breakdownToggle">
+        <svg class="gico" aria-hidden="true"><use href="#gi-chart"></use></svg>
+        <span>جزییات · تفکیک هزینه‌ها</span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div class="more-body">
+        <div class="stack" aria-hidden="true">
+          <i id="segLaser"></i><i id="segMat"></i><i id="segExtras"></i><i id="segWorker"></i><i id="segRentElec"></i><i id="segAsm"></i>
         </div>
-        <label class="field">
-          <span class="field-label">دستمزد کارگر</span>
-          <div class="box"><input id="inOperator" data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="دستمزد کارگر"><span class="suffix" id="opUnit">تومان در ساعت</span></div>
-        </label>
-        <div class="hint" id="opHint"></div>
-      </div>
-
-      <div class="fixed-total">
-        <span>جمع هزینه‌های ثابت ماهانه</span>
-        <b id="fixedSum">۰ <span>تومان</span></b>
-      </div>
-
-      <div class="group">
-        <div class="group-label">تقسیم هزینه‌های ثابت روی هر جعبه</div>
-        <div class="chips" id="fixedBasisChips" role="group" aria-label="روش تقسیم هزینه‌های ثابت">
-          <button type="button" class="chip sm" data-basis="boxes" aria-pressed="true">بر اساس تعداد جعبه در ماه</button>
-          <button type="button" class="chip sm" data-basis="hours" aria-pressed="false">بر اساس ساعت کار لیزر در ماه</button>
+        <div class="legend">
+          <div class="leg">
+            <span class="leg-name"><i class="dot laser"></i>برش لیزر</span>
+            <span class="leg-val"><b id="o-laser">۰</b><span class="leg-pct" id="p-laser">۰٪</span></span>
+          </div>
+          <div class="leg">
+            <span class="leg-name"><i class="dot mat"></i>جنس</span>
+            <span class="leg-val"><b id="o-mat">۰</b><span class="leg-pct" id="p-mat">۰٪</span></span>
+          </div>
+          <div class="leg">
+            <span class="leg-name"><i class="dot extras"></i>مصرفی و بسته‌بندی</span>
+            <span class="leg-val"><b id="o-extras">۰</b><span class="leg-pct" id="p-extras">۰٪</span></span>
+          </div>
+          <div class="leg">
+            <span class="leg-name"><i class="dot worker"></i>کارگر پا دستگاه</span>
+            <span class="leg-val"><b id="o-worker">۰</b><span class="leg-pct" id="p-worker">۰٪</span></span>
+          </div>
+          <div class="leg">
+            <span class="leg-name"><i class="dot rentelec"></i>اجاره و برق کارگاه</span>
+            <span class="leg-val"><b id="o-rentelec">۰</b><span class="leg-pct" id="p-rentelec">۰٪</span></span>
+          </div>
+          <div class="leg">
+            <span class="leg-name"><i class="dot asm"></i>مونتاژ</span>
+            <span class="leg-val"><b id="o-asm">۰</b><span class="leg-pct" id="p-asm">۰٪</span></span>
+          </div>
         </div>
-        <label class="field" id="boxesRow">
-          <span class="field-label">تعداد جعبه در ماه</span>
-          <div class="box"><input id="inBoxesPerMonth" data-bind-fixed="fixed.boxesPerMonth" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="تعداد جعبه در ماه"><span class="suffix">جعبه</span></div>
-        </label>
-        <label class="field" id="hoursRow" hidden>
-          <span class="field-label">ساعت کار لیزر در ماه <small>(هر هد)</small></span>
-          <div class="box"><input id="inHoursPerMonth" data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" placeholder="۶۰۰" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
-        </label>
-        <div class="hint" id="fixedHint"></div>
       </div>
-    </section>
+    </details>
 
-    <section class="card form-card calc-form">
-      <div id="modelDelBar" class="confirm-bar" hidden>
-        <span id="modelDelText">این مدل حذف شود؟</span>
-        <button type="button" class="chip danger" id="modelDelYes">حذف</button>
-        <button type="button" class="chip" id="modelDelNo">نه</button>
-      </div>
-
-      <div class="name-row">
-        <span class="field-label">نام مدل</span>
-        <div class="box grow">
-          <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
-        </div>
-        <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
-        </button>
-      </div>
-
-      <div class="fgrid two">
+    <section class="card form-card main-card" id="mainInputsCard">
+      <div class="fgrid two main-fields">
         <label class="mini">
           <span class="mini-label">دقیقه‌ی برش لیزر</span>
           <div class="box"><input id="inMinutes" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">دقیقه</span></div>
@@ -903,39 +969,71 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
           <div class="box"><input id="inAssembly" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
         </label>
       </div>
-      <div class="hint" id="minutesHint" hidden></div>
+    </section>
 
-      <div class="group">
-        <div class="group-label">جنس مصرفی</div>
-        <div class="chips" id="matChips"></div>
-        <div class="field">
-          <span class="field-label" id="matPriceLabel">قیمت هر صفحه</span>
-          <div class="box"><input id="inMatPrice" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+    <details class="card more-card" id="partsDetails">
+      <summary class="more-toggle" id="partsToggle">
+        <svg class="gico" aria-hidden="true"><use href="#gi-box"></use></svg>
+        <span>جزییات · قطعات و جنس</span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div class="more-body">
+        <div id="modelDelBar" class="confirm-bar" hidden>
+          <span id="modelDelText">این مدل حذف شود؟</span>
+          <button type="button" class="chip danger" id="modelDelYes">حذف</button>
+          <button type="button" class="chip" id="modelDelNo">نه</button>
         </div>
-        <div class="hint" id="matHint"></div>
-      </div>
 
-      <div class="group">
-        <div class="group-label">مصرف جنس برای هر جعبه</div>
-        <div class="chips" id="areaModeChips">
-          <button type="button" class="chip" data-amode="cm2" aria-pressed="true">متراژ (cm²)</button>
-          <button type="button" class="chip" data-amode="parts" aria-pressed="false">قطعه در صفحه</button>
-        </div>
-        <div id="areaCm2Wrap">
-          <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
-        </div>
-        <div id="areaPartsWrap" hidden>
-          <div id="partsList"></div>
-          <button type="button" class="btn ghost add-part" id="addPartBtn">
-            <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
-            افزودن قسمت
+        <div class="name-row">
+          <span class="field-label">نام مدل</span>
+          <div class="box grow">
+            <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
+          </div>
+          <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
           </button>
-          <div class="hint" id="partsHint" style="margin-top:10px"></div>
+        </div>
+
+        <div class="hint" id="minutesHint" hidden></div>
+
+        <div class="group">
+          <div class="group-label">جنس مصرفی</div>
+          <div class="chips" id="matChips"></div>
+          <div class="field">
+            <span class="field-label" id="matPriceLabel">قیمت هر صفحه</span>
+            <div class="box"><input id="inMatPrice" inputmode="decimal" autocomplete="off" placeholder="۰"><span class="suffix">تومان</span></div>
+          </div>
+          <div class="hint" id="matHint"></div>
+        </div>
+
+        <div class="group">
+          <div class="group-label">مصرف جنس برای هر جعبه</div>
+          <div class="chips" id="areaModeChips">
+            <button type="button" class="chip" data-amode="cm2" aria-pressed="true">متراژ (cm²)</button>
+            <button type="button" class="chip" data-amode="parts" aria-pressed="false">قطعه در صفحه</button>
+          </div>
+          <div id="areaCm2Wrap">
+            <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
+          </div>
+          <div id="areaPartsWrap" hidden>
+            <div id="partsList"></div>
+            <button type="button" class="btn ghost add-part" id="addPartBtn">
+              <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
+              افزودن قسمت
+            </button>
+            <div class="hint" id="partsHint" style="margin-top:10px"></div>
+          </div>
         </div>
       </div>
+    </details>
 
-      <div class="group">
-        <div class="group-label">مصرفی و بسته‌بندی</div>
+    <details class="card more-card" id="extrasDetails">
+      <summary class="more-toggle" id="extrasToggle">
+        <svg class="gico" aria-hidden="true"><use href="#gi-package"></use></svg>
+        <span>جزییات · مصرفی و بسته‌بندی</span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div class="more-body">
         <div id="extrasList"></div>
         <button type="button" class="btn ghost add-part" id="addExtraBtn">
           <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
@@ -943,16 +1041,66 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
         </button>
         <div class="hint" id="extrasHint"></div>
       </div>
-    </section>
+    </details>
 
-    <details class="card settings-card" id="setDetails">
-      <summary class="set-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody">
-        <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
-        <span>تنظیمات من</span>
-        <span class="set-sub">نرخ لیزر، مونتاژ و جنس‌ها</span>
+    <details class="card more-card settings-card" id="setDetails">
+      <summary class="set-toggle more-toggle" id="setToggle" aria-expanded="false" aria-controls="setBody">
+        <svg class="gico gico-gear" aria-hidden="true"><use href="#gi-settings"></use></svg>
+        <span>جزییات · تنظیمات کارگاه و اجناس</span>
         <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
       </summary>
-      <div id="setBody" class="set-body" hidden>
+      <div id="setBody" class="set-body more-body" hidden>
+        <section class="form-card fixed-card" id="fixedCard">
+          <div class="card-label">هزینه‌های ثابت کارگاه (ماهانه)</div>
+
+          <div class="fgrid two">
+            <label class="mini">
+              <span class="mini-label">اجاره کارگاه <small>تومان در ماه</small></span>
+              <div class="box"><input id="inRent" data-bind-fixed="fixed.rent" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="اجاره کارگاه در ماه"></div>
+            </label>
+            <label class="mini">
+              <span class="mini-label">هزینه برق <small>تومان در ماه</small></span>
+              <div class="box"><input id="inElectricity" data-bind-fixed="fixed.electricity" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="هزینه برق در ماه"></div>
+            </label>
+          </div>
+
+          <div class="group">
+            <div class="group-label">کارگر پا دستگاه</div>
+            <div class="chips" id="opModeChips" role="group" aria-label="نوع دستمزد کارگر">
+              <button type="button" class="chip sm" data-opmode="hourly4" aria-pressed="true">ساعتی (۴ هد)</button>
+              <button type="button" class="chip sm" data-opmode="monthly" aria-pressed="false">ماهانه</button>
+            </div>
+            <label class="field">
+              <span class="field-label">دستمزد کارگر</span>
+              <div class="box"><input id="inOperator" data-bind-fixed="fixed.operator" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="دستمزد کارگر"><span class="suffix" id="opUnit">تومان در ساعت</span></div>
+            </label>
+            <div class="hint" id="opHint"></div>
+          </div>
+
+          <div class="fixed-total">
+            <span>جمع هزینه‌های ثابت ماهانه</span>
+            <b id="fixedSum">۰ <span>تومان</span></b>
+          </div>
+
+          <div class="group">
+            <div class="group-label">تقسیم هزینه‌های ثابت روی هر جعبه</div>
+            <div class="chips" id="fixedBasisChips" role="group" aria-label="روش تقسیم هزینه‌های ثابت">
+              <button type="button" class="chip sm" data-basis="boxes" aria-pressed="true">بر اساس تعداد جعبه در ماه</button>
+              <button type="button" class="chip sm" data-basis="hours" aria-pressed="false">بر اساس ساعت کار لیزر در ماه</button>
+            </div>
+            <label class="field" id="boxesRow">
+              <span class="field-label">تعداد جعبه در ماه</span>
+              <div class="box"><input id="inBoxesPerMonth" data-bind-fixed="fixed.boxesPerMonth" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="تعداد جعبه در ماه"><span class="suffix">جعبه</span></div>
+            </label>
+            <label class="field" id="hoursRow" hidden>
+              <span class="field-label">ساعت کار لیزر در ماه <small>(هر هد)</small></span>
+              <div class="box"><input id="inHoursPerMonth" data-bind-fixed="fixed.hoursPerMonth" inputmode="decimal" autocomplete="off" placeholder="۶۰۰" aria-label="ساعت کار لیزر در ماه"><span class="suffix">ساعت</span></div>
+            </label>
+            <div class="hint" id="fixedHint"></div>
+          </div>
+        </section>
+
+        <h2 class="sub-title">نرخ لیزر و مونتاژ</h2>
         <p class="hint">قیمت‌ها را با عددهای خودت عوض کن. عددهای MDF ۳ میل دو رو واقعی‌اند؛ بقیه‌ی جنس‌ها نمونه‌اند.</p>
         <label class="field">
           <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
@@ -981,17 +1129,19 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
     <section class="card plan-card" id="planCard" aria-labelledby="planTitle">
       <div class="plan-head">
         <h2 class="plan-title" id="planTitle">برنامه‌ریزی تولید ماهانه</h2>
-        <p class="hint">تعداد تولید هر مدل در ماه را بزن؛ مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب می‌شود.</p>
       </div>
       <div id="planModels"></div>
+      <div class="plan-summary" id="planSummary"></div>
       <details class="plan-set" id="planSetDetails">
-        <summary class="plan-set-toggle" id="planSetToggle" aria-expanded="false" aria-controls="planSetBody">
-          <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
-          <span>تنظیمات سریع برنامه</span>
-          <span class="set-sub">نرخ لیزر، کارگر، اجاره و برق</span>
+        <summary class="plan-set-toggle more-toggle" id="planSetToggle" aria-expanded="false" aria-controls="planSetBody">
+          <svg class="gico" aria-hidden="true"><use href="#gi-sliders"></use></svg>
+          <span>جزییات · مواد، هزینه‌ها و تنظیمات</span>
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
         </summary>
         <div id="planSetBody" class="plan-set-body" hidden>
+          <div class="plan-results" id="planResults"></div>
+
+          <h2 class="sub-title">تنظیمات سریع برنامه</h2>
           <label class="field">
             <span class="field-label">نرخ هر دقیقه‌ی لیزر</span>
             <div class="box"><input data-bind="set.laserRate" inputmode="decimal" autocomplete="off" aria-label="نرخ هر دقیقه‌ی لیزر"><span class="suffix">تومان</span></div>
@@ -1024,7 +1174,6 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
           <div class="hint" id="planCapHint"></div>
         </div>
       </details>
-      <div class="plan-results" id="planResults"></div>
       <div class="plan-post">
         <button type="button" class="btn ghost" id="planPostBtn">ثبت خلاصه در دفتر</button>
         <div class="confirm-bar" id="planPostBar" hidden>
@@ -1062,19 +1211,27 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
       </label>
       <div class="err" id="txErr" hidden>مبلغ را وارد کن.</div>
 
-      <label class="field">
-        <span class="field-label fixed">مشتری یا توضیح</span>
-        <div class="box grow"><input id="txNote" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً جعبه فنری برای آقای رضایی" aria-label="مشتری یا توضیح"></div>
-      </label>
-
-      <div class="date-row">
-        <span class="field-label">تاریخ</span>
-        <div class="date-selects">
-          <div class="sel day"><select id="txDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-          <div class="sel mon"><select id="txMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-          <div class="sel year"><select id="txYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+      <details class="more-inline" id="txMetaDetails">
+        <summary class="more-toggle">
+          <svg class="gico" aria-hidden="true"><use href="#gi-doc"></use></svg>
+          <span>جزییات · تاریخ و توضیح</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </summary>
+        <div class="more-body">
+          <label class="field">
+            <span class="field-label fixed">مشتری یا توضیح</span>
+            <div class="box grow"><input id="txNote" type="text" maxlength="80" autocomplete="off" placeholder="مثلاً جعبه فنری برای آقای رضایی" aria-label="مشتری یا توضیح"></div>
+          </label>
+          <div class="date-row">
+            <span class="field-label">تاریخ</span>
+            <div class="date-selects">
+              <div class="sel day"><select id="txDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+              <div class="sel mon"><select id="txMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+              <div class="sel year"><select id="txYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
 
       <div class="form-actions">
         <button type="button" class="btn primary" id="txSave">ثبت تراکنش</button>
@@ -1082,17 +1239,21 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
       </div>
     </section>
 
-    <div class="list-head">
-      <span class="list-title">تراکنش‌ها</span>
-      <span class="hint" id="txCount"></span>
-    </div>
-    <section class="card list-card">
-      <ul class="txlist" id="txList"></ul>
-      <div class="empty" id="txEmpty">
-        <span class="empty-title">هنوز تراکنشی ثبت نشده.</span>
-        <span class="hint">اولین درآمد یا هزینه‌ات را از فرم بالا اضافه کن.</span>
+    <details class="card more-card" id="txListDetails">
+      <summary class="more-toggle" id="txListToggle">
+        <svg class="gico" aria-hidden="true"><use href="#gi-card"></use></svg>
+        <span>جزییات · همه‌ی تراکنش‌ها</span>
+        <span class="set-sub" id="txCount"></span>
+        <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </summary>
+      <div class="more-body list-card">
+        <ul class="txlist" id="txList"></ul>
+        <div class="empty" id="txEmpty">
+          <span class="empty-title">هنوز تراکنشی ثبت نشده.</span>
+          <span class="hint">اولین درآمد یا هزینه‌ات را از فرم بالا اضافه کن.</span>
+        </div>
       </div>
-    </section>
+    </details>
 
     <a class="btn ghost prompt-link" href="prompt:%D8%AE%D9%84%D8%A7%D8%B5%D9%87%E2%80%8C%DB%8C%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88"><svg class="gico" aria-hidden="true"><use href="#gi-spark"></use></svg>ارسال خلاصه به پیکل</a>
   </section>
@@ -1100,14 +1261,13 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
   <!-- ===== invoice ===== -->
   <section id="pane-invoice" class="pane" role="tabpanel" aria-labelledby="tab-invoice" hidden>
 
-    <details class="card settings-card" id="invShopDetails">
-      <summary class="set-toggle" id="invShopToggle" aria-expanded="false" aria-controls="invShopBody">
-        <svg class="gico" aria-hidden="true"><use href="#gi-settings"></use></svg>
-        <span>مشخصات کارگاه و لوگو</span>
-        <span class="set-sub">نام، تلفن و لوگو</span>
+    <details class="card more-card settings-card" id="invShopDetails">
+      <summary class="set-toggle more-toggle" id="invShopToggle" aria-expanded="false" aria-controls="invShopBody">
+        <svg class="gico gico-gear" aria-hidden="true"><use href="#gi-settings"></use></svg>
+        <span>جزییات · مشخصات کارگاه و لوگو</span>
         <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
       </summary>
-      <div id="invShopBody" class="inv-shop-body" hidden>
+      <div id="invShopBody" class="inv-shop-body more-body" hidden>
         <label class="inv-field">
           <span class="inv-field-label">نام کارگاه</span>
           <div class="box grow"><input id="invShopName" type="text" maxlength="60" autocomplete="off" placeholder="نام کارگاه"></div>
@@ -1152,20 +1312,6 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
         </div>
       </div>
 
-      <label class="inv-field">
-        <span class="inv-field-label">شماره‌ی فاکتور</span>
-        <div class="box grow"><input id="invNumber" class="ltr-input" type="text" maxlength="24" autocomplete="off" placeholder="1405-101"></div>
-      </label>
-
-      <div class="inv-field">
-        <span class="inv-field-label">تاریخ شمسی</span>
-        <div class="date-selects">
-          <div class="sel day"><select id="invDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-          <div class="sel mon"><select id="invMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-          <div class="sel year"><select id="invYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
-        </div>
-      </div>
-
       <div class="fgrid two">
         <label class="inv-field">
           <span class="inv-field-label">نام مشتری / سفارش‌دهنده</span>
@@ -1186,15 +1332,35 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
         </button>
       </div>
 
-      <label class="inv-field">
-        <span class="inv-field-label">تخفیف (تومان)</span>
-        <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
-      </label>
-
-      <label class="inv-field">
-        <span class="inv-field-label">یادداشت پای فاکتور</span>
-        <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
-      </label>
+      <details class="more-inline" id="invMetaDetails">
+        <summary class="more-toggle">
+          <svg class="gico" aria-hidden="true"><use href="#gi-doc"></use></svg>
+          <span>جزییات · شماره، تاریخ، تخفیف و یادداشت</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </summary>
+        <div class="more-body">
+          <label class="inv-field">
+            <span class="inv-field-label">شماره‌ی فاکتور</span>
+            <div class="box grow"><input id="invNumber" class="ltr-input" type="text" maxlength="24" autocomplete="off" placeholder="1405-101"></div>
+          </label>
+          <div class="inv-field">
+            <span class="inv-field-label">تاریخ شمسی</span>
+            <div class="date-selects">
+              <div class="sel day"><select id="invDay" aria-label="روز"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+              <div class="sel mon"><select id="invMonth" aria-label="ماه"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+              <div class="sel year"><select id="invYear" aria-label="سال"></select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+            </div>
+          </div>
+          <label class="inv-field">
+            <span class="inv-field-label">تخفیف (تومان)</span>
+            <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+          </label>
+          <label class="inv-field">
+            <span class="inv-field-label">یادداشت پای فاکتور</span>
+            <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
+          </label>
+        </div>
+      </details>
 
       <div class="group">
         <button type="button" class="btn primary" id="invPngBtn"><svg class="gico" aria-hidden="true"><use href="#gi-download"></use></svg>دانلود تصویر فاکتور (PNG)</button>
@@ -1220,38 +1386,39 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="بخش‌ها">
+  <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
   <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">
     <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="4.2" y="2.8" width="15.6" height="18.4" rx="4.2" fill="url(#gg-teal)" stroke="currentColor" stroke-width="1.5"/>
-      <path class="ti-shine" d="M6.6 5.2c.5-.9 1.4-1.4 2.4-1.4h2.4c-1.7.9-2.7 2.5-2.9 4.5-.1.6-.8.9-1.3.7-.5-.1-.8-.7-.7-1.2.2-1 .2-1.8.1-2.6z" fill="url(#hl-white)"/>
-      <rect x="7.4" y="5.8" width="9.2" height="3.4" rx="1.5" fill="#fff" fill-opacity=".80"/>
-      <circle class="ti-dot" style="--d:0s" cx="8.6" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
-      <circle class="ti-dot" style="--d:.2s" cx="12" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
-      <circle class="ti-dot" style="--d:.4s" cx="15.4" cy="13.5" r="1.25" fill="#fff" fill-opacity=".9"/>
-      <circle class="ti-dot" style="--d:.6s" cx="8.6" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
-      <circle class="ti-dot" style="--d:.8s" cx="12" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
-      <circle class="ti-dot" style="--d:1s" cx="15.4" cy="17.1" r="1.25" fill="#fff" fill-opacity=".9"/>
+      <rect x="4" y="2.6" width="16" height="18.8" rx="5" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5"/>
+      <path class="ti-shine" d="M6.6 5.4c.5-.8 1.3-1.3 2.2-1.3h2.6c-1.6.8-2.5 2.2-2.7 4-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1.2-.8.1-1.5-.3-2.3z" fill="url(#tg-shine)"/>
+      <rect x="7.4" y="5.8" width="9.2" height="3.6" rx="1.6" fill="#fff" fill-opacity=".92"/>
+      <circle class="ti-dot" style="--d:0s" cx="8.8" cy="13.4" r="1.25" fill="#fff"/>
+      <circle class="ti-dot" style="--d:.18s" cx="12" cy="13.4" r="1.25" fill="#fff"/>
+      <circle class="ti-dot" style="--d:.36s" cx="15.2" cy="13.4" r="1.25" fill="#fff"/>
+      <circle class="ti-dot" style="--d:.54s" cx="8.8" cy="16.9" r="1.25" fill="#fff"/>
+      <circle class="ti-dot" style="--d:.72s" cx="12" cy="16.9" r="1.25" fill="#fff"/>
+      <circle class="ti-dot" style="--d:.9s" cx="15.2" cy="16.9" r="1.25" fill="#fff"/>
     </svg>
     <span>حساب‌گر</span>
   </button>
   <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">
     <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5.2 5.2c0-1.4 1.1-2.5 2.5-2.5h8.6c1.4 0 2.5 1.1 2.5 2.5v13.6c0 1.4-1.1 2.5-2.5 2.5H7.7c-1.4 0-2.5-1.1-2.5-2.5V5.2z" fill="url(#gg-sky)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M8.7 4.4v15.8" stroke="currentColor" stroke-width="1.3" stroke-opacity=".5"/>
-      <path class="ti-shine" d="M6.8 5.1c.4-.9 1.3-1.5 2.3-1.5h2.4c-1.7.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.2-.8-.7-.7-1.2.2-1 .2-1.7.1-2.5z" fill="url(#hl-white)"/>
-      <rect class="ti-line" style="--d:0s" x="10.6" y="7.4" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
-      <rect class="ti-line" style="--d:.35s" x="10.6" y="10.8" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
-      <rect class="ti-line" style="--d:.7s" x="10.6" y="14.2" width="3.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <path d="M5 5.2C5 3.7 6.2 2.5 7.7 2.5h8.6C17.8 2.5 19 3.7 19 5.2v13.6c0 1.5-1.2 2.7-2.7 2.7H7.7C6.2 21.5 5 20.3 5 18.8V5.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path class="ti-shine" d="M6.8 5.2c.4-.8 1.2-1.4 2.2-1.4h2.7c-1.7.9-2.6 2.4-2.8 4.2-.1.5-.6.8-1.1.8-.5-.1-.8-.6-.7-1.1.2-.9.1-1.7-.3-2.5z" fill="url(#tg-shine)"/>
+      <path d="M8.6 4.6v15.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+      <rect class="ti-line" style="--d:0s" x="10.8" y="7.4" width="5.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+      <rect class="ti-line" style="--d:.35s" x="10.8" y="10.9" width="5.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+      <rect class="ti-line" style="--d:.7s" x="10.8" y="14.4" width="3.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
     </svg>
     <span>برنامه و دفتر</span>
   </button>
   <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">
     <svg class="gico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6.2 4.2c0-1.1.9-2 2-2h7.6c1.1 0 2 .9 2 2v16.1l-2.3-1.5-2.3 1.5-2.3-1.5-2.3 1.5-2.4-1.5V4.2z" fill="url(#gg-coral)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      <path class="ti-shine" d="M7 4.6c.4-.8 1.2-1.3 2.1-1.3h2.4c-1.8.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.1-.8-.7-.7-1.2.2-.9.3-1.8.3-2.7z" fill="url(#hl-white)"/>
-      <rect class="ti-line" style="--d:0s" x="9.1" y="7.4" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
-      <rect class="ti-line" style="--d:.35s" x="9.1" y="10.6" width="5.8" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
-      <rect class="ti-line" style="--d:.7s" x="9.1" y="13.8" width="3.6" height="1.3" rx=".65" fill="#fff" fill-opacity=".9"/>
+      <path d="M6.2 4.2c0-1.1.9-2 2-2h7.6c1.1 0 2 .9 2 2v16.2l-2.3-1.5-2.3 1.5-2.3-1.5-2.3 1.5-2.4-1.5V4.2z" fill="url(#tg-blue)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path class="ti-shine" d="M7 4.6c.4-.8 1.2-1.3 2.1-1.3h2.5c-1.8.9-2.7 2.5-2.9 4.4-.1.6-.7.9-1.2.8-.5-.1-.8-.7-.7-1.2.2-.9.2-1.8.2-2.7z" fill="url(#tg-shine)"/>
+      <rect class="ti-line" style="--d:0s" x="9.1" y="7.4" width="5.8" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+      <rect class="ti-line" style="--d:.35s" x="9.1" y="10.6" width="5.8" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
+      <rect class="ti-line" style="--d:.7s" x="9.1" y="13.8" width="3.6" height="1.4" rx=".7" fill="#fff" fill-opacity=".92"/>
     </svg>
     <span>فاکتور</span>
   </button>
@@ -1466,6 +1633,7 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
 </script>
 
 <script>
+
 
 (function () {
   'use strict';
@@ -2625,9 +2793,28 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
 
   function renderPlanResults(p) {
     const el = $('planResults');
+    const sumEl = $('planSummary');
+    const moreEl = $('planSetDetails');
     if (!p.rows.length) {
       el.innerHTML = '<div class="plan-empty">تعداد تولید ماهانه‌ی حداقل یکی از مدل‌های بالا را وارد کن تا مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب شود.</div>';
+      if (sumEl) sumEl.innerHTML = '';
+      if (moreEl) moreEl.hidden = true;
       return;
+    }
+    if (moreEl) moreEl.hidden = false;
+    if (sumEl) {
+      const netProfit = p.laserIncome - p.costTotal;
+      sumEl.innerHTML = '<div class="plan-stats">'
+        + '<div class="plan-stat main"><span class="plan-stat-label">هزینه‌ی کل تولید (مواد، کارگر و مونتاژ)</span>'
+        + '<b class="plan-stat-val">' + fmtT(p.costTotal) + '</b><span class="plan-stat-unit">تومان</span></div>'
+        + '<div class="plan-stat"><span class="plan-stat-label">درآمد دقیقه‌ی لیزر</span>'
+        + '<b class="plan-stat-val blue">' + fmtT(p.laserIncome) + '</b><span class="plan-stat-unit">تومان</span></div>'
+        + '<div class="plan-stat"><span class="plan-stat-label">سود خالص</span>'
+        + '<b class="plan-stat-val ' + (netProfit < 0 ? 'neg' : 'pos') + '">' + fmtT(netProfit) + '</b><span class="plan-stat-unit">تومان</span></div>'
+        + '</div>'
+        + '<div class="plan-total-line">'
+        + (p.totalMin > 0 ? '≈ ' + fmtPer(p.totalMin / (HEADS * 60)) + ' ساعت کار ۴ هد · ' : '')
+        + fmtT(p.totalQty) + ' جعبه در ماه · ' + fmtPer(p.totalMin) + ' دقیقه-هد</div>';
     }
     const capTxt = fmtT(p.capacityMin);
     let h = '';
@@ -3630,6 +3817,19 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
   }
 
   /* ================= tabs ================= */
+  function syncTabPill() {
+    try {
+      const bar = document.querySelector('.tabbar');
+      const pill = $('tabPill');
+      if (!bar || !pill || !bar.getBoundingClientRect) return;
+      const btn = bar.querySelector('.tab[aria-selected="true"]');
+      if (!btn || !btn.getBoundingClientRect) return;
+      const br = bar.getBoundingClientRect(), tr = btn.getBoundingClientRect();
+      if (!(tr.width > 0)) return;
+      pill.style.width = tr.width + 'px';
+      pill.style.transform = 'translateX(' + Math.round(tr.left - br.left) + 'px)';
+    } catch (e) {}
+  }
   function applyTab() {
     document.querySelectorAll('.tab').forEach(b => {
       b.setAttribute('aria-selected', String(b.dataset.tab === state.tab));
@@ -3639,6 +3839,7 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
     $('pane-invoice').hidden = state.tab !== 'invoice';
     const strip = $('modelStrip');
     if (strip) strip.hidden = state.tab !== 'calc';
+    syncTabPill();
   }
   function setTab(t) {
     state.tab = (t === 'ledger' || t === 'invoice') ? t : 'calc';
@@ -3685,6 +3886,98 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
     document.querySelectorAll('.tab').forEach(b => {
       b.addEventListener('click', () => setTab(b.dataset.tab));
     });
+
+    /* ---- bottom tab bar: iOS-style slide-to-select (no need to lift the finger) ---- */
+    (function () {
+      const bar = document.querySelector('.tabbar');
+      if (!bar) return;
+      const tabs = Array.from(bar.querySelectorAll('.tab'));
+      if (!tabs.length) return;
+
+      function tabFromPoint(x, y) {
+        let el = null;
+        try { if (document.elementFromPoint) el = document.elementFromPoint(x, y); } catch (e) {}
+        const hit = (el && el.closest) ? el.closest('.tab') : null;
+        if (hit && (typeof bar.contains !== 'function' || bar.contains(hit))) return hit;
+        for (let i = 0; i < tabs.length; i++) {
+          const r = tabs[i].getBoundingClientRect ? tabs[i].getBoundingClientRect() : null;
+          if (r && r.width > 0 && x >= r.left && x <= r.right) {
+            if (y === undefined || y === null || (y >= r.top - 12 && y <= r.bottom + 12)) return tabs[i];
+          }
+        }
+        // finger drifted a bit above the bar: still pick by horizontal position
+        if (y !== undefined && y !== null && bar.getBoundingClientRect) {
+          const br = bar.getBoundingClientRect();
+          if (br.height > 0 && Math.abs(y - (br.top + br.height / 2)) < 90) {
+            for (let i = 0; i < tabs.length; i++) {
+              const r = tabs[i].getBoundingClientRect ? tabs[i].getBoundingClientRect() : null;
+              if (r && r.width > 0 && x >= r.left && x <= r.right) return tabs[i];
+            }
+          }
+        }
+        return null;
+      }
+
+      let sliding = false;
+      let activeId = null;
+      let lastTab = null;
+
+      function selectAt(x, y) {
+        const t = tabFromPoint(x, y);
+        if (!t || t === lastTab) return;
+        lastTab = t;
+        if (t.dataset.tab !== state.tab) setTab(t.dataset.tab);
+        else syncTabPill();
+        try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(4); } catch (e) {}
+      }
+      function startSlide(x, y, id) {
+        sliding = true;
+        activeId = id;
+        lastTab = null;
+        bar.classList.add('dragging');
+        selectAt(x, y);
+      }
+      function moveSlide(x, y, id) {
+        if (!sliding) return;
+        if (activeId !== null && id !== null && id !== activeId) return;
+        selectAt(x, y);
+      }
+      function endSlide() {
+        if (!sliding) return;
+        sliding = false;
+        activeId = null;
+        bar.classList.remove('dragging');
+        syncTabPill();
+      }
+
+      if (typeof PointerEvent !== 'undefined') {
+        bar.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== undefined) return;
+          try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+          startSlide(e.clientX, e.clientY, e.pointerId);
+        });
+        bar.addEventListener('pointermove', function (e) {
+          if (!sliding) return;
+          moveSlide(e.clientX, e.clientY, e.pointerId);
+          if (e.cancelable) e.preventDefault();
+        });
+        bar.addEventListener('pointerup', endSlide);
+        bar.addEventListener('pointercancel', endSlide);
+        bar.addEventListener('lostpointercapture', endSlide);
+      } else {
+        bar.addEventListener('touchstart', function (e) {
+          const t = e.touches && e.touches[0];
+          if (t) startSlide(t.clientX, t.clientY, null);
+        }, { passive: true });
+        bar.addEventListener('touchmove', function (e) {
+          if (!sliding) return;
+          const t = e.touches && e.touches[0];
+          if (t) { moveSlide(t.clientX, t.clientY, null); if (e.cancelable) e.preventDefault(); }
+        }, { passive: false });
+        bar.addEventListener('touchend', endSlide, { passive: true });
+        bar.addEventListener('touchcancel', endSlide, { passive: true });
+      }
+    })();
 
     /* ---- calculator: models ---- */
     $('modelChips').addEventListener('click', e => {
@@ -4129,6 +4422,7 @@ details[open] > summary .gico{ animation:gearTurn 7s linear infinite; }
   refreshShopTitle();
   fillDateSelects();
   applyTab();
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', function () { syncTabPill(); });
   refreshBoundInputs();
   refreshFixedInputs();
   renderModelChips(false);

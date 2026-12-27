@@ -5256,6 +5256,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     authTab: 'login', authMsg: '', authMsgKind: 'err', authEmail: '', authName: '', authPhone: '',
     section: '', msg: '', msgKind: 'ok', chatWith: null, invoiceOrderId: null, orderProduct: '',
     editingProduct: null, shType: 'part', busy: false, hashBusy: false,
+    newUser: { full_name: '', phone: '', role: 'assembler', email: '', password: '', showPass: false },
+    newUserResult: null, newUserBusy: false,
     orderModels: {}, orderOperators: {},
     users: [], products: [], orders: [], jobs: [], shortages: [], tasks: [], shifts: [],
     messages: [], thread: []
@@ -5538,6 +5540,73 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     return !!(portal.profile && (portal.profile.role === 'admin' || portal.profile.approved === true));
   }
 
+  /* ---- admin: add a colleague directly (assembler / operator / customer) ---- */
+  const PT_ADD_ROLES = ['assembler', 'operator', 'customer'];
+  function ptNewUserReset() {
+    portal.newUser = { full_name: '', phone: '', role: 'assembler', email: '', password: '', showPass: false };
+  }
+  function ptSyncNewUserFromDom() {
+    const n = $('ptNewUserName'), p = $('ptNewUserPhone'), e = $('ptNewUserEmail'), w = $('ptNewUserPass'), r = $('ptNewUserRole');
+    const nu = portal.newUser;
+    if (n) nu.full_name = String(n.value || '');
+    if (p) nu.phone = String(p.value || '');
+    if (e) nu.email = String(e.value || '');
+    if (w) nu.password = String(w.value || '');
+    if (r && PT_ADD_ROLES.indexOf(String(r.value)) !== -1) nu.role = String(r.value);
+  }
+  function ptGenPassword(len) {
+    const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const n = len || 10;
+    let out = '';
+    if (typeof crypto !== 'undefined' && crypto && crypto.getRandomValues) {
+      const arr = new Uint8Array(n);
+      crypto.getRandomValues(arr);
+      for (let i = 0; i < n; i++) out += chars.charAt(arr[i] % chars.length);
+      return out;
+    }
+    for (let i = 0; i < n; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    return out;
+  }
+  function ptNewUserErrText(err) {
+    const m = String((err && err.message) || err || '');
+    const low = m.toLowerCase();
+    if (low.indexOf('already') !== -1 || low.indexOf('registered') !== -1 || low.indexOf('exists') !== -1) return 'این ایمیل قبلاً در سیستم ثبت شده است؛ یک ایمیل دیگر وارد کن.';
+    if (low.indexOf('unable to validate email') !== -1 || low.indexOf('invalid email') !== -1 || low.indexOf('invalid format') !== -1) return 'ایمیل معتبر نیست؛ مثلاً name@example.com';
+    if (low.indexOf('password') !== -1) return 'رمز عبور باید حداقل ۶ کاراکتر باشد.';
+    return ptErrText(err);
+  }
+  function ptNewUserLoginText(r) {
+    return 'ورود به پورتال معین — ' + (PT_ROLE_LABELS[r.role] || r.role) + '\n'
+      + 'آدرس: https://mujtaba-box.github.io/moein-box-finance/\n'
+      + 'ایمیل: ' + r.email + '\n'
+      + 'رمز عبور: ' + r.password;
+  }
+  function ptCopyNewUserInfo() {
+    const r = portal.newUserResult;
+    if (!r) return;
+    const text = ptNewUserLoginText(r);
+    const msg = $('ptNewUserCopyMsg');
+    function report(ok) {
+      if (msg) msg.textContent = ok ? 'اطلاعات ورود کپی شد.' : 'کپی خودکار ممکن نشد؛ انگشتت را روی ایمیل و رمز نگه دار و «کپی» را بزن.';
+    }
+    let ok = false;
+    let ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      ok = !!(document.execCommand && document.execCommand('copy'));
+    } catch (e) { ok = false; }
+    try { if (ta && ta.parentNode) ta.parentNode.removeChild(ta); } catch (e2) {}
+    report(ok);
+  }
+
   /* ---- auth actions ---- */
   function ptDoLogin(email, password) {
     portal.authMsg = ''; portal.authMsgKind = 'err';
@@ -5601,6 +5670,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       portal.users = []; portal.products = []; portal.orders = []; portal.jobs = []; portal.shortages = [];
       portal.tasks = []; portal.shifts = []; portal.messages = []; portal.thread = [];
       portal.orderModels = {}; portal.orderOperators = {};
+      portal.newUserResult = null; portal.newUserBusy = false; ptNewUserReset();
       renderPortal();
     }
     if (tok) {
@@ -5837,10 +5907,44 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       + (role !== 'admin' ? '<button type="button" class="chip danger" data-pt="reject" data-id="' + esc(u.id) + '">' + (u.approved ? 'رد / لغو تایید' : 'رد') + '</button>' : '')
       + '</div></div>';
   }
+  function ptNewUserResultHtml() {
+    const r = portal.newUserResult;
+    if (!r) return '';
+    return '<div class="pt-item" id="ptNewUserResult" style="-webkit-user-select:text;user-select:text;-webkit-touch-callout:default">'
+      + '<div class="pt-item-head"><span class="pt-item-title">اطلاعات ورود ' + esc(r.full_name || 'همکار') + '</span><span class="pt-pill good">' + esc(PT_ROLE_LABELS[r.role] || r.role) + '</span></div>'
+      + '<div class="pt-item-meta">ایمیل: <b dir="ltr" id="ptNewUserOutEmail">' + esc(r.email) + '</b></div>'
+      + '<div class="pt-item-meta">رمز عبور: <b dir="ltr" id="ptNewUserOutPass">' + esc(r.password) + '</b></div>'
+      + (r.phone ? '<div class="pt-item-meta">شماره تماس: <b dir="ltr">' + esc(r.phone) + '</b></div>' : '')
+      + '<div class="pt-item-meta">این اطلاعات را به همکار بده تا با ایمیل و رمز وارد پورتال شود؛ همکار جدید همین حالا در لیست زیر و در منوی انتخاب مونتاژکار/اپراتور آمده است.</div>'
+      + '<div class="pt-row"><button type="button" class="chip key" data-pt="copy-new-user">کپی اطلاعات ورود</button>'
+      + '<button type="button" class="chip sm" data-pt="close-new-user">بستن</button></div>'
+      + '<div class="hint" id="ptNewUserCopyMsg"></div>'
+      + '</div>';
+  }
   function ptAdminUsersHtml() {
     const pending = portal.users.filter(function (u) { return !u.approved && u.role !== 'admin'; });
     const approved = portal.users.filter(function (u) { return u.approved || u.role === 'admin'; });
-    let html = '<div class="card pt-card"><div class="pt-row"><b class="pt-item-title">تایید کاربران جدید</b><span class="pt-pill warn">' + toFa(pending.length) + ' در انتظار</span></div>';
+    const nu = portal.newUser || { full_name: '', phone: '', role: 'assembler', email: '', password: '', showPass: false };
+    let roleOpts = '';
+    [['assembler', 'مونتاژکار'], ['operator', 'اپراتور لیزر'], ['customer', 'سفارش‌دهنده']].forEach(function (r) {
+      roleOpts += '<option value="' + r[0] + '"' + (r[0] === nu.role ? ' selected' : '') + '>' + r[1] + '</option>';
+    });
+    let html = '<div class="card pt-card" id="ptAddUserCard">'
+      + '<b class="pt-item-title">افزودن همکار جدید (مونتاژکار / اپراتور / سفارش‌دهنده)</b>'
+      + '<div class="hint">حساب همکار مستقیم ساخته و تایید می‌شود و بلافاصله می‌تواند با همین ایمیل و رمز وارد شود؛ نشست فعلی شما دست نمی‌خورد.</div>'
+      + ptNewUserResultHtml()
+      + '<label class="inv-field"><span class="inv-field-label">نام کامل</span><div class="box grow"><input id="ptNewUserName" type="text" maxlength="60" autocomplete="off" placeholder="مثلاً علی رضایی" value="' + esc(nu.full_name || '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">شماره تماس</span><div class="box grow"><input id="ptNewUserPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..." value="' + esc(nu.phone || '') + '"></div></label>'
+      + '<div class="inv-field"><span class="inv-field-label">نقش</span><div class="sel"><select id="ptNewUserRole" aria-label="نقش همکار">' + roleOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+      + '<label class="inv-field"><span class="inv-field-label">ایمیل</span><div class="box grow"><input id="ptNewUserEmail" class="ltr-input" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="' + esc(nu.email || '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">رمز عبور (حداقل ۶ کاراکتر)</span><div class="box grow"><input id="ptNewUserPass" class="ltr-input" type="' + (nu.showPass ? 'text' : 'password') + '" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="حداقل ۶ کاراکتر" value="' + esc(nu.password || '') + '"></div></label>'
+      + '<div class="pt-row">'
+      + '<button type="button" class="chip sm" data-pt="gen-password">ساخت رمز تصادفی</button>'
+      + '<button type="button" class="chip sm" data-pt="toggle-new-pass">' + (nu.showPass ? 'پنهان کردن رمز' : 'نمایش رمز') + '</button>'
+      + '</div>'
+      + '<button type="button" class="btn primary" data-pt="create-user">' + (portal.newUserBusy ? 'در حال ساخت حساب...' : 'افزودن همکار') + '</button>'
+      + '</div>';
+    html += '<div class="card pt-card"><div class="pt-row"><b class="pt-item-title">تایید کاربران جدید</b><span class="pt-pill warn">' + toFa(pending.length) + ' در انتظار</span></div>';
     if (!pending.length) html += '<div class="pt-empty">کاربر جدیدی در انتظار تایید نیست.</div>';
     pending.forEach(function (u) { html += ptUserRowHtml(u); });
     html += '</div>';
@@ -6410,6 +6514,42 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       if (msg) msg.textContent = 'خواندن این عکس ممکن نشد؛ یک عکس دیگر انتخاب کن یا لینک بگذار.';
     });
   }
+  function ptCreateUser() {
+    if (portal.newUserBusy) return Promise.resolve();
+    ptSyncNewUserFromDom();
+    const nu = portal.newUser;
+    const fullName = String(nu.full_name || '').trim();
+    const phone = String(nu.phone || '').trim();
+    const role = PT_ADD_ROLES.indexOf(nu.role) !== -1 ? nu.role : 'assembler';
+    const email = String(nu.email || '').trim();
+    const password = String(nu.password || '');
+    if (!fullName) { portal.msg = 'نام کامل همکار را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return Promise.resolve(); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { portal.msg = 'ایمیل معتبر نیست؛ مثلاً name@example.com'; portal.msgKind = 'err'; renderPortal(); return Promise.resolve(); }
+    if (password.length < 6) { portal.msg = 'رمز عبور باید حداقل ۶ کاراکتر باشد.'; portal.msgKind = 'err'; renderPortal(); return Promise.resolve(); }
+    if (!portal.session || !portal.profile || portal.profile.role !== 'admin') { portal.msg = 'فقط مدیر می‌تواند همکار جدید اضافه کند.'; portal.msgKind = 'err'; renderPortal(); return Promise.resolve(); }
+    portal.newUserBusy = true;
+    portal.msg = '';
+    /* sign up the new colleague with the anon key; never touch portal.session (admin stays logged in) */
+    return sbAuthPost('/auth/v1/signup', { email: email, password: password, data: { full_name: fullName, phone: phone } }).then(function (r) {
+      const newId = (r && r.user && r.user.id) || (r && r.id) || '';
+      if (!newId) throw new Error('ساخت حساب انجام نشد؛ دوباره امتحان کن.');
+      const patch = { full_name: fullName, phone: phone, role: role, approved: true };
+      /* save the profile with the admin's own token so the colleague is approved at once */
+      return sbRest('PATCH', 'profiles?id=eq.' + encodeURIComponent(newId), patch).then(function (rows) {
+        if (rows && rows.length) return rows;
+        return sbRest('POST', 'profiles', { id: newId, full_name: fullName, phone: phone, role: role, approved: true });
+      }).then(function () {
+        portal.newUserResult = { id: newId, full_name: fullName, phone: phone, email: email, password: password, role: role };
+        portal.newUser = { full_name: '', phone: '', role: role, email: '', password: '', showPass: false };
+        portal.newUserBusy = false;
+        return ptAfter('همکار جدید ساخته و تایید شد: ' + fullName + ' (' + (PT_ROLE_LABELS[role] || role) + ')');
+      });
+    }).catch(function (err) {
+      portal.newUserBusy = false;
+      portal.msg = ptNewUserErrText(err); portal.msgKind = 'err';
+      renderPortal();
+    });
+  }
   function ptApproveUser(uid, approve) {
     const sel = document.querySelector('[data-pt-user-role="' + uid + '"]');
     const role = sel ? sel.value : 'customer';
@@ -6687,6 +6827,22 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
         return;
       }
+      if (act === 'gen-password') {
+        ptSyncNewUserFromDom();
+        portal.newUser.password = ptGenPassword(10);
+        portal.newUser.showPass = true;
+        renderPortal();
+        return;
+      }
+      if (act === 'toggle-new-pass') {
+        ptSyncNewUserFromDom();
+        portal.newUser.showPass = !portal.newUser.showPass;
+        renderPortal();
+        return;
+      }
+      if (act === 'create-user') { ptCreateUser(); return; }
+      if (act === 'copy-new-user') { ptCopyNewUserInfo(); return; }
+      if (act === 'close-new-user') { portal.newUserResult = null; renderPortal(); return; }
       if (act === 'approve') { ptApproveUser(id, true); return; }
       if (act === 'reject') { ptApproveUser(id, false); return; }
       if (act === 'save-product') { ptSaveProduct(); return; }
@@ -6722,6 +6878,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const t = e.target;
     if (!t) return;
     if (t.id === 'ptProdFile') { ptProductImageFile(t); return; }
+    if (t.id === 'ptNewUserRole') {
+      portal.newUser.role = PT_ADD_ROLES.indexOf(String(t.value)) !== -1 ? String(t.value) : 'assembler';
+      return;
+    }
     if (t.dataset) {
       if (t.dataset.ptOrderModel !== undefined) {
         const oid = t.dataset.ptOrderModel;
@@ -6740,6 +6900,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const t = e.target;
     if (!t || !t.id) return;
     if (t.id === 'ptEmail') { portal.authEmail = t.value; return; }
+    if (t.id === 'ptNewUserName') { portal.newUser.full_name = t.value; return; }
+    if (t.id === 'ptNewUserPhone') { portal.newUser.phone = t.value; return; }
+    if (t.id === 'ptNewUserEmail') { portal.newUser.email = t.value; return; }
+    if (t.id === 'ptNewUserPass') { portal.newUser.password = t.value; return; }
     if (t.id === 'ptJobQty' || t.id === 'ptJobWage') { ptUpdateJobTotal(); return; }
     if (t.id === 'ptOrdQty' || t.id === 'ptOrdUnit') { ptUpdateOrdTotal(); return; }
   }

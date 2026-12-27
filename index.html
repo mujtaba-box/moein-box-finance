@@ -619,6 +619,33 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 .pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
 .pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
 
+/* ---- invoice PNG save helper modal (iPhone long-press save) ---- */
+.inv-modal{
+  position:fixed; inset:0; z-index:80;
+  display:flex; align-items:center; justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  background:rgba(15, 23, 42, 0.46);
+  -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
+}
+.inv-modal-card{
+  width:100%; max-width:420px; max-height:100%;
+  display:flex; flex-direction:column; gap:10px;
+  padding:18px 16px 16px;
+  border-radius:26px;
+  background:var(--glass-strong, var(--card, #fff));
+  border:1px solid var(--glass-border, rgb(255 255 255 / .55));
+  box-shadow:0 20px 60px rgb(0 0 0 / .28), var(--glass-inner, inset 0 1px 0 rgb(255 255 255 / .65));
+  overflow:hidden;
+}
+.inv-modal-title{ margin:0; font-size:17px; font-weight:800; text-align:center; color:var(--text); }
+.inv-modal-sub{ margin:0; font-size:13px; line-height:1.75; text-align:center; color:var(--quiet); }
+.inv-modal-imgwrap{
+  flex:1 1 auto; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch;
+  border-radius:16px; background:#fff; border:1px solid rgb(0 0 0 / .08);
+}
+.inv-modal-img{ display:block; width:100%; height:auto; -webkit-touch-callout:default; -webkit-user-select:none; user-select:none; }
+.inv-modal-close{ width:100%; justify-content:center; }
+
 /* ---- Pickle-style iOS Liquid Glass floating capsule tab bar ---- */
 .tabbar{
   --tab-active:#111827;
@@ -627,7 +654,7 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
   position:fixed; left:16px; right:16px; bottom:calc(10px + env(safe-area-inset-bottom));
   z-index:40; display:flex; gap:2px;
   max-width:460px; margin:0 auto; padding:5px;
-  border-radius:32px;
+  border-radius:28px;
   background:rgba(255, 255, 255, 0.72);
   -webkit-backdrop-filter:blur(28px) saturate(210%);
   backdrop-filter:blur(28px) saturate(210%);
@@ -638,7 +665,7 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 }
 .tab-pill{
   position:absolute; top:5px; bottom:5px; left:0; width:0;
-  border-radius:27px;
+  border-radius:23px;
   background:var(--tab-capsule);
   border:1px solid rgba(255, 255, 255, 0.26);
   box-shadow:0 3px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.46);
@@ -649,8 +676,8 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 .tabbar.dragging .tab-pill{ transition:none; }
 .tab{
   position:relative; z-index:1;
-  flex:1 1 0; min-width:0; min-height:54px; border-radius:27px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  flex:1 1 0; min-width:0; min-height:46px; border-radius:23px;
+  display:flex; flex-direction:row; align-items:center; justify-content:center; gap:0;
   color:var(--tab-idle); font-size:11px; font-weight:600; line-height:1.15;
   transition:transform .12s ease-out, color .2s ease;
 }
@@ -675,8 +702,8 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 
 /* ---- SF-Symbols-style monoline icons, two-tone fill on the active tab ---- */
 .gico{ width:24px; height:24px; flex:none; overflow:visible; color:inherit; transition:transform .22s cubic-bezier(.34,1.56,.64,1), opacity .2s ease, stroke-width .2s ease; }
-.tab .gico{ width:22px; height:22px; opacity:.9; }
-.tab[aria-selected="true"] .gico{ opacity:1; stroke-width:2.05; }
+.tab .gico{ width:26px; height:26px; opacity:.88; }
+.tab[aria-selected="true"] .gico{ opacity:1; }
 .tab:active .gico{ transform:scale(.9); }
 .tab .icon-main{ transition:fill .2s ease, fill-opacity .2s ease; }
 .tab[aria-selected="true"] .icon-main{ fill:currentColor; fill-opacity:0.14; }
@@ -1090,7 +1117,6 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       </div>
     </details>
 
-    <a class="btn ghost prompt-link" href="prompt:%D9%82%DB%8C%D9%85%D8%AA%20%D9%87%D8%B1%20%D8%AC%D8%B9%D8%A8%D9%87%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88"><svg class="gico" aria-hidden="true"><use href="#gi-spark"></use></svg>بررسی قیمت‌گذاری با پیکل</a>
   </section>
 
   <!-- ===== ledger ===== -->
@@ -1355,30 +1381,28 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   </section>
 </main>
 
+<!-- ===== invoice PNG save helper ===== -->
+<div id="invImgModal" class="inv-modal" role="dialog" aria-modal="true" aria-labelledby="invImgModalTitle" hidden>
+  <div class="inv-modal-card">
+    <h2 class="inv-modal-title" id="invImgModalTitle">ذخیره‌ی تصویر فاکتور</h2>
+    <p class="inv-modal-sub" id="invImgModalSub">انگشتت رو روی تصویر نگه دار و «Save Image» یا «ذخیره» رو بزن.</p>
+    <div class="inv-modal-imgwrap">
+      <img id="invImgModalImg" class="inv-modal-img" alt="تصویر فاکتور">
+    </div>
+    <button type="button" class="btn primary inv-modal-close" id="invImgModalClose">بستن</button>
+  </div>
+</div>
+
 <nav class="tabbar" role="tablist" aria-label="بخش‌ها">
   <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
-  <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-selected="true" aria-controls="pane-calc">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-      <rect class="icon-main" x="5" y="3" width="14" height="18" rx="3.6"/>
-      <path d="M8.5 6.8h7"/>
-      <path d="M8.5 11.6h.01M12 11.6h.01M15.5 11.6h.01M8.5 15.6h.01M12 15.6h.01M15.5 15.6h.01"/>
-    </svg>
-    <span>حساب‌گر</span>
+  <button type="button" class="tab" role="tab" id="tab-calc" data-tab="calc" aria-label="حساب‌گر" aria-selected="true" aria-controls="pane-calc">
+  <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" focusable="false"><path d="M11.12 1.00 L12.88 1.00 A0.41 0.41 0 0 1 13.28 1.41 L13.28 3.26 A1.29 1.29 0 0 0 14.79 3.56 L15.87 2.48 A0.41 0.41 0 0 1 16.45 2.48 L17.69 3.72 A0.41 0.41 0 0 1 17.69 4.29 L16.40 5.58 A1.31 1.31 0 0 0 17.20 6.88 L18.76 6.88 A0.41 0.41 0 0 1 19.16 7.29 L19.16 7.52 L14.57 7.52 A2.65 2.65 0 0 0 9.43 7.52 L4.84 7.52 L4.84 7.29 A0.41 0.41 0 0 1 5.24 6.88 L6.80 6.88 A1.31 1.31 0 0 0 7.60 5.58 L6.31 4.29 A0.41 0.41 0 0 1 6.31 3.72 L7.55 2.48 A0.41 0.41 0 0 1 8.13 2.48 L9.21 3.56 A1.29 1.29 0 0 0 10.72 3.26 L10.72 1.41 A0.41 0.41 0 0 1 11.12 1.00 M12.30 8.71 L14.22 13.56 L21.13 13.16 L21.13 20.47 L12.30 23.00 L12.30 8.71 M11.70 8.71 L9.78 13.56 L2.87 13.16 L2.87 20.47 L11.70 23.00 L11.70 8.71 M12.43 7.82 L14.48 13.07 L22.78 12.56 L20.72 8.32 L12.43 7.82 M11.57 7.82 L9.52 13.07 L1.22 12.56 L3.28 8.32 L11.57 7.82"/></svg>
   </button>
-  <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-selected="false" aria-controls="pane-ledger">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-      <rect class="icon-main" x="5" y="3" width="14" height="18" rx="3.6"/>
-      <path d="M9 3v18"/>
-      <path d="M12 7.8h4M12 11.4h3"/>
-    </svg>
-    <span>برنامه و دفتر</span>
+  <button type="button" class="tab" role="tab" id="tab-ledger" data-tab="ledger" aria-label="برنامه و دفتر" aria-selected="false" aria-controls="pane-ledger">
+  <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M5.83 1.00 L18.99 1.00 A2.13 2.13 0 0 1 21.12 3.13 L21.12 20.93 A2.07 2.07 0 0 1 19.05 23.00 L5.76 23.00 A1.57 1.57 0 0 1 4.20 21.43 L4.20 2.63 A1.63 1.63 0 0 1 5.83 1.00 M6.57 2.24 L18.69 2.24 A1.19 1.19 0 0 1 19.88 3.43 L19.88 20.57 A1.19 1.19 0 0 1 18.69 21.76 L6.57 21.76 A1.13 1.13 0 0 1 5.44 20.63 L5.44 3.37 A1.13 1.13 0 0 1 6.57 2.24 M9.59 3.82 L17.11 3.82 A0.81 0.81 0 0 1 17.92 4.64 L17.92 7.77 A0.81 0.81 0 0 1 17.11 8.58 L9.59 8.58 A0.81 0.81 0 0 1 8.77 7.77 L8.77 4.64 A0.81 0.81 0 0 1 9.59 3.82 M10.23 5.02 L16.47 5.02 A0.25 0.25 0 0 1 16.72 5.27 L16.72 7.13 A0.25 0.25 0 0 1 16.47 7.38 L10.23 7.38 A0.25 0.25 0 0 1 9.98 7.13 L9.98 5.27 A0.25 0.25 0 0 1 10.23 5.02 M14.19 18.99 L17.26 18.99 A0.66 0.66 0 0 1 17.26 20.30 L14.19 20.30 A0.66 0.66 0 0 1 14.19 18.99"/><path d="M3.57 3.76 L6.08 3.76 A0.69 0.69 0 0 1 6.08 5.14 L3.57 5.14 A0.69 0.69 0 0 1 3.57 3.76 M3.57 7.55 L6.08 7.55 A0.69 0.69 0 0 1 6.08 8.93 L3.57 8.93 A0.69 0.69 0 0 1 3.57 7.55 M3.57 11.34 L6.08 11.34 A0.69 0.69 0 0 1 6.08 12.72 L3.57 12.72 A0.69 0.69 0 0 1 3.57 11.34 M3.57 15.13 L6.08 15.13 A0.69 0.69 0 0 1 6.08 16.51 L3.57 16.51 A0.69 0.69 0 0 1 3.57 15.13 M3.57 18.93 L6.08 18.93 A0.69 0.69 0 0 1 6.08 20.30 L3.57 20.30 A0.69 0.69 0 0 1 3.57 18.93"/></svg>
   </button>
-  <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-selected="false" aria-controls="pane-invoice">
-    <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-      <path class="icon-main" d="M8.2 2.5h7.6a2 2 0 0 1 2 2v16.7l-2.5-1.6-2.5 1.6-2.5-1.6-2.5 1.6-1.8-1.6V4.5a2 2 0 0 1 2-2Z"/>
-      <path d="M8.8 7.5h6.4M8.8 11h6.4M8.8 14.5h3.6"/>
-    </svg>
-    <span>فاکتور</span>
+  <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-label="فاکتور" aria-selected="false" aria-controls="pane-invoice">
+  <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M5.62 1.00 L16.21 1.00 L20.54 4.26 L20.54 19.91 L18.35 19.91 L18.35 23.00 L3.46 23.00 L3.46 4.06 L5.62 4.06 L5.62 1.00 M4.42 5.01 L13.36 5.01 L13.36 8.03 L17.39 8.03 L17.39 22.04 L4.42 22.04 L4.42 5.01 M6.58 1.95 L15.62 1.95 L15.62 4.95 L19.58 4.95 L19.58 19.00 L18.35 19.00 L18.35 7.27 L14.05 4.06 L6.58 4.06 L6.58 1.95 M6.07 8.82 L10.74 8.82 A0.16 0.16 0 0 1 10.90 8.97 L10.90 9.61 A0.16 0.16 0 0 1 10.74 9.77 L6.07 9.77 A0.16 0.16 0 0 1 5.92 9.61 L5.92 8.97 A0.16 0.16 0 0 1 6.07 8.82 M6.07 10.80 L15.70 10.80 A0.16 0.16 0 0 1 15.86 10.96 L15.86 11.60 A0.16 0.16 0 0 1 15.70 11.76 L6.07 11.76 A0.16 0.16 0 0 1 5.92 11.60 L5.92 10.96 A0.16 0.16 0 0 1 6.07 10.80 M6.07 12.79 L15.70 12.79 A0.16 0.16 0 0 1 15.86 12.95 L15.86 13.59 A0.16 0.16 0 0 1 15.70 13.75 L6.07 13.75 A0.16 0.16 0 0 1 5.92 13.59 L5.92 12.95 A0.16 0.16 0 0 1 6.07 12.79 M6.07 14.78 L15.70 14.78 A0.16 0.16 0 0 1 15.86 14.94 L15.86 15.58 A0.16 0.16 0 0 1 15.70 15.74 L6.07 15.74 A0.16 0.16 0 0 1 5.92 15.58 L5.92 14.94 A0.16 0.16 0 0 1 6.07 14.78 M6.07 16.77 L15.70 16.77 A0.16 0.16 0 0 1 15.86 16.93 L15.86 17.57 A0.16 0.16 0 0 1 15.70 17.72 L6.07 17.72 A0.16 0.16 0 0 1 5.92 17.57 L5.92 16.93 A0.16 0.16 0 0 1 6.07 16.77"/></svg>
   </button>
 </nav>
 </div>
@@ -3539,23 +3563,99 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (!core) core = fromFa(d.date).replace(/[^0-9A-Za-z_-]+/g, '-');
     return 'moein-invoice-' + (core || 'invoice') + '.png';
   }
-  function downloadInvoicePng() {
-    const msg = $('invExportMsg');
+  function invDataUrlToBlob(dataUrl) {
+    const parts = String(dataUrl || '').split(',');
+    const bin = (typeof atob === 'function') ? atob(parts[1] || '') : '';
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: 'image/png' });
+  }
+  function invShareFileSupported(file) {
     try {
-      const canvas = drawInvoiceCanvas();
-      const dataUrl = canvas.toDataURL('image/png');
+      if (!file) return false;
+      if (typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) return false;
+      return !!navigator.canShare({ files: [file] });
+    } catch (e) { return false; }
+  }
+  function invTryAnchorDownload(dataUrl, fileName) {
+    try {
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = invFileName();
+      a.download = fileName;
       a.rel = 'noopener';
       a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { try { document.body.removeChild(a); } catch (e) {} }, 500);
-      if (msg) msg.textContent = 'تصویر فاکتور ساخته شد؛ اگر پنجره‌ی ذخیره یا ارسال باز نشد، دوباره دکمه را بزن.';
+      return true;
+    } catch (e) { return false; }
+  }
+  function showInvoiceImageModal(dataUrl) {
+    const modal = $('invImgModal');
+    const img = $('invImgModalImg');
+    if (!modal || !img) return false;
+    try {
+      img.src = dataUrl;
+      modal.hidden = false;
+      const closeBtn = $('invImgModalClose');
+      if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+  function hideInvoiceImageModal() {
+    const modal = $('invImgModal');
+    const img = $('invImgModalImg');
+    if (modal) modal.hidden = true;
+    if (img) { try { img.removeAttribute('src'); } catch (e) {} }
+  }
+  function downloadInvoicePng() {
+    const msg = $('invExportMsg');
+    let dataUrl, fileName;
+    try {
+      const canvas = drawInvoiceCanvas();
+      if (!canvas || typeof canvas.toDataURL !== 'function') throw new Error('canvas');
+      dataUrl = canvas.toDataURL('image/png');
+      if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0) throw new Error('png');
+      fileName = invFileName();
     } catch (err) {
-      if (msg) msg.textContent = 'ساخت تصویر فاکتور ممکن نشد. دوباره امتحان کن.';
+      if (msg) msg.textContent = 'ساخت تصویر فاکتور ممکن نشد. یک بار صفحه را ببند و باز کن، یا دوباره امتحان کن.';
+      try { console.error('invoice png error', err); } catch (e) {}
+      return;
     }
+    let file = null;
+    try {
+      const blob = invDataUrlToBlob(dataUrl);
+      if (typeof File === 'function') file = new File([blob], fileName, { type: 'image/png' });
+    } catch (e) { file = null; }
+
+    const fallbackSave = (note) => {
+      invTryAnchorDownload(dataUrl, fileName);
+      if (showInvoiceImageModal(dataUrl)) {
+        if (msg) msg.textContent = note || 'تصویر فاکتور آماده است؛ روی تصویر، انگشتت را نگه دار و «Save Image / ذخیره» را بزن.';
+      } else if (msg) {
+        msg.textContent = 'تصویر فاکتور ساخته شد؛ اگر پنجره‌ی ذخیره باز نشد، دوباره دکمه را بزن.';
+      }
+    };
+
+    if (invShareFileSupported(file)) {
+      if (msg) msg.textContent = 'پنجره‌ی اشتراک‌گذاری باز شد؛ «Save Image» یا مقصد دلخواه را انتخاب کن.';
+      let shared = null;
+      try { shared = navigator.share({ files: [file], title: fileName, text: 'تصویر فاکتور' }); } catch (err) { shared = null; }
+      if (shared && typeof shared.then === 'function') {
+        Promise.resolve(shared).then(() => {
+          if (msg) msg.textContent = 'تصویر فاکتور ذخیره یا ارسال شد.';
+        }, (err) => {
+          if (err && err.name === 'AbortError') {
+            if (msg) msg.textContent = 'ذخیره یا ارسال لغو شد.';
+            return;
+          }
+          fallbackSave('پنجره‌ی اشتراک‌گذاری باز نشد؛ روی تصویر، انگشتت را نگه دار و «Save Image / ذخیره» را بزن.');
+        });
+        return;
+      }
+    }
+    fallbackSave();
   }
 
   /* ---- ledger posting ---- */
@@ -3769,6 +3869,13 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
 
     $('invPngBtn').addEventListener('click', downloadInvoicePng);
+    (function () {
+      const modal = $('invImgModal');
+      const closeBtn = $('invImgModalClose');
+      if (closeBtn) closeBtn.addEventListener('click', hideInvoiceImageModal);
+      if (modal) modal.addEventListener('click', (ev) => { if (ev.target === modal) hideInvoiceImageModal(); });
+      document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && modal && !modal.hidden) hideInvoiceImageModal(); });
+    })();
     $('invPostBtn').addEventListener('click', showInvPostBar);
     $('invPostNo').addEventListener('click', () => { $('invPostBar').hidden = true; });
     $('invPostYes').addEventListener('click', postInvoiceToLedger);

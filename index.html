@@ -557,6 +557,9 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 }
 .inv-logo-box img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
 .inv-logo-box .hint{ font-size:11.5px; line-height:1.4; }
+.inv-logo-box.inv-mark-box{ width:76px; height:76px; }
+.inv-check{ display:flex; align-items:flex-start; gap:8px; min-height:44px; font-size:13px; line-height:1.5; color:var(--quiet); cursor:pointer; }
+.inv-check input{ width:20px; height:20px; margin:2px 0 0; accent-color:var(--key); flex:none; }
 .inv-logo-actions{ display:flex; flex-direction:column; gap:8px; flex:1 1 140px; min-width:0; }
 .inv-upload{ position:relative; overflow:hidden; cursor:pointer; }
 .inv-upload input{ position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
@@ -583,41 +586,57 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 }
 .inv-note-input:focus{ box-shadow:inset 0 0 0 2px var(--key); }
 .inv-preview{
-  background:#FFFFFF; color:#16181D; border-radius:14px; padding:16px 10px 14px;
-  font-size:12px; line-height:1.7; box-shadow:0 2px 8px rgb(18 42 56 / .10);
+  background:#FFFFFF; color:#16181D; border-radius:14px; padding:14px 10px 12px;
+  font-size:11px; line-height:1.65; box-shadow:0 2px 8px rgb(18 42 56 / .10);
   overflow-wrap:anywhere;
 }
-.pv-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:2px solid #E6E9EE; }
-.pv-brand{ display:flex; align-items:flex-start; gap:10px; min-width:0; }
-.pv-logo{ width:52px; height:52px; object-fit:contain; flex:none; border-radius:8px; }
-.pv-brand-text{ min-width:0; }
-.pv-shop{ font-size:15px; font-weight:800; line-height:1.4; }
-.pv-sub{ font-size:11px; color:#5B6169; line-height:1.6; }
-.pv-doc{ text-align:left; flex:none; }
-.pv-doc-title{ font-size:14px; font-weight:800; }
-.pv-meta{ font-size:11px; color:#5B6169; white-space:nowrap; }
-.pv-meta b{ color:#16181D; }
-.pv-customer{ display:flex; flex-wrap:wrap; gap:4px 16px; padding:10px 0; font-size:12px; }
-.pv-customer span{ color:#5B6169; }
-.pv-table{ width:100%; border-collapse:collapse; table-layout:fixed; margin-top:2px; font-size:11px; }
-.pv-table th{ background:#EEF1F5; color:#3A3F47; font-size:11px; font-weight:700; padding:6px 4px; text-align:right; border-bottom:1px solid #D9DEE5; }
-.pv-table td{ padding:7px 4px; border-bottom:1px solid #EAEDF1; vertical-align:top; text-align:right; }
-.pv-table th:first-child{ width:9%; }
-.pv-table th:nth-child(3){ width:11%; }
-.pv-table th:nth-child(4){ width:23%; }
-.pv-table th:nth-child(5){ width:27%; }
-.pv-c{ text-align:center !important; }
-.pv-num{ text-align:right !important; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.pv-empty-row td{ text-align:center !important; color:#7A8088; padding:14px 6px; }
-.pv-totals{ display:flex; flex-direction:column; gap:4px; margin-top:12px; margin-inline-end:auto; width:min(100%, 270px); }
-.pv-total-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12px; padding:4px 0; }
-.pv-total-row span{ color:#5B6169; }
-.pv-total-row b{ white-space:nowrap; }
-.pv-total-row.pv-pay{ background:#14181F; color:#FFFFFF; border-radius:10px; padding:9px 10px; margin-top:4px; font-size:12.5px; }
-.pv-total-row.pv-pay span{ color:rgb(255 255 255 / .82); }
-.pv-total-row.pv-pay b{ font-weight:800; }
-.pv-note{ margin-top:10px; padding-top:8px; border-top:1px dashed #D9DEE5; font-size:12px; color:#3A3F47; white-space:pre-wrap; }
-.pv-thanks{ margin-top:14px; text-align:center; font-size:11px; color:#7A8088; }
+.pv-top{ display:grid; grid-template-columns:56px minmax(0,1fr) 54px; gap:6px; align-items:start; }
+.pv-logo-cell{ width:56px; height:56px; }
+.pv-logo{ width:56px; height:56px; object-fit:contain; border:1px solid #E1E5EA; border-radius:6px; background:#fff; }
+.pv-headmid{ text-align:center; min-width:0; padding-top:1px; }
+.pv-doc-title{ font-size:17px; font-weight:800; line-height:1.35; }
+.pv-shop-name{ font-size:12.5px; font-weight:700; line-height:1.5; }
+.pv-shop-addr{ font-size:10px; color:#5B6169; line-height:1.55; }
+.pv-headleft{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+.pv-page{ font-size:9px; color:#5B6169; white-space:nowrap; }
+.pv-qr{ width:52px; height:52px; display:block; }
+.pv-qr svg{ width:100%; height:100%; display:block; }
+.pv-rule{ border:0; border-top:1.5px solid #C9CFD6; margin:9px 0 8px; }
+.pv-info{ display:flex; justify-content:space-between; gap:10px; padding-bottom:8px; }
+.pv-info-col{ display:flex; flex-direction:column; gap:1px; min-width:0; font-size:11px; font-weight:600; }
+.pv-info-col.right{ flex:0 0 auto; text-align:right; white-space:nowrap; }
+.pv-info-col.left{ flex:1 1 auto; text-align:right; padding-inline-end:14%; }
+.pv-info-col b{ font-weight:700; }
+.pv-table{ width:100%; border-collapse:collapse; table-layout:fixed; border:1px solid #B9C0C8; font-size:10px; }
+.pv-table th{ font-weight:700; padding:5px 2px; text-align:center; border-bottom:1px solid #B9C0C8; color:#16181D; background:#fff; }
+.pv-table td{ padding:6px 2px; border-bottom:1px solid #E1E5EA; text-align:center; vertical-align:middle; }
+.pv-table tr:last-child td{ border-bottom:0; }
+.pv-table .pv-num{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+.pv-empty-row td{ color:#7A8088; padding:12px 4px; }
+.pv-cols{ display:flex; gap:8px; align-items:flex-start; margin-top:10px; }
+.pv-rightcol{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:9px; }
+.pv-unsettled{ background:#12161B; color:#fff; font-size:9.5px; font-weight:700; line-height:1.55; padding:5px 5px; text-align:center; }
+.pv-paybox{ border:1px solid #B9C0C8; }
+.pv-paybox-title{ font-weight:700; font-size:10px; padding:5px 7px; border-bottom:1px solid #B9C0C8; text-align:right; }
+.pv-paybox-row{ display:flex; gap:4px; padding:4px 7px; font-size:10px; }
+.pv-paybox-row + .pv-paybox-row{ padding-top:0; }
+.pv-paybox-row span{ color:#3A3F47; white-space:nowrap; }
+.pv-paybox-row b{ font-weight:600; direction:ltr; overflow-wrap:anywhere; }
+.pv-totals{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; }
+.pv-tr{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:3px 0; font-size:10px; }
+.pv-tr span{ color:#16181D; }
+.pv-tr b{ white-space:nowrap; font-weight:600; }
+.pv-tr.sum{ border:1px solid #B9C0C8; padding:4px 6px; }
+.pv-tr.pay{ border-top:1px solid #B9C0C8; margin-top:3px; padding-top:5px; font-size:11px; }
+.pv-tr.pay span, .pv-tr.pay b{ font-weight:800; }
+.pv-note{ margin-top:8px; font-size:10px; color:#3A3F47; white-space:pre-wrap; }
+.pv-foot{ display:flex; align-items:flex-start; gap:4px; margin-top:14px; }
+.pv-foot-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+.pv-foot-label{ font-size:10.5px; font-weight:700; }
+.pv-foot-thanks{ font-size:10px; font-weight:500; padding-top:1px; }
+.pv-foot-marks{ min-height:62px; display:flex; align-items:center; justify-content:center; gap:4px; }
+.pv-foot-marks img{ max-width:54px; max-height:54px; object-fit:contain; display:block; }
+.pv-foot-marks svg{ width:54px; height:54px; display:block; }
 
 /* ---- invoice PNG save helper modal (iPhone long-press save) ---- */
 .inv-modal{
@@ -1273,9 +1292,19 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
           <div class="box grow"><input id="invShopPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="۰۹۱۲..."></div>
         </label>
         <label class="inv-field">
-          <span class="inv-field-label">آدرس یا توضیح کوتاه <small>زیر سربرگ</small></span>
-          <div class="box grow"><input id="invShopAddress" type="text" maxlength="120" autocomplete="off" placeholder="مثلاً قم، خیابان ..."></div>
+          <span class="inv-field-label">آدرس کارگاه</span>
+          <div class="box grow"><input id="invShopAddress" type="text" maxlength="140" autocomplete="off" placeholder="مثلاً قم، خیابان ..."></div>
         </label>
+        <div class="fgrid two">
+          <label class="inv-field">
+            <span class="inv-field-label">شماره کارت</span>
+            <div class="box grow"><input id="invCardNumber" class="ltr-input" type="text" inputmode="numeric" maxlength="32" autocomplete="off" placeholder="۶۰۳۷ ···· ···· ····"></div>
+          </label>
+          <label class="inv-field">
+            <span class="inv-field-label">شماره حساب</span>
+            <div class="box grow"><input id="invAccountNumber" class="ltr-input" type="text" maxlength="40" autocomplete="off" placeholder="IR..."></div>
+          </label>
+        </div>
         <div class="group">
           <div class="group-label">لوگوی کارگاه</div>
           <div class="inv-logo-row">
@@ -1294,6 +1323,48 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
           <div class="hint">عکس لوگو روی گوشی تا حداکثر ۲۴۰ پیکسل کوچک می‌شود و در همین مینی‌اپ می‌ماند.</div>
           <div class="hint" id="invLogoMsg"></div>
         </div>
+        <div class="group">
+          <div class="group-label">تصویر مهر کارگاه <small>اختیاری</small></div>
+          <div class="inv-logo-row">
+            <div class="inv-logo-box inv-mark-box">
+              <img id="invStampImg" alt="تصویر مهر کارگاه" hidden>
+              <span class="hint" id="invStampEmpty">مهری انتخاب نشده</span>
+            </div>
+            <div class="inv-logo-actions">
+              <label class="btn ghost inv-upload">
+                <span>انتخاب تصویر مهر</span>
+                <input id="invStampInput" type="file" accept="image/*" aria-label="انتخاب تصویر مهر کارگاه">
+              </label>
+              <button type="button" class="btn ghost" id="invStampDel" hidden>حذف مهر</button>
+            </div>
+          </div>
+          <label class="inv-check">
+            <input type="checkbox" id="invStampAuto">
+            <span>اگر تصویر مهر نبود، مهر دایره‌ای با نام کارگاه رسم شود</span>
+          </label>
+          <div class="hint" id="invStampMsg"></div>
+        </div>
+        <div class="group">
+          <div class="group-label">تصویر امضای فروشنده <small>اختیاری</small></div>
+          <div class="inv-logo-row">
+            <div class="inv-logo-box inv-mark-box">
+              <img id="invSignImg" alt="تصویر امضای فروشنده" hidden>
+              <span class="hint" id="invSignEmpty">امضایی انتخاب نشده</span>
+            </div>
+            <div class="inv-logo-actions">
+              <label class="btn ghost inv-upload">
+                <span>انتخاب تصویر امضا</span>
+                <input id="invSignInput" type="file" accept="image/*" aria-label="انتخاب تصویر امضای فروشنده">
+              </label>
+              <button type="button" class="btn ghost" id="invSignDel" hidden>حذف امضا</button>
+            </div>
+          </div>
+          <div class="hint" id="invSignMsg"></div>
+        </div>
+        <label class="inv-field">
+          <span class="inv-field-label">جمله‌ی پایین فاکتور</span>
+          <div class="box grow"><input id="invFooterText" type="text" maxlength="80" autocomplete="off" placeholder="از همکاری با شما مفتخریم"></div>
+        </label>
       </div>
     </details>
 
@@ -1306,6 +1377,21 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
           <button type="button" class="chip" data-doctype="sale" aria-pressed="true">فاکتور فروش</button>
           <button type="button" class="chip" data-doctype="order" aria-pressed="false">سفارش تولید</button>
         </div>
+      </div>
+
+      <div class="fgrid two">
+        <div class="inv-field">
+          <span class="inv-field-label">وضعیت</span>
+          <div class="sel"><select id="invStatus" aria-label="وضعیت تسویه">
+            <option value="unpaid">تسویه نشده</option>
+            <option value="paid">تسویه شده</option>
+            <option value="partial">تسویه جزئی</option>
+          </select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+        </div>
+        <label class="inv-field">
+          <span class="inv-field-label">تاریخ / موعد تسویه</span>
+          <div class="box grow"><input id="invSettleDue" type="text" maxlength="30" autocomplete="off" placeholder="۳۰ روزه یا نقدی"></div>
+        </label>
       </div>
 
       <div class="fgrid two">
@@ -1331,7 +1417,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       <details class="more-inline" id="invMetaDetails">
         <summary class="more-toggle">
           <svg class="gico" aria-hidden="true"><use href="#gi-doc"></use></svg>
-          <span>جزییات · شماره، تاریخ، تخفیف و یادداشت</span>
+          <span>جزییات · شماره، تاریخ و یادداشت</span>
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
         </summary>
         <div class="more-body">
@@ -1348,13 +1434,34 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
             </div>
           </div>
           <label class="inv-field">
-            <span class="inv-field-label">تخفیف (تومان)</span>
-            <div class="box grow"><input id="invDiscount" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
-          </label>
-          <label class="inv-field">
             <span class="inv-field-label">یادداشت پای فاکتور</span>
             <textarea id="invNote" class="inv-note-input" rows="2" maxlength="220" placeholder="مثلاً تحویل در کارگاه یا شرایط پرداخت"></textarea>
           </label>
+        </div>
+      </details>
+
+      <details class="more-inline" id="invPayDetails">
+        <summary class="more-toggle">
+          <svg class="gico" aria-hidden="true"><use href="#gi-card"></use></svg>
+          <span>جزییات · پرداخت، چک و کسر رند</span>
+          <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </summary>
+        <div class="more-body">
+          <div class="fgrid three">
+            <label class="inv-field">
+              <span class="inv-field-label">کسر رند (تومان)</span>
+              <div class="box grow"><input id="invRoundOff" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+            </label>
+            <label class="inv-field">
+              <span class="inv-field-label">پرداخت چکی (تومان)</span>
+              <div class="box grow"><input id="invCheque" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+            </label>
+            <label class="inv-field">
+              <span class="inv-field-label">پرداخت نقدی (تومان)</span>
+              <div class="box grow"><input id="invCash" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+            </label>
+          </div>
+          <div class="hint">کسر رند از جمع کل کم می‌شود تا «قابل پرداخت» به دست بیاید.</div>
         </div>
       </details>
 
@@ -1812,7 +1919,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   const state = {
     modelId: null, matId: 'mdf3', tab: 'calc',
     filter: 'all', formType: 'sale', editId: null, confirmDel: null,
-    invItems: [], invLogoImg: null
+    invItems: [], invLogoImg: null, invStampImg: null, invSignImg: null
   };
 
   /* ================= materials ================= */
@@ -2959,24 +3066,43 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     shopName: 'تولیدی محصولات فرهنگی معین',
     shopPhone: '09127502680',
     shopAddress: '',
+    cardNumber: '',
+    accountNumber: '',
+    footerText: 'از همکاری با شما مفتخریم',
     number: '1405-101',
     customer: '',
     customerPhone: '',
-    discount: '0',
-    note: ''
+    roundOff: '0',
+    cheque: '0',
+    cash: '0',
+    note: '',
+    status: 'unpaid',
+    settleDue: '۳۰ روزه'
   };
   const INV_DOC_LABELS = { sale: 'فاکتور فروش', order: 'سفارش تولید' };
+  const INV_STATUS_LABELS = { unpaid: 'تسویه نشده', paid: 'تسویه شده', partial: 'تسویه جزئی' };
+  const INV_LOG_PREFIX = 'invlog.';
   const INV_C_FONT = 'Tahoma, "Geeza Pro", "SF Arabic", Arial, sans-serif';
 
   function invDocType() {
     return LS.get('inv.docType', 'sale') === 'order' ? 'order' : 'sale';
+  }
+  function invStatus() {
+    const s = LS.get('inv.status', INV_DEF.status);
+    return (s === 'paid' || s === 'partial') ? s : 'unpaid';
   }
   function invShop() {
     return {
       name: LS.get('inv.shopName', INV_DEF.shopName),
       phone: LS.get('inv.shopPhone', INV_DEF.shopPhone),
       address: LS.get('inv.shopAddress', INV_DEF.shopAddress),
-      logo: LS.get('inv.logo', '')
+      cardNumber: LS.get('inv.cardNumber', INV_DEF.cardNumber),
+      accountNumber: LS.get('inv.accountNumber', INV_DEF.accountNumber),
+      footerText: LS.get('inv.footerText', INV_DEF.footerText),
+      logo: LS.get('inv.logo', ''),
+      stamp: LS.get('inv.stamp', ''),
+      sign: LS.get('inv.sign', ''),
+      stampAuto: LS.get('inv.stampAuto', '1') !== '0'
     };
   }
   function refreshShopTitle() {
@@ -3019,6 +3145,58 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const p = parseJDateStr(raw);
     if (p.jy > 1200 && p.jm >= 1 && p.jm <= 12 && p.jd >= 1 && p.jd <= 31) return raw;
     return todayStr();
+  }
+  function invRoundOffValue() {
+    const raw = LS.get('inv.roundOff', null);
+    if (raw !== null) return Math.max(0, Math.round(parseNum(raw)));
+    return Math.max(0, Math.round(parseNum(LS.get('inv.discount', '0'))));
+  }
+  function invLogKey(number, date) {
+    let core = fromFa(String(number || '')).replace(/[^0-9A-Za-z_-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!core) core = fromFa(String(date || '')).replace(/[^0-9A-Za-z_-]+/g, '-');
+    return INV_LOG_PREFIX + (core || 'invoice');
+  }
+  function saveInvoiceLog(d) {
+    try {
+      const rec = {
+        no: String(d.number || ''),
+        d: String(d.date || ''),
+        c: String(d.customer || ''),
+        pay: Math.max(0, Math.round(parseNum(d.payable))),
+        st: d.status || 'unpaid',
+        pd: Math.round(parseNum(d.cash) + parseNum(d.cheque))
+      };
+      LS.set(invLogKey(d.number, d.date), JSON.stringify(rec));
+    } catch (e) {}
+  }
+  function invUnsettledSummary(d) {
+    const items = {};
+    LS.keys(INV_LOG_PREFIX).forEach(k => {
+      try {
+        const r = JSON.parse(LS.get(k, 'null'));
+        if (!r || typeof r !== 'object') return;
+        const st = r.st === 'paid' ? 'paid' : (r.st === 'partial' ? 'partial' : 'unpaid');
+        const pay = Math.max(0, Math.round(parseNum(r.pay)));
+        const pd = Math.max(0, Math.round(parseNum(r.pd)));
+        items[k] = { st: st, pay: pay, pd: pd };
+      } catch (e) {}
+    });
+    if (d) {
+      const key = invLogKey(d.number, d.date);
+      items[key] = {
+        st: d.status || 'unpaid',
+        pay: Math.max(0, Math.round(parseNum(d.payable))),
+        pd: Math.round(parseNum(d.cash) + parseNum(d.cheque))
+      };
+    }
+    let count = 0, sum = 0;
+    Object.keys(items).forEach(k => {
+      const it = items[k];
+      if (it.st === 'paid' || !(it.pay > 0)) return;
+      const rem = it.st === 'partial' ? Math.max(0, it.pay - it.pd) : it.pay;
+      if (rem > 0) { count++; sum += rem; }
+    });
+    return { count: count, sum: sum };
   }
   function invModelCost(id) {
     const m = getModel(id);
@@ -3080,8 +3258,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     return $('invYear').value + '-' + pad2(+$('invMonth').value) + '-' + pad2(+$('invDay').value);
   }
 
-  /* ---- invoice logo ---- */
-  function compressLogo(file) {
+  /* ---- invoice images (logo / stamp / seller signature) ---- */
+  function compressLogo(file, maxSize) {
     return new Promise((resolve, reject) => {
       try {
         const reader = new FileReader();
@@ -3089,7 +3267,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
           const img = new Image();
           img.onload = () => {
             try {
-              const max = 240;
+              const max = maxSize || 240;
               const iw = img.naturalWidth || img.width;
               const ih = img.naturalHeight || img.height;
               const scale = Math.min(1, max / iw, max / ih);
@@ -3112,42 +3290,59 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       } catch (err) { reject(err); }
     });
   }
-  function loadInvLogoImage(src) {
-    state.invLogoImg = null;
+  const INV_IMG_KINDS = {
+    logo: { stateKey: 'invLogoImg', lsKey: 'inv.logo', imgId: 'invLogoImg', emptyId: 'invLogoEmpty', delId: 'invLogoDel' },
+    stamp: { stateKey: 'invStampImg', lsKey: 'inv.stamp', imgId: 'invStampImg', emptyId: 'invStampEmpty', delId: 'invStampDel' },
+    sign: { stateKey: 'invSignImg', lsKey: 'inv.sign', imgId: 'invSignImg', emptyId: 'invSignEmpty', delId: 'invSignDel' }
+  };
+  function loadInvImage(kind, src) {
+    const cfg = INV_IMG_KINDS[kind];
+    if (!cfg) return;
+    state[cfg.stateKey] = null;
     if (!src) return;
     try {
       const img = new Image();
-      img.onload = () => { state.invLogoImg = img; };
+      img.onload = () => { state[cfg.stateKey] = img; };
       img.src = src;
     } catch (e) {}
   }
-  function currentInvLogoImg() {
-    if (state.invLogoImg && state.invLogoImg.complete && state.invLogoImg.naturalWidth > 0) return state.invLogoImg;
-    const src = LS.get('inv.logo', '');
+  function loadInvLogoImage(src) { loadInvImage('logo', src); }
+  function currentInvImage(kind) {
+    const cfg = INV_IMG_KINDS[kind];
+    if (!cfg) return null;
+    const cur = state[cfg.stateKey];
+    if (cur && cur.complete && cur.naturalWidth > 0) return cur;
+    const src = LS.get(cfg.lsKey, '');
     if (!src) return null;
     try {
       const img = new Image();
       img.src = src;
-      if (img.complete && img.naturalWidth > 0) { state.invLogoImg = img; return img; }
+      if (img.complete && img.naturalWidth > 0) { state[cfg.stateKey] = img; return img; }
     } catch (e) {}
     return null;
   }
-  function refreshInvLogoUI() {
-    const logo = LS.get('inv.logo', '');
-    const img = $('invLogoImg');
+  function currentInvLogoImg() { return currentInvImage('logo'); }
+  function refreshInvImageUI(kind) {
+    const cfg = INV_IMG_KINDS[kind];
+    if (!cfg) return;
+    const src = LS.get(cfg.lsKey, '');
+    const img = $(cfg.imgId);
+    const empty = $(cfg.emptyId);
+    const del = $(cfg.delId);
     if (!img) return;
-    if (logo) {
-      img.src = logo;
+    if (src) {
+      img.src = src;
       img.hidden = false;
-      $('invLogoEmpty').hidden = true;
-      $('invLogoDel').hidden = false;
+      if (empty) empty.hidden = true;
+      if (del) del.hidden = false;
     } else {
       img.removeAttribute('src');
       img.hidden = true;
-      $('invLogoEmpty').hidden = false;
-      $('invLogoDel').hidden = true;
+      if (empty) empty.hidden = false;
+      if (del) del.hidden = true;
     }
   }
+  function refreshInvLogoUI() { refreshInvImageUI('logo'); refreshInvImageUI('stamp'); refreshInvImageUI('sign'); }
 
   /* ---- invoice items ---- */
   function invModelOptionsHtml(selected) {
@@ -3241,8 +3436,22 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   function invTotals(rows) {
     let subtotal = 0;
     rows.forEach(r => { subtotal += r.total; });
-    const discount = Math.max(0, Math.round(parseNum(LS.get('inv.discount', INV_DEF.discount))));
-    return { subtotal: subtotal, discount: discount, payable: Math.max(0, subtotal - discount) };
+    const roundOff = invRoundOffValue();
+    const cheque = Math.max(0, Math.round(parseNum(LS.get('inv.cheque', INV_DEF.cheque))));
+    const cash = Math.max(0, Math.round(parseNum(LS.get('inv.cash', INV_DEF.cash))));
+    return {
+      subtotal: subtotal,
+      discount: roundOff,
+      roundOff: roundOff,
+      cheque: cheque,
+      cash: cash,
+      payable: Math.max(0, subtotal - roundOff)
+    };
+  }
+  function invPrintDate(dstr) {
+    const p = parseJDateStr(dstr);
+    if (!(p.jy > 1200) || !p.jm || !p.jd) return toFa(String(dstr || ''));
+    return toFa(p.jy + '/' + pad2(p.jm) + '/' + pad2(p.jd));
   }
   function getInvoiceData() {
     const shop = invShop();
@@ -3250,25 +3459,81 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const tt = invTotals(rows);
     const dt = invDocType();
     const dateStr = invDateStr();
-    return {
+    const status = invStatus();
+    const data = {
       docType: dt,
       docLabel: INV_DOC_LABELS[dt],
       customerLabel: dt === 'order' ? 'سفارش‌دهنده' : 'خریدار',
       shopName: shop.name || INV_DEF.shopName,
       shopPhone: shop.phone || '',
       shopAddress: shop.address || '',
+      cardNumber: shop.cardNumber || '',
+      accountNumber: shop.accountNumber || '',
+      footerText: shop.footerText || INV_DEF.footerText,
       logo: shop.logo || '',
+      stamp: shop.stamp || '',
+      sign: shop.sign || '',
+      stampAuto: shop.stampAuto,
       number: LS.get('inv.number', INV_DEF.number) || '',
       date: dateStr,
       dateLabel: dateFa(dateStr),
+      dateSlash: invPrintDate(dateStr),
+      status: status,
+      statusLabel: INV_STATUS_LABELS[status] || INV_STATUS_LABELS.unpaid,
+      settleDue: String(LS.get('inv.settleDue', INV_DEF.settleDue) || '').trim(),
       customer: LS.get('inv.customer', INV_DEF.customer),
       customerPhone: LS.get('inv.customerPhone', INV_DEF.customerPhone),
       note: LS.get('inv.note', INV_DEF.note),
       rows: rows,
       subtotal: tt.subtotal,
-      discount: tt.discount,
+      discount: tt.roundOff,
+      roundOff: tt.roundOff,
+      cheque: tt.cheque,
+      cash: tt.cash,
       payable: tt.payable
     };
+    data.unsettled = invUnsettledSummary(data);
+    return data;
+  }
+  function invQrPayload(d) {
+    return ['F', d.docType, String(d.number || '-'), invPrintDate(d.date), String(Math.round(d.payable || 0)),
+      d.shopPhone || '-', d.status || 'unpaid', d.shopName || ''].join('|');
+  }
+  function invoiceQrMatrix(d) {
+    let m = qrMatrix(invQrPayload(d));
+    if (!m) {
+      m = qrMatrix(['F', d.docType, String(d.number || '-'), invPrintDate(d.date), String(Math.round(d.payable || 0))].join('|'));
+    }
+    return m;
+  }
+  function invQrSvg(d) {
+    const m = invoiceQrMatrix(d);
+    if (!m) return '';
+    const n = m.size, qz = 2, total = n + qz * 2;
+    let path = '';
+    for (let r = 0; r < n; r++) {
+      let c = 0;
+      while (c < n) {
+        if (!m.modules[r][c]) { c++; continue; }
+        let c2 = c;
+        while (c2 < n && m.modules[r][c2]) c2++;
+        path += 'M' + (c + qz) + ' ' + (r + qz) + 'h' + (c2 - c) + 'v1h-' + (c2 - c) + 'z';
+        c = c2;
+      }
+    }
+    return '<svg viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="QR فاکتور" xmlns="http://www.w3.org/2000/svg"><rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + path + '" fill="#111418"/></svg>';
+  }
+  function invStampSvg(shopName, phone) {
+    const name = String(shopName || 'مهر کارگاه').trim();
+    const short = name.length > 16 ? name.slice(0, 15) + '…' : name;
+    const sub = phone ? ('تلفن: ' + toFa(phone)) : 'مهر کارگاه';
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="مهر کارگاه" xmlns="http://www.w3.org/2000/svg">'
+      + '<circle cx="60" cy="60" r="55" fill="none" stroke="#16181D" stroke-width="2.4"/>'
+      + '<circle cx="60" cy="60" r="48" fill="none" stroke="#16181D" stroke-width="1.1"/>'
+      + '<text x="60" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16181D">' + esc(short) + '</text>'
+      + '<text x="60" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16181D">مهر کارگاه</text>'
+      + '<text x="60" y="84" text-anchor="middle" font-size="7.5" fill="#16181D">' + esc(sub) + '</text>'
+      + '</svg>';
   }
   function renderInvoicePreview() {
     const el = $('invPreview');
@@ -3280,45 +3545,331 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     } else {
       d.rows.forEach((r, i) => {
         rowsHtml += '<tr>'
-          + '<td class="pv-c">' + toFa(i + 1) + '</td>'
+          + '<td>' + toFa(i + 1) + '</td>'
           + '<td>' + esc(r.name) + '</td>'
-          + '<td class="pv-c">' + (r.qty > 0 ? fmtNum(r.qty) : '—') + '</td>'
+          + '<td class="pv-num">' + (r.qty > 0 ? fmtNum(r.qty) + ' عدد' : '—') + '</td>'
           + '<td class="pv-num">' + (r.unitPrice > 0 ? fmtT(r.unitPrice) : '—') + '</td>'
           + '<td class="pv-num">' + fmtT(r.total) + '</td>'
           + '</tr>';
       });
     }
-    let html = '<div class="pv-head">'
-      + '<div class="pv-brand">'
-      + (d.logo ? '<img class="pv-logo" src="' + esc(d.logo) + '" alt="لوگوی کارگاه">' : '')
-      + '<div class="pv-brand-text">'
-      + '<div class="pv-shop">' + esc(d.shopName || 'نام کارگاه') + '</div>'
-      + (d.shopPhone ? '<div class="pv-sub">تلفن: <span dir="ltr">' + esc(toFa(d.shopPhone)) + '</span></div>' : '')
-      + (d.shopAddress ? '<div class="pv-sub">' + esc(d.shopAddress) + '</div>' : '')
-      + '</div></div>'
-      + '<div class="pv-doc">'
+    const logoHtml = d.logo ? '<img class="pv-logo" src="' + esc(d.logo) + '" alt="لوگوی کارگاه">' : '';
+    const unsettledHtml = (d.unsettled && d.unsettled.count > 0)
+      ? '<div class="pv-unsettled">[[ فاکتورهای تسویه نشده: ' + toFa(d.unsettled.count) + ' مورد به جمع ' + fmtT(d.unsettled.sum) + ' تومان می باشد ]]</div>'
+      : '';
+    const marks = [];
+    if (d.stamp) marks.push('<img src="' + esc(d.stamp) + '" alt="مهر کارگاه">');
+    else if (d.stampAuto) marks.push(invStampSvg(d.shopName, d.shopPhone));
+    if (d.sign) marks.push('<img src="' + esc(d.sign) + '" alt="امضای فروشنده">');
+    const un = d.unsettled || { count: 0, sum: 0 };
+    const html = '<div class="pv-top">'
+      + '<div class="pv-logo-cell">' + logoHtml + '</div>'
+      + '<div class="pv-headmid">'
       + '<div class="pv-doc-title">' + esc(d.docLabel) + '</div>'
-      + (d.number ? '<div class="pv-meta">شماره: <b>' + esc(toFa(d.number)) + '</b></div>' : '')
-      + '<div class="pv-meta">تاریخ: <b>' + esc(d.dateLabel) + '</b></div>'
-      + '</div></div>'
-      + '<div class="pv-customer">'
-      + '<div><span>' + esc(d.customerLabel) + ':</span> <b>' + esc(d.customer || '—') + '</b></div>'
-      + '<div><span>تلفن:</span> <b dir="ltr">' + esc(d.customerPhone ? toFa(d.customerPhone) : '—') + '</b></div>'
+      + '<div class="pv-shop-name">' + esc(d.shopName || 'نام کارگاه') + '</div>'
+      + (d.shopAddress ? '<div class="pv-shop-addr">' + esc(d.shopAddress) + '</div>' : '')
       + '</div>'
-      + '<table class="pv-table"><thead><tr>'
-      + '<th class="pv-c">ردیف</th><th>شرح کالا</th><th class="pv-c">تعداد</th><th class="pv-num">فی (تومان)</th><th class="pv-num">جمع (تومان)</th>'
-      + '</tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+      + '<div class="pv-headleft">'
+      + '<span class="pv-page">صفحه ۱ از ۱</span>'
+      + '<span class="pv-qr">' + invQrSvg(d) + '</span>'
+      + '</div>'
+      + '</div>'
+      + '<hr class="pv-rule">'
+      + '<div class="pv-info">'
+      + '<div class="pv-info-col right">'
+      + '<div>شماره فاکتور: <b>' + esc(d.number ? toFa(d.number) : '—') + '</b></div>'
+      + '<div>تاریخ فاکتور: <b>' + esc(d.dateSlash) + '</b></div>'
+      + '<div>وضعیت: <b>' + esc(d.statusLabel) + '</b></div>'
+      + '<div>تاریخ تسویه: <b>' + esc(d.settleDue || '—') + '</b></div>'
+      + '</div>'
+      + '<div class="pv-info-col left">'
+      + '<div>صورتحساب: <b>' + esc(d.customer || '—') + '</b></div>'
+      + '<div>شماره تماس: <b>' + esc(d.customerPhone ? toFa(d.customerPhone) : '—') + '</b></div>'
+      + '</div>'
+      + '</div>'
+      + '<table class="pv-table"><colgroup><col style="width:7%"><col style="width:40%"><col style="width:17%"><col style="width:17%"><col style="width:19%"></colgroup>'
+      + '<thead><tr><th>ردیف</th><th>توضیح</th><th>تعداد</th><th>مبلغ (تومان)</th><th>جمع</th></tr></thead>'
+      + '<tbody>' + rowsHtml + '</tbody></table>'
+      + '<div class="pv-cols">'
+      + '<div class="pv-rightcol">'
+      + unsettledHtml
+      + '<div class="pv-paybox">'
+      + '<div class="pv-paybox-title">اطلاعات پرداخت</div>'
+      + '<div class="pv-paybox-row"><span>شماره کارت:</span><b>' + esc(d.cardNumber ? toFa(d.cardNumber) : '') + '</b></div>'
+      + '<div class="pv-paybox-row"><span>شماره حساب:</span><b>' + esc(d.accountNumber ? toFa(d.accountNumber) : '') + '</b></div>'
+      + '</div>'
+      + '</div>'
       + '<div class="pv-totals">'
-      + '<div class="pv-total-row"><span>جمع کل</span><b>' + fmtT(d.subtotal) + ' تومان</b></div>'
-      + '<div class="pv-total-row"><span>تخفیف</span><b>' + fmtT(d.discount) + ' تومان</b></div>'
-      + '<div class="pv-total-row pv-pay"><span>مبلغ قابل پرداخت</span><b>' + fmtT(d.payable) + ' تومان</b></div>'
+      + '<div class="pv-tr sum"><span>جمع</span><b>' + fmtT(d.subtotal) + ' تومان</b></div>'
+      + '<div class="pv-tr"><span>جمع کل</span><b>' + fmtT(d.subtotal) + ' تومان</b></div>'
+      + '<div class="pv-tr"><span>کسر رند</span><b>' + fmtT(d.roundOff) + ' تومان</b></div>'
+      + '<div class="pv-tr"><span>پرداخت چکی</span><b>' + fmtT(d.cheque) + ' تومان</b></div>'
+      + '<div class="pv-tr"><span>پرداخت نقدی</span><b>' + fmtT(d.cash) + ' تومان</b></div>'
+      + '<div class="pv-tr pay"><span>قابل پرداخت</span><b>' + fmtT(d.payable) + ' تومان</b></div>'
+      + '</div>'
       + '</div>'
       + (d.note ? '<div class="pv-note"><b>یادداشت:</b> ' + esc(d.note) + '</div>' : '')
-      + '<div class="pv-thanks">' + esc(d.shopName || '') + (d.shopPhone ? ' · ' + toFa(d.shopPhone) : '') + '</div>';
+      + '<div class="pv-foot">'
+      + '<div class="pv-foot-col"><div class="pv-foot-label">امضای خریدار</div><div class="pv-foot-marks"></div></div>'
+      + '<div class="pv-foot-col"><div class="pv-foot-label">امضای فروشنده</div><div class="pv-foot-marks">' + marks.join('') + '</div></div>'
+      + '<div class="pv-foot-col"><div class="pv-foot-thanks">' + esc(d.footerText || '') + '</div></div>'
+      + '</div>';
     el.innerHTML = html;
+    return un;
   }
 
   /* ---- invoice canvas PNG ---- */
+  /* tiny offline QR encoder (Model 2, byte mode, EC level M/L, versions 1-10) */
+  const QR_EXP = new Array(512), QR_LOG = new Array(256);
+  (function () {
+    let x = 1;
+    for (let i = 0; i < 255; i++) { QR_EXP[i] = x; QR_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let j = 255; j < 512; j++) QR_EXP[j] = QR_EXP[j - 255];
+  })();
+  function qrMul(a, b) { if (a === 0 || b === 0) return 0; return QR_EXP[QR_LOG[a] + QR_LOG[b]]; }
+  const QR_RS_M = [null, [[1, 26, 16]], [[1, 44, 28]], [[1, 70, 44]], [[2, 50, 32]], [[2, 67, 43]],
+    [[4, 43, 27]], [[4, 49, 31]], [[2, 60, 38], [2, 61, 39]], [[3, 58, 36], [2, 59, 37]], [[4, 69, 43], [1, 70, 44]]];
+  const QR_RS_L = [null, [[1, 26, 19]], [[1, 44, 34]], [[1, 70, 55]], [[1, 100, 80]], [[1, 134, 108]],
+    [[2, 86, 68]], [[2, 98, 78]], [[2, 121, 97]], [[2, 146, 116]], [[2, 86, 68], [2, 87, 69]]];
+  const QR_ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  const QR_EC_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+  function qrUtf8(s) {
+    const out = [];
+    s = String(s);
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        const c2 = s.charCodeAt(++i);
+        const cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  function qrRsGen(n) {
+    let poly = [1];
+    for (let i = 0; i < n; i++) {
+      const next = new Array(poly.length + 1);
+      for (let k = 0; k < next.length; k++) next[k] = 0;
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= qrMul(poly[j], QR_EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+  function qrRsEncode(data, n) {
+    const gen = qrRsGen(n);
+    const res = new Array(n);
+    for (let i = 0; i < n; i++) res[i] = 0;
+    for (let j = 0; j < data.length; j++) {
+      const factor = data[j] ^ res[0];
+      res.shift(); res.push(0);
+      if (factor !== 0) for (let k = 0; k < n; k++) res[k] ^= qrMul(gen[k + 1], factor);
+    }
+    return res;
+  }
+  function qrEncodeData(bytes, level) {
+    const table = level === 'L' ? QR_RS_L : QR_RS_M;
+    let v, dataCw = 0;
+    for (v = 1; v <= 10; v++) {
+      dataCw = 0;
+      table[v].forEach(b => { dataCw += b[0] * b[2]; });
+      const need = 4 + (v < 10 ? 8 : 16) + bytes.length * 8;
+      if (need <= dataCw * 8) break;
+    }
+    if (v > 10) return null;
+    const bits = [];
+    const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    put(4, 4);
+    put(bytes.length, v < 10 ? 8 : 16);
+    bytes.forEach(b => { put(b, 8); });
+    const cap = dataCw * 8;
+    for (let t = 0; t < 4 && bits.length < cap; t++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    const cw = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      cw.push(b);
+    }
+    const pads = [0xEC, 0x11];
+    let pi = 0;
+    while (cw.length < dataCw) { cw.push(pads[pi % 2]); pi++; }
+    const blocks = [];
+    let offset = 0;
+    table[v].forEach(spec => {
+      for (let c = 0; c < spec[0]; c++) {
+        const d = cw.slice(offset, offset + spec[2]);
+        offset += spec[2];
+        blocks.push({ d: d, e: qrRsEncode(d, spec[1] - spec[2]) });
+      }
+    });
+    const out = [];
+    let maxD = 0, maxE = 0;
+    blocks.forEach(b => { maxD = Math.max(maxD, b.d.length); maxE = Math.max(maxE, b.e.length); });
+    for (let i2 = 0; i2 < maxD; i2++) blocks.forEach(b => { if (i2 < b.d.length) out.push(b.d[i2]); });
+    for (let i3 = 0; i3 < maxE; i3++) blocks.forEach(b => { if (i3 < b.e.length) out.push(b.e[i3]); });
+    return { version: v, codewords: out, level: level };
+  }
+  function qrBchDigit(d) { let n = 0; while (d !== 0) { n++; d >>>= 1; } return n; }
+  function qrBchInfo(data) {
+    let d = data << 10;
+    const G15 = 0x537;
+    while (qrBchDigit(d) - qrBchDigit(G15) >= 0) d ^= (G15 << (qrBchDigit(d) - qrBchDigit(G15)));
+    return ((data << 10) | d) ^ 0x5412;
+  }
+  function qrBchNumber(ver) {
+    let d = ver << 12;
+    const G18 = 0x1F25;
+    while (qrBchDigit(d) - qrBchDigit(G18) >= 0) d ^= (G18 << (qrBchDigit(d) - qrBchDigit(G18)));
+    return (ver << 12) | d;
+  }
+  function qrMaskBit(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return (r * c) % 2 + (r * c) % 3 === 0;
+      case 6: return ((r * c) % 2 + (r * c) % 3) % 2 === 0;
+      case 7: return ((r * c) % 3 + (r + c) % 2) % 2 === 0;
+    }
+    return false;
+  }
+  function qrBuild(version, codewords, level, mask) {
+    const size = 17 + 4 * version;
+    const rows = [];
+    for (let r = 0; r < size; r++) { rows.push(new Array(size)); for (let c = 0; c < size; c++) rows[r][c] = null; }
+    function set(r, c, v) { if (r >= 0 && r < size && c >= 0 && c < size) rows[r][c] = v ? 1 : 0; }
+    function finder(r0, c0) {
+      for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+        const rr = r0 + r, cc = c0 + c;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        const dark = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+          (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+          (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        set(rr, cc, dark);
+      }
+    }
+    finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+    const pos = QR_ALIGN[version];
+    for (let i = 0; i < pos.length; i++) for (let j = 0; j < pos.length; j++) {
+      const ar = pos[i], ac = pos[j];
+      if ((ar <= 7 && ac <= 7) || (ar <= 7 && ac >= size - 8) || (ar >= size - 8 && ac <= 7)) continue;
+      for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+        set(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+    }
+    for (let t = 8; t < size - 8; t++) { set(6, t, t % 2 === 0); set(t, 6, t % 2 === 0); }
+    for (let f = 0; f < 9; f++) {
+      if (rows[8][f] === null) set(8, f, 0);
+      if (rows[f][8] === null) set(f, 8, 0);
+    }
+    for (let f2 = 0; f2 < 8; f2++) { set(8, size - 1 - f2, 0); set(size - 1 - f2, 8, 0); }
+    if (version >= 7) {
+      const vinfo = qrBchNumber(version);
+      for (let k = 0; k < 18; k++) {
+        const bit = (vinfo >> k) & 1;
+        const a = Math.floor(k / 3), b = k % 3;
+        set(a, size - 11 + b, bit);
+        set(size - 11 + b, a, bit);
+      }
+    }
+    let inc = -1, row = size - 1, bitIndex = 7, byteIndex = 0;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (;;) {
+        for (let cc2 = 0; cc2 < 2; cc2++) {
+          if (rows[row][col - cc2] === null) {
+            let dark = false;
+            if (byteIndex < codewords.length) dark = ((codewords[byteIndex] >>> bitIndex) & 1) === 1;
+            if (qrMaskBit(mask, row, col - cc2)) dark = !dark;
+            rows[row][col - cc2] = dark ? 1 : 0;
+            bitIndex--;
+            if (bitIndex === -1) { byteIndex++; bitIndex = 7; }
+          }
+        }
+        row += inc;
+        if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+      }
+    }
+    const data = (QR_EC_BITS[level] << 3) | mask;
+    const fbits = qrBchInfo(data);
+    for (let i2 = 0; i2 < 15; i2++) {
+      const mod = ((fbits >> i2) & 1) === 1 ? 1 : 0;
+      if (i2 < 6) rows[i2][8] = mod;
+      else if (i2 < 8) rows[i2 + 1][8] = mod;
+      else rows[size - 15 + i2][8] = mod;
+      if (i2 < 8) rows[8][size - i2 - 1] = mod;
+      else if (i2 < 9) rows[8][15 - i2 - 1 + 1] = mod;
+      else rows[8][15 - i2 - 1] = mod;
+    }
+    rows[size - 8][8] = 1;
+    return rows;
+  }
+  function qrPenalty(rows) {
+    const size = rows.length;
+    let score = 0;
+    for (let r = 0; r < size; r++) {
+      let run = 1, dark = rows[r][0];
+      for (let c = 1; c < size; c++) {
+        if (rows[r][c] === dark) run++;
+        else { if (run >= 5) score += 3 + (run - 5); dark = rows[r][c]; run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (let c = 0; c < size; c++) {
+      let run = 1, dark = rows[0][c];
+      for (let r = 1; r < size; r++) {
+        if (rows[r][c] === dark) run++;
+        else { if (run >= 5) score += 3 + (run - 5); dark = rows[r][c]; run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+      if (rows[r][c] === rows[r][c + 1] && rows[r][c] === rows[r + 1][c] && rows[r][c] === rows[r + 1][c + 1]) score += 3;
+    }
+    const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function scanLine(get) {
+      for (let i = 0; i <= size - 11; i++) {
+        let hit1 = true, hit2 = true;
+        for (let k = 0; k < 11; k++) {
+          if (get(i + k) !== p1[k]) hit1 = false;
+          if (get(i + k) !== p2[k]) hit2 = false;
+          if (!hit1 && !hit2) break;
+        }
+        if (hit1) score += 40;
+        if (hit2) score += 40;
+      }
+    }
+    for (let r = 0; r < size; r++) scanLine(x => rows[r][x]);
+    for (let c = 0; c < size; c++) scanLine(x => rows[x][c]);
+    let darkCount = 0;
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) darkCount += rows[r][c] ? 1 : 0;
+    score += Math.floor(Math.abs(darkCount * 100 / (size * size) - 50) / 5) * 10;
+    return score;
+  }
+  function qrMatrix(text) {
+    const bytes = qrUtf8(text);
+    let enc = qrEncodeData(bytes, 'M');
+    let level = 'M';
+    if (!enc) { enc = qrEncodeData(bytes, 'L'); level = 'L'; }
+    if (!enc) return null;
+    let best = null, bestScore = Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      const m = qrBuild(enc.version, enc.codewords, level, mask);
+      const p = qrPenalty(m);
+      if (p < bestScore) { bestScore = p; best = m; }
+    }
+    return { size: best.length, version: enc.version, level: level, modules: best };
+  }
+
   function invCanvasFont(ctx, weight, size) {
     ctx.font = weight + ' ' + size + 'px ' + INV_C_FONT;
   }
@@ -3346,215 +3897,356 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
     return out.length ? out : [''];
   }
-  function invRoundRect(ctx, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + rr, y);
-    ctx.lineTo(x + w - rr, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
-    ctx.lineTo(x + w, y + h - rr);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
-    ctx.lineTo(x + rr, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
-    ctx.lineTo(x, y + rr);
-    ctx.quadraticCurveTo(x, y, x + rr, y);
-    ctx.closePath();
+  function invDrawContain(ctx, img, cx, cy, maxW, maxH) {
+    const iw = img.naturalWidth || img.width || 1;
+    const ih = img.naturalHeight || img.height || 1;
+    const ratio = Math.min(maxW / iw, maxH / ih);
+    const w = iw * ratio, h = ih * ratio;
+    ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
   }
+  function drawQrOnCanvas(ctx, m, x, y, size) {
+    if (!m) return;
+    const n = m.size, qz = 2, total = n + qz * 2;
+    const cell = size / total;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(x, y, size, size);
+    ctx.fillStyle = '#111418';
+    for (let r = 0; r < n; r++) {
+      let c = 0;
+      while (c < n) {
+        if (!m.modules[r][c]) { c++; continue; }
+        let c2 = c;
+        while (c2 < n && m.modules[r][c2]) c2++;
+        ctx.fillRect(x + (c + qz) * cell, y + (r + qz) * cell, (c2 - c) * cell + 0.3, cell + 0.3);
+        c = c2;
+      }
+    }
+  }
+  function drawInvStampRing(ctx, cx, cy, r, shopName, phone) {
+    ctx.save();
+    ctx.strokeStyle = '#16181D';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.arc(cx, cy, r - 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#16181D';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const name = String(shopName || 'مهر کارگاه').trim();
+    invCanvasFont(ctx, 700, 12);
+    const arcR = r - 14;
+    const widths = [];
+    let totalW = 0;
+    for (let i = 0; i < name.length; i++) {
+      const w = ctx.measureText(name[i]).width + 1.2;
+      widths.push(w); totalW += w;
+    }
+    let ang = -Math.PI / 2 + (totalW / arcR) / 2;
+    for (let i = 0; i < name.length; i++) {
+      const step = widths[i] / arcR;
+      ang -= step / 2;
+      ctx.save();
+      ctx.translate(cx + arcR * Math.cos(ang), cy + arcR * Math.sin(ang));
+      ctx.rotate(ang + Math.PI / 2);
+      ctx.fillText(name[i], 0, 0);
+      ctx.restore();
+      ang -= step / 2;
+    }
+    const bottom = phone ? ('تلفن: ' + toFa(phone)) : 'مهر کارگاه';
+    invCanvasFont(ctx, 600, 10.5);
+    const bw = [];
+    let bTotal = 0;
+    for (let i = 0; i < bottom.length; i++) {
+      const w = ctx.measureText(bottom[i]).width + 0.6;
+      bw.push(w); bTotal += w;
+    }
+    let bang = Math.PI / 2 + (bTotal / arcR) / 2;
+    for (let i = 0; i < bottom.length; i++) {
+      const step = bw[i] / arcR;
+      bang -= step / 2;
+      ctx.save();
+      ctx.translate(cx + arcR * Math.cos(bang), cy + arcR * Math.sin(bang));
+      ctx.rotate(bang - Math.PI / 2);
+      ctx.fillText(bottom[i], 0, 0);
+      ctx.restore();
+      bang -= step / 2;
+    }
+    invCanvasFont(ctx, 800, 13);
+    ctx.fillText('مهر کارگاه', cx, cy + 1);
+    ctx.restore();
+  }
+  const INV_SCALE = 2;
   function drawInvoiceCanvas() {
     const d = getInvoiceData();
-    const W = 1000, M = 48;
+    const W = 1000, M = 40, cw = W - 2 * M;
+    const xRight = W - M, xLeft = M;
+    const INK = '#14181F', INK2 = '#3A3F47', MUTED = '#5B6169';
+    const LINE = '#B9C0C8', HAIR = '#DDE2E7';
     const scratch = document.createElement('canvas').getContext('2d');
+    const font = (ctx, w, s) => { ctx.font = w + ' ' + s + 'px ' + INV_C_FONT; };
 
     const logoImg = currentInvLogoImg();
+    const stampImg = currentInvImage('stamp');
+    const signImg = currentInvImage('sign');
+    const qrM = invoiceQrMatrix(d);
+
+    /* ---------- heights / layout ---------- */
+    const top = 38;
     const logoSize = 112;
-    const logoX = W - M - logoSize;
-    const logoY = 42;
-    const brandRight = logoImg ? (logoX - 26) : (W - M);
-    const brandMaxW = Math.max(240, brandRight - (M + 300));
+    const qrSize = 112;
+    const midMaxW = Math.max(260, cw - 2 * (logoSize + 26));
+    const centerCx = W / 2;
 
-    invCanvasFont(scratch, 800, 34);
-    const shopLines = invWrapLines(scratch, d.shopName || 'نام کارگاه', brandMaxW);
-    const phoneLine = d.shopPhone ? ('تلفن: ' + toFa(d.shopPhone)) : '';
-    invCanvasFont(scratch, 400, 19);
-    const addrLines = d.shopAddress ? invWrapLines(scratch, d.shopAddress, brandMaxW) : [];
-    invCanvasFont(scratch, 800, 30);
-    const docTitleLines = invWrapLines(scratch, d.docLabel, 280);
+    font(scratch, 800, 38);
+    const titleLines = invWrapLines(scratch, d.docLabel || 'فاکتور فروش', midMaxW);
+    font(scratch, 800, 25);
+    const shopLines = invWrapLines(scratch, d.shopName || 'نام کارگاه', midMaxW);
+    font(scratch, 400, 15.5);
+    const addrLines = d.shopAddress ? invWrapLines(scratch, d.shopAddress, midMaxW) : [];
+    font(scratch, 400, 17.5);
+    const footLines = d.footerText ? invWrapLines(scratch, d.footerText, cw * 0.28) : [];
+    const midH = titleLines.length * 46 + shopLines.length * 36 + (addrLines.length ? 4 + addrLines.length * 24 : 0);
+    const leftTopH = 20 + qrSize;
+    const headH = Math.max(midH, logoSize, leftTopH);
 
-    const brandH = shopLines.length * 46 + (phoneLine ? 32 : 0) + addrLines.length * 28;
-    const docH = docTitleLines.length * 42 + 4 + (d.number ? 34 : 0) + 30;
-    const headerH = Math.max(brandH, docH, logoImg ? logoSize : 0);
-    const lineY1 = 42 + headerH + 18;
+    const lineY = top + headH + 16;
 
-    const custLines = [d.customerLabel + ': ' + (d.customer || '—')];
-    if (d.customerPhone) custLines.push('تلفن: ' + toFa(d.customerPhone));
-    const tableTop = lineY1 + 26 + custLines.length * 34 + 14;
+    const infoTop = lineY + 22;
+    const infoLineH = 30;
+    const infoRight = [
+      'شماره فاکتور: ' + (d.number ? toFa(d.number) : '—'),
+      'تاریخ فاکتور: ' + invPrintDate(d.date),
+      'وضعیت: ' + (d.statusLabel || INV_STATUS_LABELS.unpaid),
+      'تاریخ تسویه: ' + (d.settleDue || '—')
+    ];
+    const infoLeft = [
+      'صورتحساب: ' + (d.customer || '—'),
+      'شماره تماس: ' + (d.customerPhone ? toFa(d.customerPhone) : '—')
+    ];
+    const infoH = Math.max(infoRight.length, infoLeft.length) * infoLineH;
+    const tableTop = infoTop + infoH + 14;
 
-    const xRight = W - M, xLeft = M, cw = xRight - xLeft;
-    const col = [xRight, xRight - 64, xRight - 424, xRight - 524, xRight - 704, xLeft];
-    const headH = 48;
-    const rowLineH = 27;
-    const descMaxW = col[1] - col[2] - 24;
-    invCanvasFont(scratch, 500, 19);
+    const colW = [44, 380, 146, 170, 180];
+    const edges = [xRight];
+    colW.forEach(w => edges.push(edges[edges.length - 1] - w));
+    const colCx = i => (edges[i] + edges[i + 1]) / 2;
+    const headH2 = 46;
+    const rowLineH = 25;
+    const descMaxW = colW[1] - 20;
+    font(scratch, 500, 19);
     const rowLayouts = d.rows.map(r => {
       const lines = invWrapLines(scratch, r.name, descMaxW);
-      return { r: r, lines: lines, h: Math.max(50, lines.length * rowLineH + 22) };
+      return { r: r, lines: lines, h: Math.max(46, lines.length * rowLineH + 18) };
     });
     let tableBodyH = 0;
     rowLayouts.forEach(rl => { tableBodyH += rl.h; });
     if (!rowLayouts.length) tableBodyH = 52;
-    const tableBottom = tableTop + headH + tableBodyH;
+    const tableBottom = tableTop + headH2 + tableBodyH;
 
-    const simpleRowH = 38, payRowH = 54, totW = 430;
-    const totX = xRight - totW;
-    const totalsTop = tableBottom + 26;
-    const totalsBoxH = simpleRowH * 2 + 8 + payRowH;
-    const totalsBottom = totalsTop + totalsBoxH;
+    /* totals block (left) */
+    const totW = 392, totX = xLeft, totRight = xLeft + totW;
+    const totRows = [
+      { label: 'جمع', val: d.subtotal, boxed: true },
+      { label: 'جمع کل', val: d.subtotal },
+      { label: 'کسر رند', val: d.roundOff },
+      { label: 'پرداخت چکی', val: d.cheque },
+      { label: 'پرداخت نقدی', val: d.cash },
+      { label: 'قابل پرداخت', val: d.payable, pay: true }
+    ];
+    let th = 0;
+    totRows.forEach(r => { r.h = r.boxed ? 42 : (r.pay ? 48 : 40); th += r.h; });
+    th += 10; /* separator before payable */
 
-    const noteTop = totalsBottom + 26;
-    let noteLines = [];
-    if (d.note && d.note.trim()) {
-      invCanvasFont(scratch, 400, 19);
-      noteLines = invWrapLines(scratch, 'یادداشت: ' + d.note.trim(), cw - 32);
-    }
-    const noteH = noteLines.length ? noteLines.length * 28 + 28 : 0;
-    const footerY = noteTop + noteH + (noteH ? 30 : 14);
-    const H = Math.ceil(footerY + 44);
+    /* right block: unsettled bar + payment info */
+    const rightX = 540, rightW = xRight - rightX;
+    const un = d.unsettled || { count: 0, sum: 0 };
+    const barH = 38;
+    const payTitleH = 40, payRowH = 34;
+    const payH = payTitleH + payRowH * 2;
+    const rightH = (un.count > 0 ? barH + 26 : 0) + payH;
+
+    const blockTop = tableBottom + 16;
+    const blockBottom = blockTop + Math.max(th, rightH);
+
+    font(scratch, 400, 16.5);
+    const noteLines = (d.note && d.note.trim()) ? invWrapLines(scratch, 'یادداشت: ' + d.note.trim(), cw - 8) : [];
+    const noteTop = blockBottom + 14;
+    const noteH = noteLines.length ? noteLines.length * 24 : 0;
+
+    const footTop = blockBottom + (noteH ? noteH + 22 : 36);
+    const footLabelY = footTop + 10;
+    const marksTop = footTop + 30;
+    const marksH = 118;
+    const H = Math.ceil(marksTop + marksH + 26);
 
     const canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
+    canvas.width = W * INV_SCALE;
+    canvas.height = H * INV_SCALE;
     const ctx = canvas.getContext('2d');
+    if (ctx.scale) ctx.scale(INV_SCALE, INV_SCALE);
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, W, H);
     try { ctx.direction = 'rtl'; } catch (e) {}
-    ctx.textBaseline = 'alphabetic';
+    ctx.textBaseline = 'middle';
 
-    let by = 42;
-    ctx.textAlign = 'right';
-    invCanvasFont(ctx, 800, 34);
-    ctx.fillStyle = '#14181F';
-    shopLines.forEach(ln => { ctx.fillText(ln, brandRight, by + 34, brandMaxW); by += 46; });
-    if (phoneLine) {
-      invCanvasFont(ctx, 500, 21);
-      ctx.fillStyle = '#3A3F47';
-      ctx.fillText(phoneLine, brandRight, by + 24, brandMaxW);
-      by += 32;
-    }
-    invCanvasFont(ctx, 400, 19);
-    ctx.fillStyle = '#5B6169';
-    addrLines.forEach(ln => { ctx.fillText(ln, brandRight, by + 21, brandMaxW); by += 28; });
-
-    if (logoImg) {
-      const ratio = Math.min(logoSize / logoImg.naturalWidth, logoSize / logoImg.naturalHeight);
-      const lw = logoImg.naturalWidth * ratio, lh = logoImg.naturalHeight * ratio;
-      ctx.drawImage(logoImg, logoX + (logoSize - lw) / 2, logoY + (logoSize - lh) / 2, lw, lh);
-    }
-
-    ctx.textAlign = 'left';
-    let dy = 42;
-    invCanvasFont(ctx, 800, 30);
-    ctx.fillStyle = '#14181F';
-    docTitleLines.forEach(ln => { ctx.fillText(ln, M, dy + 30, 280); dy += 42; });
-    dy += 4;
-    invCanvasFont(ctx, 500, 20);
-    ctx.fillStyle = '#3A3F47';
-    if (d.number) { ctx.fillText('شماره: ' + toFa(d.number), M, dy + 22, 280); dy += 34; }
-    ctx.fillText('تاریخ: ' + d.dateLabel, M, dy + 22, 280);
-
-    ctx.strokeStyle = '#D9DEE5';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(M, lineY1); ctx.lineTo(xRight, lineY1); ctx.stroke();
-
-    let cy2 = lineY1 + 26;
-    ctx.textAlign = 'right';
-    invCanvasFont(ctx, 600, 21);
-    ctx.fillStyle = '#14181F';
-    custLines.forEach(ln => { ctx.fillText(ln, xRight, cy2 + 24, cw); cy2 += 34; });
-
-    ctx.fillStyle = '#EEF1F5';
-    invRoundRect(ctx, xLeft, tableTop, cw, headH, 10);
-    ctx.fill();
-    invCanvasFont(ctx, 700, 18);
-    ctx.fillStyle = '#3A3F47';
-    const hy = tableTop + 31;
+    /* ---------- header ---------- */
+    /* center: title + shop name + address */
+    let my = top + Math.max(0, (headH - midH) / 2);
+    ctx.fillStyle = INK;
     ctx.textAlign = 'center';
-    ctx.fillText('ردیف', (col[0] + col[1]) / 2, hy);
-    ctx.fillText('تعداد', (col[2] + col[3]) / 2, hy);
-    ctx.textAlign = 'right';
-    ctx.fillText('شرح کالا', col[1] - 12, hy);
-    ctx.fillText('فی (تومان)', col[3] - 10, hy);
-    ctx.fillText('جمع (تومان)', col[4] - 10, hy);
+    font(ctx, 800, 38);
+    titleLines.forEach(ln => { ctx.fillText(ln, centerCx, my + 20, midMaxW); my += 46; });
+    font(ctx, 800, 25);
+    shopLines.forEach(ln => { ctx.fillText(ln, centerCx, my + 18, midMaxW); my += 36; });
+    if (addrLines.length) {
+      my += 4;
+      ctx.fillStyle = MUTED;
+      font(ctx, 400, 15.5);
+      addrLines.forEach(ln => { ctx.fillText(ln, centerCx, my + 12, midMaxW); my += 24; });
+    }
+    /* right: logo */
+    if (logoImg) {
+      ctx.strokeStyle = '#E1E5EA';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(xRight - logoSize + 0.5, top + 0.5, logoSize - 1, logoSize - 1);
+      invDrawContain(ctx, logoImg, xRight - logoSize / 2, top + logoSize / 2, logoSize - 8, logoSize - 8);
+    }
+    /* left: page label + QR */
+    ctx.fillStyle = MUTED;
+    ctx.textAlign = 'left';
+    font(ctx, 400, 14.5);
+    ctx.fillText('صفحه ۱ از ۱', xLeft, top + 8);
+    drawQrOnCanvas(ctx, qrM, xLeft, top + 20, qrSize);
 
-    let ry = tableTop + headH;
+    /* divider */
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(xLeft, lineY); ctx.lineTo(xRight, lineY); ctx.stroke();
+
+    /* ---------- info row ---------- */
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'right';
+    font(ctx, 600, 18.5);
+    infoRight.forEach((ln, i) => { ctx.fillText(ln, xRight, infoTop + i * infoLineH + 14, cw * 0.5); });
+    infoLeft.forEach((ln, i) => { ctx.fillText(ln, xLeft + cw * 0.54, infoTop + i * infoLineH + 14, cw * 0.46); });
+
+    /* ---------- items table ---------- */
+    ctx.textAlign = 'center';
+    font(ctx, 700, 18);
+    ctx.fillStyle = INK;
+    const colTitles = ['ردیف', 'توضیح', 'تعداد', 'مبلغ (تومان)', 'جمع'];
+    for (let i = 0; i < 5; i++) ctx.fillText(colTitles[i], colCx(i), tableTop + headH2 / 2);
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(xLeft, tableTop + headH2); ctx.lineTo(xRight, tableTop + headH2); ctx.stroke();
+
+    let ry = tableTop + headH2;
     if (!rowLayouts.length) {
-      invCanvasFont(ctx, 400, 19);
       ctx.fillStyle = '#7A8088';
-      ctx.textAlign = 'right';
-      ctx.fillText('ردیفی ثبت نشده.', col[1] - 12, ry + 32);
+      font(ctx, 400, 18);
+      ctx.fillText('ردیفی ثبت نشده.', centerCx, ry + 26);
       ry += 52;
     } else {
       rowLayouts.forEach((rl, i) => {
-        if (i % 2 === 1) { ctx.fillStyle = '#FAFBFC'; ctx.fillRect(xLeft, ry, cw, rl.h); }
-        invCanvasFont(ctx, 500, 19);
-        ctx.fillStyle = '#16181D';
-        ctx.textAlign = 'center';
-        ctx.fillText(toFa(i + 1), (col[0] + col[1]) / 2, ry + 31);
-        ctx.fillText(rl.r.qty > 0 ? fmtNum(rl.r.qty) : '—', (col[2] + col[3]) / 2, ry + 31);
-        ctx.textAlign = 'right';
-        rl.lines.forEach((ln, j) => { ctx.fillText(ln, col[1] - 12, ry + 31 + j * rowLineH, descMaxW); });
-        ctx.fillText(rl.r.unitPrice > 0 ? fmtT(rl.r.unitPrice) : '—', col[3] - 10, ry + 31);
-        invCanvasFont(ctx, 600, 19);
-        ctx.fillText(fmtT(rl.r.total), col[4] - 10, ry + 31);
-        ctx.strokeStyle = '#EAEDF1';
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(xLeft, ry + rl.h); ctx.lineTo(xRight, ry + rl.h); ctx.stroke();
+        ctx.fillStyle = INK;
+        font(ctx, 500, 18);
+        ctx.fillText(toFa(i + 1), colCx(0), ry + rl.h / 2);
+        ctx.fillText(rl.r.qty > 0 ? fmtNum(rl.r.qty) + ' عدد' : '—', colCx(2), ry + rl.h / 2, colW[2] - 8);
+        ctx.fillText(rl.r.unitPrice > 0 ? fmtT(rl.r.unitPrice) : '—', colCx(3), ry + rl.h / 2, colW[3] - 8);
+        font(ctx, 600, 18);
+        ctx.fillText(fmtT(rl.r.total), colCx(4), ry + rl.h / 2, colW[4] - 8);
+        font(ctx, 500, 19);
+        if (rl.lines.length === 1) ctx.fillText(rl.lines[0], colCx(1), ry + rl.h / 2, descMaxW);
+        else rl.lines.forEach((ln, j) => ctx.fillText(ln, colCx(1), ry + rl.h / 2 + (j - (rl.lines.length - 1) / 2) * rowLineH, descMaxW));
+        if (i < rowLayouts.length - 1) {
+          ctx.strokeStyle = HAIR;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(xLeft, ry + rl.h); ctx.lineTo(xRight, ry + rl.h); ctx.stroke();
+        }
         ry += rl.h;
       });
     }
-    ctx.strokeStyle = '#D9DEE5';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(xLeft + 0.5, tableTop + 0.5, cw - 1, headH + tableBodyH - 1);
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(xLeft + 0.5, tableTop + 0.5, cw - 1, headH2 + tableBodyH - 1);
 
-    ctx.fillStyle = '#F6F7F9';
-    invRoundRect(ctx, totX, totalsTop, totW, totalsBoxH, 12);
-    ctx.fill();
-    function totRow(label, val, yy) {
+    /* ---------- totals (left column) ---------- */
+    let ty = blockTop;
+    totRows.forEach(r => {
+      if (r.boxed) {
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(totX + 0.5, ty + 0.5, totW - 1, r.h - 1);
+      }
+      if (r.pay) {
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(totX, ty - 5); ctx.lineTo(totRight, ty - 5); ctx.stroke();
+      }
+      ctx.fillStyle = INK;
       ctx.textAlign = 'right';
-      invCanvasFont(ctx, 500, 20);
-      ctx.fillStyle = '#5B6169';
-      ctx.fillText(label, xRight - 16, yy + 27);
+      font(ctx, r.pay ? 800 : 500, r.pay ? 20.5 : 18.5);
+      ctx.fillText(r.label, totRight - 10, ty + r.h / 2);
       ctx.textAlign = 'left';
-      invCanvasFont(ctx, 600, 21);
-      ctx.fillStyle = '#16181D';
-      ctx.fillText(val, totX + 16, yy + 27);
+      font(ctx, r.pay ? 800 : 600, r.pay ? 20.5 : 18.5);
+      ctx.fillText(fmtT(r.val) + ' تومان', totX + 10, ty + r.h / 2, totW - 110);
+      ty += r.h;
+    });
+
+    /* ---------- right column: unsettled bar + payment info ---------- */
+    let ryc = blockTop;
+    if (un.count > 0) {
+      ctx.fillStyle = INK;
+      ctx.fillRect(rightX, ryc, rightW, barH);
+      const txt = '[[ فاکتورهای تسویه نشده: ' + toFa(un.count) + ' مورد به جمع ' + fmtT(un.sum) + ' تومان می باشد ]]';
+      let bs = 17;
+      font(scratch, 700, bs);
+      while (scratch.measureText(txt).width > rightW - 16 && bs > 10) { bs -= 1; font(scratch, 700, bs); }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      font(ctx, 700, bs);
+      ctx.fillText(txt, rightX + rightW / 2, ryc + barH / 2, rightW - 12);
+      ryc += barH + 26;
     }
-    totRow('جمع کل', fmtT(d.subtotal) + ' تومان', totalsTop + 4);
-    totRow('تخفیف', fmtT(d.discount) + ' تومان', totalsTop + 4 + simpleRowH);
-    const py = totalsTop + 4 + simpleRowH * 2 + 4;
-    ctx.fillStyle = '#14181F';
-    invRoundRect(ctx, totX + 6, py, totW - 12, payRowH, 10);
-    ctx.fill();
+    const payTop = ryc;
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(rightX + 0.5, payTop + 0.5, rightW - 1, payH - 1);
+    ctx.beginPath(); ctx.moveTo(rightX, payTop + payTitleH); ctx.lineTo(rightX + rightW, payTop + payTitleH); ctx.stroke();
+    ctx.fillStyle = INK;
     ctx.textAlign = 'right';
-    invCanvasFont(ctx, 700, 21);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillText('مبلغ قابل پرداخت', xRight - 20, py + 34);
-    ctx.textAlign = 'left';
-    invCanvasFont(ctx, 800, 24);
-    ctx.fillText(fmtT(d.payable) + ' تومان', totX + 20, py + 35);
+    font(ctx, 700, 18);
+    ctx.fillText('اطلاعات پرداخت', rightX + rightW - 12, payTop + payTitleH / 2);
+    font(ctx, 500, 17.5);
+    ctx.fillText('شماره کارت: ' + (d.cardNumber ? toFa(d.cardNumber) : ''), rightX + rightW - 12, payTop + payTitleH + payRowH / 2, rightW - 24);
+    ctx.fillText('شماره حساب: ' + (d.accountNumber ? toFa(d.accountNumber) : ''), rightX + rightW - 12, payTop + payTitleH + payRowH + payRowH / 2, rightW - 24);
 
+    /* ---------- note ---------- */
     if (noteLines.length) {
-      ctx.fillStyle = '#F6F7F9';
-      invRoundRect(ctx, xLeft, noteTop, cw, noteH, 12);
-      ctx.fill();
+      ctx.fillStyle = INK2;
       ctx.textAlign = 'right';
-      invCanvasFont(ctx, 400, 19);
-      ctx.fillStyle = '#3A3F47';
-      noteLines.forEach((ln, i) => { ctx.fillText(ln, xRight - 16, noteTop + 35 + i * 28, cw - 32); });
+      font(ctx, 400, 16.5);
+      noteLines.forEach((ln, i) => { ctx.fillText(ln, xRight, noteTop + i * 24 + 12, cw - 8); });
     }
 
+    /* ---------- footer: buyer | seller (stamp + signature) | thanks ---------- */
+    ctx.fillStyle = INK;
     ctx.textAlign = 'center';
-    invCanvasFont(ctx, 500, 17);
-    ctx.fillStyle = '#7A8088';
-    ctx.fillText((d.shopName || '') + (d.shopPhone ? ' · ' + toFa(d.shopPhone) : ''), W / 2, footerY + 18, cw);
+    font(ctx, 700, 19);
+    ctx.fillText('امضای خریدار', xLeft + cw * 0.80, footLabelY);
+    ctx.fillText('امضای فروشنده', xLeft + cw * 0.50, footLabelY);
+    font(ctx, 500, 17.5);
+    footLines.forEach((ln, i) => { ctx.fillText(ln, xLeft + cw * 0.16, footLabelY - ((footLines.length - 1) * 12) + i * 24, cw * 0.28); });
+
+    const hasStampImg = !!stampImg;
+    const hasAutoStamp = !hasStampImg && !!d.stampAuto;
+    const hasSign = !!signImg;
+    const stampCx = (hasSign && (hasStampImg || hasAutoStamp)) ? xLeft + cw * 0.43 : xLeft + cw * 0.52;
+    const signCx = (hasStampImg || hasAutoStamp) ? xLeft + cw * 0.65 : xLeft + cw * 0.52;
+    if (hasStampImg) invDrawContain(ctx, stampImg, stampCx, marksTop + 58, 112, 112);
+    else if (hasAutoStamp) drawInvStampRing(ctx, stampCx, marksTop + 58, 54, d.shopName, d.shopPhone);
+    if (hasSign) invDrawContain(ctx, signImg, signCx, marksTop + 52, 132, 74);
+
     return canvas;
   }
   function invFileName() {
@@ -3618,6 +4310,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       dataUrl = canvas.toDataURL('image/png');
       if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0) throw new Error('png');
       fileName = invFileName();
+      try { saveInvoiceLog(getInvoiceData()); } catch (e) {}
     } catch (err) {
       if (msg) msg.textContent = 'ساخت تصویر فاکتور ممکن نشد. یک بار صفحه را ببند و باز کن، یا دوباره امتحان کن.';
       try { console.error('invoice png error', err); } catch (e) {}
@@ -3698,6 +4391,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (d.number) label += ' ' + toFa(d.number);
     if (d.customer) label += ' — ' + d.customer;
     LS.set('tx.' + id, JSON.stringify({ d: d.date, t: 'sale', a: Math.round(d.payable), n: label.slice(0, 80) }));
+    try { saveInvoiceLog(d); } catch (e) {}
     const mk = d.date.slice(0, 7);
     if (state.filter !== 'all' && state.filter !== mk) state.filter = 'all';
     $('invPostBar').hidden = true;
@@ -3709,12 +4403,23 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('invShopName').value = LS.get('inv.shopName', INV_DEF.shopName);
     $('invShopPhone').value = LS.get('inv.shopPhone', INV_DEF.shopPhone);
     $('invShopAddress').value = LS.get('inv.shopAddress', INV_DEF.shopAddress);
+    $('invCardNumber').value = LS.get('inv.cardNumber', INV_DEF.cardNumber);
+    $('invAccountNumber').value = LS.get('inv.accountNumber', INV_DEF.accountNumber);
+    $('invFooterText').value = LS.get('inv.footerText', INV_DEF.footerText);
     $('invNumber').value = LS.get('inv.number', INV_DEF.number);
-    const disc = parseNum(LS.get('inv.discount', INV_DEF.discount));
-    $('invDiscount').value = disc > 0 ? fmtNum(disc) : '';
+    const disc = invRoundOffValue();
+    $('invRoundOff').value = disc > 0 ? fmtNum(disc) : '';
+    const cheque = parseNum(LS.get('inv.cheque', INV_DEF.cheque));
+    $('invCheque').value = cheque > 0 ? fmtNum(cheque) : '';
+    const cash = parseNum(LS.get('inv.cash', INV_DEF.cash));
+    $('invCash').value = cash > 0 ? fmtNum(cash) : '';
     $('invCustomer').value = LS.get('inv.customer', INV_DEF.customer);
     $('invCustomerPhone').value = LS.get('inv.customerPhone', INV_DEF.customerPhone);
     $('invNote').value = LS.get('inv.note', INV_DEF.note);
+    const st = invStatus();
+    $('invStatus').value = st;
+    $('invSettleDue').value = LS.get('inv.settleDue', INV_DEF.settleDue);
+    $('invStampAuto').checked = LS.get('inv.stampAuto', '1') !== '0';
   }
   function refreshInvoiceTab() {
     fillInvoiceFields();
@@ -3755,15 +4460,36 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     bindInvText('invShopName', 'shopName');
     bindInvText('invShopPhone', 'shopPhone');
     bindInvText('invShopAddress', 'shopAddress');
+    bindInvText('invCardNumber', 'cardNumber');
+    bindInvText('invAccountNumber', 'accountNumber');
+    bindInvText('invFooterText', 'footerText');
+    bindInvText('invSettleDue', 'settleDue');
     bindInvText('invNumber', 'number');
     bindInvText('invCustomer', 'customer');
     bindInvText('invCustomerPhone', 'customerPhone');
-    bindInvText('invDiscount', 'discount', true);
+    bindInvText('invRoundOff', 'roundOff', true);
+    bindInvText('invCheque', 'cheque', true);
+    bindInvText('invCash', 'cash', true);
     bindInvText('invNote', 'note');
 
-    $('invDiscount').addEventListener('blur', () => {
-      const n = parseNum($('invDiscount').value);
-      $('invDiscount').value = n > 0 ? fmtNum(n) : '';
+    ['invRoundOff', 'invCheque', 'invCash'].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('blur', () => {
+        const n = parseNum(el.value);
+        el.value = n > 0 ? fmtNum(n) : '';
+      });
+    });
+
+    $('invStatus').addEventListener('change', () => {
+      const v = $('invStatus').value;
+      LS.set('inv.status', (v === 'paid' || v === 'partial') ? v : 'unpaid');
+      invalidateInvPost();
+      renderInvoicePreview();
+    });
+    $('invStampAuto').addEventListener('change', () => {
+      LS.set('inv.stampAuto', $('invStampAuto').checked ? '1' : '0');
+      renderInvoicePreview();
     });
 
     $('invDocChips').addEventListener('click', e => {
@@ -3793,30 +4519,36 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       renderInvoicePreview();
     });
 
-    $('invLogoInput').addEventListener('change', e => {
-      const input = e.target;
-      const file = input.files && input.files[0];
-      if (!file) return;
-      $('invLogoMsg').textContent = '';
-      compressLogo(file).then(dataUrl => {
-        LS.set('inv.logo', dataUrl);
-        loadInvLogoImage(dataUrl);
+    function bindInvImage(inputId, delId, msgId, kind, label) {
+      const input = $(inputId);
+      if (input) input.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if ($(msgId)) $(msgId).textContent = '';
+        compressLogo(file).then(dataUrl => {
+          LS.set(INV_IMG_KINDS[kind].lsKey, dataUrl);
+          loadInvImage(kind, dataUrl);
+          refreshInvLogoUI();
+          renderInvoicePreview();
+          e.target.value = '';
+          if ($(msgId)) $(msgId).textContent = label + ' ذخیره شد.';
+        }).catch(() => {
+          e.target.value = '';
+          if ($(msgId)) $(msgId).textContent = 'خواندن این تصویر ممکن نشد؛ یک عکس دیگر انتخاب کن.';
+        });
+      });
+      const del = $(delId);
+      if (del) del.addEventListener('click', () => {
+        LS.del(INV_IMG_KINDS[kind].lsKey);
+        loadInvImage(kind, '');
         refreshInvLogoUI();
         renderInvoicePreview();
-        input.value = '';
-        $('invLogoMsg').textContent = 'لوگو ذخیره شد.';
-      }).catch(() => {
-        input.value = '';
-        $('invLogoMsg').textContent = 'خواندن این تصویر ممکن نشد؛ یک عکس دیگر انتخاب کن.';
+        if ($(msgId)) $(msgId).textContent = label + ' حذف شد.';
       });
-    });
-    $('invLogoDel').addEventListener('click', () => {
-      LS.del('inv.logo');
-      loadInvLogoImage('');
-      refreshInvLogoUI();
-      renderInvoicePreview();
-      $('invLogoMsg').textContent = 'لوگو حذف شد.';
-    });
+    }
+    bindInvImage('invLogoInput', 'invLogoDel', 'invLogoMsg', 'logo', 'لوگو');
+    bindInvImage('invStampInput', 'invStampDel', 'invStampMsg', 'stamp', 'مهر');
+    bindInvImage('invSignInput', 'invSignDel', 'invSignMsg', 'sign', 'امضا');
 
     $('invItems').addEventListener('change', e => {
       const sel = e.target.closest ? e.target.closest('select[data-inv-model]') : null;
@@ -3934,6 +4666,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     state.confirmDel = null;
     state.invItems = loadInvItems();
     state.invLogoImg = null;
+    state.invStampImg = null;
+    state.invSignImg = null;
   }
 
   function bindModelNum(elId, field, keepBlank) {

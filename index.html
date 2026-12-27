@@ -5679,6 +5679,17 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         : 'ایمیل و رمز عبور حسابتان را وارد کنید.') + '</div>'
       + '</div>';
   }
+  function ptWaitingGuideHtml() {
+    const uid = portal.profile && portal.profile.id ? portal.profile.id : '';
+    if (!uid) return '';
+    const sql = "update public.profiles set role='admin', approved=true where id='" + uid + "';";
+    return '<div class="pt-item"><div class="pt-item-meta"><b>راهنمای کوچک مدیر کارگاه:</b> اگر شما مدیر هستید، این UUID حسابتان است:</div>'
+      + '<div class="pt-item-meta" dir="ltr" style="font-size:11.5px;word-break:break-all"><code id="ptMyUuid">' + esc(uid) + '</code></div>'
+      + '<div class="pt-item-meta">این دستور را در SQL Editor پروژه‌ی Supabase اجرا کنید تا حسابتان ادمین و تاییدشده شود:</div>'
+      + '<div class="pt-item-meta" dir="ltr" style="font-size:11.5px;word-break:break-all"><code id="ptAdminSql">' + esc(sql) + '</code></div>'
+      + '<a class="btn ghost" href="https://supabase.com/dashboard/project/ufcyexcuqreeypctmcsm/sql/new" target="_blank" rel="noopener">باز کردن SQL Editor سوپابیس</a>'
+      + '</div>';
+  }
   function portalWaitingHtml() {
     const p = portal.profile || {};
     const flash = portal.msg ? '<div class="pt-flash ' + (portal.msgKind === 'err' ? 'err' : 'ok') + '">' + esc(portal.msg) + '</div>' : '';
@@ -5689,6 +5700,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       + '<div class="hint">بعد از اینکه مدیریت حساب شما را تایید کرد، دکمه‌ی «بررسی وضعیت تایید» را بزنید.</div>'
       + '<button type="button" class="btn primary" data-pt="recheck">بررسی وضعیت تایید</button>'
       + '<button type="button" class="btn ghost" data-pt="logout">خروج از حساب</button>'
+      + ptWaitingGuideHtml()
       + '</div>';
   }
   function ptSectionBadges(role) {

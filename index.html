@@ -5238,7 +5238,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     session: null, profile: null,
     authTab: 'login', authMsg: '', authMsgKind: 'err', authEmail: '', authName: '', authPhone: '',
     section: '', msg: '', msgKind: 'ok', chatWith: null, invoiceOrderId: null, orderProduct: '',
-    editingProduct: null, shType: 'part', busy: false,
+    editingProduct: null, shType: 'part', busy: false, hashBusy: false,
     orderModels: {}, orderOperators: {},
     users: [], products: [], orders: [], jobs: [], shortages: [], tasks: [], shifts: [],
     messages: [], thread: []
@@ -5421,6 +5421,48 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     };
     if (body !== undefined && body !== null) init.body = JSON.stringify(body);
     return fetch(SB_URL + '/rest/v1/' + path, init).then(sbParseResponse);
+  }
+  /* ---- auto-login from an email link hash (#access_token=...&refresh_token=...&expires_in=...) ---- */
+  function sbHashParamsFromLocation() {
+    if (typeof location === 'undefined' || !location || !location.hash) return null;
+    const h = String(location.hash);
+    if (h.indexOf('access_token=') === -1) return null;
+    const out = {};
+    h.replace(/^#/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      const i = kv.indexOf('=');
+      const k = i === -1 ? kv : kv.slice(0, i);
+      const v = i === -1 ? '' : kv.slice(i + 1);
+      try { out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { out[k] = v; }
+    });
+    return out.access_token ? out : null;
+  }
+  function sbClearLocationHash() {
+    try {
+      if (typeof location !== 'undefined' && typeof history !== 'undefined' && history && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch (e) {}
+  }
+  function sbSessionFromUrlHash(p) {
+    const at = String(p.access_token || '');
+    return fetch(SB_URL + '/auth/v1/user', {
+      method: 'GET',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + at }
+    }).then(sbParseResponse).then(function (user) {
+      if (!user || !user.id) throw new Error('توکن ورود از لینک ایمیل معتبر نیست؛ دوباره وارد شو.');
+      sbSaveSession({
+        access_token: at,
+        refresh_token: String(p.refresh_token || ''),
+        expires_at: Math.floor(Date.now() / 1000) + Number(p.expires_in || 3600),
+        user: user
+      });
+      sbClearLocationHash();
+      return portal.session;
+    }, function (err) {
+      if (err && (err.status === 400 || err.status === 401 || err.status === 403)) sbClearLocationHash();
+      throw err;
+    });
   }
   function sbRefreshSession() {
     const s = portal.session;
@@ -5642,7 +5684,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     }
     if (host) {
       let html = '';
-      if (!portal.session) html = portalAuthHtml();
+      if (!portal.session) html = portal.hashBusy ? portalLoadingHtml() : portalAuthHtml();
       else if (!portal.profile) html = portalLoadingHtml();
       else if (!ptApproved()) html = portalWaitingHtml();
       else html = portalAppHtml();
@@ -6690,21 +6732,35 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     document.body.addEventListener('input', ptOnInput);
   }
   function initPortal() {
-    portal.session = sbReadSession();
     const hint = $('portalBrowserHint');
     if (hint && MOEIN_MODE !== 'web') hint.hidden = false;
-    if (portal.session) {
+    const boot = function () {
+      portal.session = sbReadSession();
+      if (portal.session) {
+        renderPortal();
+        ptLoadProfile().then(function () {
+          if (ptApproved()) return ptLoadSection();
+          renderPortal();
+        }, function (err) {
+          if (err && (err.status === 400 || err.status === 401 || err.status === 403)) sbSaveSession(null);
+          renderPortal();
+        });
+        return;
+      }
       renderPortal();
-      ptLoadProfile().then(function () {
-        if (ptApproved()) return ptLoadSection();
-        renderPortal();
-      }, function (err) {
-        if (err && (err.status === 400 || err.status === 401 || err.status === 403)) sbSaveSession(null);
-        renderPortal();
-      });
-      return;
-    }
+    };
+    const hashParams = sbHashParamsFromLocation();
+    if (!hashParams) { boot(); return; }
+    portal.hashBusy = true;
+    portal.session = null;
     renderPortal();
+    sbSessionFromUrlHash(hashParams).then(function () {
+      portal.hashBusy = false;
+      boot();
+    }, function () {
+      portal.hashBusy = false;
+      boot();
+    });
   }
 
   /* ================= go ================= */

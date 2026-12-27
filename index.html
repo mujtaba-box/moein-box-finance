@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
-<title>مالی جعبه‌های لیزری</title>
+<title>تولیدی معین</title>
 <style>
 /* ================= look & feel =================
    تم روشن، تمیز و تلگرامی با شیشه‌ی شفاف:
@@ -175,9 +175,11 @@ summary::-webkit-details-marker{ display:none; }
   color:var(--text);
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
 }
-.shop-kicker{ margin-inline-start:auto; flex:none; font-size:11.5px; font-weight:600; color:var(--quiet); white-space:nowrap; }
-.model-strip{ max-width:560px; margin:6px auto 0; min-width:0; }
-.model-strip .chips{ flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:1px 1px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.model-strip{ max-width:560px; margin:6px auto 0; min-width:0; display:flex; align-items:center; gap:6px; }
+.model-strip .chips{ flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto; gap:6px; padding:1px 1px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.model-del-btn{ width:44px; height:44px; border-radius:999px; background:var(--glass-strong); border-color:var(--fill-border); box-shadow:var(--chip-shadow); }
+.head-confirm{ max-width:560px; margin:6px auto 0; padding:6px 12px; border-radius:14px; background:var(--row-bg); border:1px solid var(--fill-border); }
+.head-confirm .chip{ min-height:40px; }
 .model-strip .chips::-webkit-scrollbar{ display:none; }
 .model-strip .chip{ background:var(--glass-strong); border-color:var(--fill-border); box-shadow:var(--chip-shadow); }
 .model-strip .chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:var(--key-shadow); }
@@ -418,7 +420,6 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 .btn .gico{ width:22px; height:22px; }
 .btn.ghost .gico{ color:var(--icon-ink); }
 .btn.primary .gico{ color:var(--on-key); }
-.btn.ghost.prompt-link{ background:var(--fill); border-color:var(--fill-border); color:var(--icon-ink); box-shadow:none; font-size:15px; }
 
 /* ---- selects & dates ---- */
 .sel{ position:relative; min-width:0; }
@@ -733,11 +734,11 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 
 @media (min-width:780px){
   .wrap{ max-width:920px; }
-  .head-row, .model-strip{ max-width:920px; }
+  .head-row, .model-strip, .head-confirm{ max-width:920px; }
   #pane-calc{
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"hero breakdown" "main parts" "extras parts" "settings settings" "link link";
+    grid-template-areas:"hero breakdown" "main parts" "extras parts" "settings settings";
     gap:14px; align-items:start;
   }
   #pane-calc > .hero{ grid-area:hero; }
@@ -746,7 +747,6 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   #pane-calc > #partsDetails{ grid-area:parts; }
   #pane-calc > #extrasDetails{ grid-area:extras; }
   #pane-calc > #setDetails{ grid-area:settings; }
-  #pane-calc > .prompt-link{ grid-area:link; }
   #pane-ledger, #pane-invoice{ max-width:620px; width:100%; margin-inline:auto; }
 }
 /* ---- online portal (4 roles + 1:1 chat) ---- */
@@ -822,12 +822,6 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       <path d="M12 7.5v7.4M9 12l3 3 3-3"/>
     </g>
   </symbol>
-  <symbol id="gi-spark" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10.5 4.6l1.65 4.25L16.4 10.5l-4.25 1.65L10.5 16.4l-1.65-4.25L4.6 10.5l4.25-1.65L10.5 4.6Z"/>
-      <path d="M17.4 14.2l.65 1.65 1.65.65-1.65.65-.65 1.65-.65-1.65-1.65-.65 1.65-.65.65-1.65Z"/>
-    </g>
-  </symbol>
   <symbol id="gi-chart" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4.5 18.5h15"/>
@@ -878,7 +872,12 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="glyph-trash" viewBox="0 0 24 24">
-    <path d="M5.5 7.5h13M9.5 7.5V5.6c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v1.9M7.2 7.5l.8 10.4c.1.9.8 1.6 1.7 1.6h4.6c.9 0 1.6-.7 1.7-1.6l.8-10.4M10.2 11v5.2M13.8 11v5.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.8 6.9h14.4"/>
+      <path d="M9.5 6.9V5.3a1.6 1.6 0 0 1 1.6-1.6h1.8a1.6 1.6 0 0 1 1.6 1.6v1.6"/>
+      <path d="M6.9 6.9l.86 11.9a1.75 1.75 0 0 0 1.75 1.65h4.98a1.75 1.75 0 0 0 1.75-1.65l.86-11.9"/>
+      <path d="M10.2 10.4v6.3M13.8 10.4v6.3" stroke-width="1.55"/>
+    </g>
   </symbol>
   <symbol id="glyph-pencil" viewBox="0 0 24 24">
     <path d="M5 19l1-4.2L16.6 4.2a1.6 1.6 0 0 1 2.2 0l1 1a1.6 1.6 0 0 1 0 2.2L9.2 18 5 19zM14.8 6l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
@@ -889,10 +888,17 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 <header class="app-head">
   <div class="head-row">
     <h1 class="shop-title" id="shopTitle">تولیدی معین</h1>
-    <span class="shop-kicker">مالی جعبه‌های لیزری</span>
   </div>
   <div class="model-strip" id="modelStrip">
     <div class="chips scroll" id="modelChips" role="group" aria-label="مدل‌های جعبه"></div>
+    <button type="button" class="iconbtn danger model-del-btn" id="modelDelBtn" aria-label="حذف مدل انتخاب‌شده" title="حذف مدل انتخاب‌شده">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+    </button>
+  </div>
+  <div id="modelDelBar" class="confirm-bar head-confirm" hidden>
+    <span id="modelDelText">این مدل حذف شود؟</span>
+    <button type="button" class="chip sm danger" id="modelDelYes">حذف</button>
+    <button type="button" class="chip sm" id="modelDelNo">نه</button>
   </div>
 </header>
 
@@ -972,20 +978,12 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
       </summary>
       <div class="more-body">
-        <div id="modelDelBar" class="confirm-bar" hidden>
-          <span id="modelDelText">این مدل حذف شود؟</span>
-          <button type="button" class="chip danger" id="modelDelYes">حذف</button>
-          <button type="button" class="chip" id="modelDelNo">نه</button>
-        </div>
 
         <div class="name-row">
           <span class="field-label">نام مدل</span>
           <div class="box grow">
             <input id="inName" type="text" maxlength="40" autocomplete="off" placeholder="نام مدل" aria-label="نام مدل">
           </div>
-          <button type="button" class="iconbtn danger" id="modelDelBtn" aria-label="حذف مدل">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>
-          </button>
         </div>
 
         <div class="hint" id="minutesHint" hidden></div>
@@ -1257,8 +1255,6 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         </div>
       </div>
     </details>
-
-    <a class="btn ghost prompt-link" href="prompt:%D8%AE%D9%84%D8%A7%D8%B5%D9%87%E2%80%8C%DB%8C%20%D8%AF%D9%81%D8%AA%D8%B1%20%D8%B1%D8%A7%20%D8%A8%DA%AF%D9%88"><svg class="gico" aria-hidden="true"><use href="#gi-spark"></use></svg>ارسال خلاصه به پیکل</a>
   </section>
 
   <!-- ===== invoice ===== -->
@@ -1836,9 +1832,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       } catch (e) {}
     }
     if (!extras) extras = (b && b.extras) ? b.extras.map(normalizeExtra) : [];
+    const rawName = LS.get('model.' + id + '.name', b ? b.name : 'مدل');
     return {
       id: id,
-      name: LS.get('model.' + id + '.name', b ? b.name : 'مدل'),
+      name: String(rawName == null ? '' : rawName).trim(),
       minutes: LS.get('model.' + id + '.minutes', ''),
       area: LS.get('model.' + id + '.area', ''),
       assembly: LS.get('model.' + id + '.assembly', b ? String(b.assembly) : LS.get('set.assembly', DEF['set.assembly'])),
@@ -2386,9 +2383,32 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     renderExtras();
     renderPlanModels();
     updateCalc();
+    const pd = $('partsDetails');
+    if (pd) pd.open = true;
     const el = $('inName');
     el.focus();
     try { el.select(); } catch (e) {}
+  }
+
+  /* حذف مدل جعبه: اگر بیشتر از یک مدل باشد، مدل داده‌شده پاک می‌شود و
+     انتخاب به مدل بعدی (یا آخرین مدل باقی‌مانده) منتقل و در localStorage ذخیره می‌شود. */
+  function deleteModel(id) {
+    const ids = getModelIds();
+    const idx = ids.indexOf(id);
+    if (idx === -1 || ids.length <= 1) return false;
+    const remaining = ids.filter(x => x !== id);
+    saveModelIds(remaining);
+    LS.keys('model.' + id + '.').forEach(k => LS.del(k));
+    const next = remaining[Math.min(idx, remaining.length - 1)];
+    state.modelId = next;
+    LS.set('calc.model', next);
+    loadModelInputs();
+    renderModelChips(true);
+    renderAreaSection();
+    renderExtras();
+    renderPlanModels();
+    updateCalc();
+    return true;
   }
 
   /* ================= ledger ================= */
@@ -4502,6 +4522,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (pp) pp.hidden = state.tab !== 'portal';
     const strip = $('modelStrip');
     if (strip) strip.hidden = state.tab !== 'calc';
+    const dbar = $('modelDelBar');
+    if (dbar) dbar.hidden = true;
     syncTabPill();
   }
   function setTab(t) {
@@ -4741,36 +4763,31 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
 
     $('modelDelBtn').addEventListener('click', () => {
+      if (getModelIds().length <= 1) { $('modelDelBar').hidden = true; return; }
       const m = getModel(state.modelId);
       $('modelDelText').textContent = 'مدل «' + (m.name || 'بدون نام') + '» حذف شود؟';
       $('modelDelBar').hidden = false;
     });
     $('modelDelNo').addEventListener('click', () => { $('modelDelBar').hidden = true; });
     $('modelDelYes').addEventListener('click', () => {
-      let ids = getModelIds();
-      if (ids.length <= 1) { $('modelDelBar').hidden = true; return; }
       const del = state.modelId;
-      ids = ids.filter(x => x !== del);
-      saveModelIds(ids);
-      ['name', 'minutes', 'area', 'assembly', 'areaMode', 'parts', 'extras', 'headSpacing'].forEach(p => LS.del('model.' + del + '.' + p));
-      state.modelId = ids[0];
-      LS.set('calc.model', ids[0]);
-      loadModelInputs();
-      renderModelChips(true);
-      renderAreaSection();
-      renderExtras();
-      renderPlanModels();
-      updateCalc();
+      $('modelDelBar').hidden = true;
+      if (!deleteModel(del)) return;
     });
 
     $('inName').addEventListener('input', e => {
       const v = e.target.value;
+      const nm = v.trim() ? v : 'بدون نام';
       LS.set('model.' + state.modelId + '.name', v);
       const chip = document.querySelector('#modelChips [data-model="' + state.modelId + '"]');
-      if (chip) chip.textContent = v.trim() ? v : 'بدون نام';
-      $('heroModel').textContent = v.trim() ? v : 'بدون نام';
+      if (chip) chip.textContent = nm;
+      $('heroModel').textContent = nm;
       const pn = document.querySelector('[data-plan-name="' + state.modelId + '"]');
-      if (pn) pn.textContent = v.trim() ? v : 'بدون نام';
+      if (pn) pn.textContent = nm;
+      document.querySelectorAll('select[data-inv-model] option').forEach(op => {
+        if (op.value === state.modelId) op.textContent = nm;
+      });
+      updateCalc();
     });
 
     bindModelNum('inMinutes', 'minutes', true);
@@ -5626,7 +5643,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const grab = (path, key) => sbRest('GET', path).then(function (r) { portal[key] = r || []; });
     if (role === 'admin') {
       jobs.push(grab('profiles?select=*&order=created_at.desc', 'users'));
-      jobs.push(grab('products?select=*&order=sort_order.asc,created_at.asc', 'products'));
+      jobs.push(grab('products?select=*&order=sort_order.asc,id.asc', 'products'));
       jobs.push(grab('customer_orders?select=*&order=created_at.desc', 'orders'));
       jobs.push(grab('operator_tasks?select=*&order=created_at.desc', 'tasks'));
       jobs.push(grab('assembly_jobs?select=*&order=created_at.desc', 'jobs'));
@@ -5634,7 +5651,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       jobs.push(grab('operator_shifts?select=*&order=clock_in.desc&limit=80', 'shifts'));
       jobs.push(grab('messages?select=*&order=created_at.asc', 'messages'));
     } else if (role === 'customer') {
-      if (sec === 'catalog') jobs.push(grab('products?select=*&active=eq.true&order=sort_order.asc,created_at.asc', 'products'));
+      if (sec === 'catalog') jobs.push(grab('products?select=*&active=eq.true&order=sort_order.asc,id.asc', 'products'));
       else if (sec === 'orders') jobs.push(grab('customer_orders?select=*&customer_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'orders'));
       else if (sec === 'chat') jobs.push(ptLoadMyThread());
     } else if (role === 'assembler') {

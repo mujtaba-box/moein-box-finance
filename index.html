@@ -749,80 +749,58 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   #pane-calc > .prompt-link{ grid-area:link; }
   #pane-ledger, #pane-invoice{ max-width:620px; width:100%; margin-inline:auto; }
 }
+/* ---- online portal (4 roles + 1:1 chat) ---- */
+.pt-card{ display:flex; flex-direction:column; gap:10px; }
+.pt-hero{ display:flex; align-items:center; gap:10px; }
+.pt-hero-logo{ width:46px; height:46px; border-radius:14px; flex:none; }
+.pt-title{ font-size:17.5px; font-weight:800; line-height:1.5; }
+.pt-sub{ font-size:13px; color:var(--quiet); line-height:1.7; }
+.pt-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pt-head-main{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.pt-head-main b{ font-size:15.5px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pt-role{ font-size:12px; color:var(--key-text); font-weight:700; }
+.pt-head-actions{ display:flex; gap:6px; flex:none; }
+.pt-sections{ display:flex; gap:6px; }
+.pt-badge{ display:inline-flex; align-items:center; justify-content:center; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:var(--coral); color:#fff; font-size:11px; font-weight:800; margin-inline-start:4px; }
+.pt-flash{ font-size:13px; line-height:1.7; padding:10px 12px; border-radius:14px; background:var(--key-soft); color:var(--key-text); font-weight:600; }
+.pt-flash.err{ background:rgb(192 57 43 / .12); color:var(--red); }
+.pt-flash.ok{ background:rgb(20 122 72 / .12); color:var(--green); }
+.pt-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pt-row .grow{ flex:1 1 auto; min-width:0; }
+.pt-item{ display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:16px; background:var(--row-bg); border:1px solid var(--fill-border); min-width:0; }
+.pt-item + .pt-item{ margin-top:8px; }
+.pt-item-head{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.pt-item-title{ flex:1 1 auto; min-width:0; font-size:14.5px; font-weight:800; line-height:1.6; }
+.pt-item-meta{ font-size:12.5px; color:var(--quiet); line-height:1.8; }
+.pt-item-meta b{ color:var(--text); font-weight:700; }
+.pt-pill{ font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--fill); border:1px solid var(--fill-border); color:var(--key-text); white-space:nowrap; }
+.pt-pill.warn{ color:var(--amber); background:rgb(255 159 10 / .16); border-color:transparent; }
+.pt-pill.good{ color:var(--green); background:rgb(20 122 72 / .12); border-color:transparent; }
+.pt-pill.bad{ color:var(--red); background:rgb(192 57 43 / .12); border-color:transparent; }
+.pt-empty{ font-size:13px; color:var(--quiet); padding:6px 2px; line-height:1.7; }
+.pt-prod-img{ width:100%; max-height:190px; object-fit:cover; border-radius:14px; border:1px solid var(--fill-border); background:var(--fill); }
+.pt-thumb{ width:54px; height:54px; border-radius:12px; object-fit:cover; border:1px solid var(--fill-border); background:var(--fill); flex:none; }
+.pt-thread{ display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding:4px 2px; -webkit-overflow-scrolling:touch; }
+.pt-bubble{ max-width:84%; padding:9px 12px; border-radius:16px; font-size:13.5px; line-height:1.75; white-space:pre-wrap; word-break:break-word; }
+.pt-bubble.me{ align-self:flex-start; background:var(--key-grad); color:var(--on-key); border-bottom-left-radius:6px; }
+.pt-bubble.them{ align-self:flex-end; background:var(--fill); border:1px solid var(--fill-border); border-bottom-right-radius:6px; }
+.pt-bubble-time{ display:block; font-size:10.5px; opacity:.75; margin-top:3px; }
+.pt-chat-input{ display:flex; gap:6px; align-items:stretch; }
+.pt-chat-input .box{ flex:1 1 auto; min-width:0; }
+.pt-chat-input .box input{ flex:1 1 auto; width:100%; }
+.pt-chat-input .btn{ flex:none; padding:0 16px; }
+.pt-gate{ position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding:calc(20px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom)); overflow-y:auto; background:var(--ground-grad); }
+.pt-gate-inner{ width:100%; max-width:440px; margin:auto 0; display:flex; flex-direction:column; gap:12px; }
+.part-nameline{ margin:2px 0 6px; }
+
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; }
 }
-
-/* ===== web app lock screen ===== */
-.lock{
-  position:fixed; inset:0; z-index:1000;
-  display:flex; align-items:center; justify-content:center;
-  background:transparent;
-  padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-  overflow-y:auto;
-}
-.lock-card{
-  width:100%; max-width:360px;
-  background:var(--glass-strong, var(--card, #fff));
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid var(--glass-border, rgb(255 255 255 / .55));
-  border-radius:28px;
-  padding:28px 22px 22px;
-  display:flex; flex-direction:column; gap:14px;
-  box-shadow:var(--card-shadow, 0 12px 40px rgb(0 0 0 / .10)), var(--glass-inner, 0 1px 0 rgb(255 255 255 / .65));
-}
-.lock-logo{ width:68px; height:68px; margin:0 auto 2px; display:block; }
-.lock-title{ font-size:18px; font-weight:800; text-align:center; letter-spacing:-.01em; }
-.lock-sub{ font-size:13.5px; color:var(--quiet); text-align:center; margin-top:-8px; }
-.lock-field{ display:flex; flex-direction:column; gap:6px; }
-.lock-label{ font-size:13px; color:var(--quiet); }
-.lock-input{
-  width:100%; min-height:50px; border-radius:14px; border:1px solid rgb(128 128 128 / .30);
-  background:var(--fill); padding:0 14px; font-size:17px; outline:none;
-}
-.lock-input:focus{ border-color:var(--text); box-shadow:0 0 0 3px rgb(128 128 128 / .20); }
-.lock-err{ font-size:13px; color:var(--red); }
-.lock-remember{
-  display:flex; align-items:center; gap:10px; min-height:44px;
-  font-size:13.5px; color:var(--text); cursor:pointer;
-}
-.lock-remember input{ width:20px; height:20px; margin:0; accent-color:var(--key); }
-.lock-btn{
-  min-height:50px; border-radius:14px; background:var(--key-grad, var(--key)); color:var(--on-key); box-shadow:var(--key-shadow, none);
-  font-size:15px; font-weight:700; transition:transform .12s ease-out, opacity .15s;
-}
-.lock-btn:active{ transform:scale(.98); }
-.lock-btn[disabled]{ opacity:.6; }
-.lock-card.shake{ animation:lock-shake .3s ease-in-out; }
-@keyframes lock-shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 </style>
 </head>
 <body>
-<!-- ===== lock screen ===== -->
-<div id="lockScreen" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-  <form id="lockForm" class="lock-card" autocomplete="off" novalidate>
-    <svg class="lock-logo" viewBox="0 0 180 180" aria-hidden="true">
-      <rect x="0" y="0" width="180" height="180" rx="40" fill="#14181F"/>
-      <polygon points="90,32 142,62 90,92 38,62" fill="#FFD27A"/>
-      <polygon points="38,62 90,92 90,148 38,118" fill="#2B3445"/>
-      <polygon points="90,92 142,62 142,118 90,148" fill="#1F2735"/>
-      <path d="M90 32 L142 62 L142 118 L90 148 L38 118 L38 62 Z M38 62 L90 92 L142 62 M90 92 L90 148" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
-    <h1 class="lock-title" id="lockTitle">تولیدی محصولات فرهنگی معین</h1>
-    <p class="lock-sub">برای ورود، رمز عبور را وارد کنید</p>
-    <label class="lock-field">
-      <span class="lock-label">رمز عبور</span>
-      <input class="lock-input" id="lockPass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
-    </label>
-    <p class="lock-err" id="lockErr" role="alert" hidden>رمز عبور اشتباه است. دوباره امتحان کنید.</p>
-    <label class="lock-remember">
-      <input type="checkbox" id="lockRemember" checked>
-      <span>در این دستگاه ذخیره بماند</span>
-    </label>
-    <button class="lock-btn" id="lockBtn" type="submit">ورود</button>
-  </form>
-</div>
+<!-- ===== Supabase login / signup gate (web build) ===== -->
+<div id="webGate" class="pt-gate"><div id="webGateBody" class="pt-gate-inner"></div></div>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
   <!-- Pickle-style SF-Symbols monoline icons (1.85 stroke, round caps) -->
   <symbol id="gi-settings" viewBox="0 0 24 24">
@@ -1032,6 +1010,12 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
             <div class="box grow"><input id="inArea" inputmode="decimal" autocomplete="off" placeholder="۰" aria-label="متراژ مصرفی به سانتی‌متر مربع"><span class="suffix">سانتی‌متر مربع</span></div>
           </div>
           <div id="areaPartsWrap" hidden>
+            <div class="fgrid two" style="margin-bottom:8px">
+              <label class="mini">
+                <span class="mini-label">فاصله‌ی دو هد (سانتی‌متر)</span>
+                <div class="box"><input id="inHeadSpacing" inputmode="decimal" autocomplete="off" placeholder="۱۰" aria-label="فاصله‌ی دو هد به سانتی‌متر"><span class="suffix">cm</span></div>
+              </label>
+            </div>
             <div id="partsList"></div>
             <button type="button" class="btn ghost add-part" id="addPartBtn">
               <svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>
@@ -1125,6 +1109,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         <label class="field">
           <span class="field-label">دستمزد مونتاژ پیش‌فرض (مدل تازه)</span>
           <div class="box"><input data-bind="set.assembly" inputmode="decimal" autocomplete="off"><span class="suffix">تومان</span></div>
+        </label>
+        <label class="field">
+          <span class="field-label">فاصله‌ی پیش‌فرض دو هد <small>(مدل‌های بدون مقدار)</small></span>
+          <div class="box"><input data-bind="set.headSpacing" inputmode="decimal" autocomplete="off"><span class="suffix">سانتی‌متر</span></div>
         </label>
 
         <h2 class="sub-title">قیمت جنس‌ها</h2>
@@ -1486,6 +1474,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       <div class="inv-preview" id="invPreview"></div>
     </section>
   </section>
+  <!-- ===== online portal (4 roles + 1:1 chat) ===== -->
+  <section id="pane-portal" class="pane" role="tabpanel" aria-labelledby="tab-portal" hidden>
+    <div id="portalBody"></div>
+  </section>
 </main>
 
 <!-- ===== invoice PNG save helper ===== -->
@@ -1511,212 +1503,21 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   <button type="button" class="tab" role="tab" id="tab-invoice" data-tab="invoice" aria-label="فاکتور" aria-selected="false" aria-controls="pane-invoice">
   <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M5.62 1.00 L16.21 1.00 L20.54 4.26 L20.54 19.91 L18.35 19.91 L18.35 23.00 L3.46 23.00 L3.46 4.06 L5.62 4.06 L5.62 1.00 M4.42 5.01 L13.36 5.01 L13.36 8.03 L17.39 8.03 L17.39 22.04 L4.42 22.04 L4.42 5.01 M6.58 1.95 L15.62 1.95 L15.62 4.95 L19.58 4.95 L19.58 19.00 L18.35 19.00 L18.35 7.27 L14.05 4.06 L6.58 4.06 L6.58 1.95 M6.07 8.82 L10.74 8.82 A0.16 0.16 0 0 1 10.90 8.97 L10.90 9.61 A0.16 0.16 0 0 1 10.74 9.77 L6.07 9.77 A0.16 0.16 0 0 1 5.92 9.61 L5.92 8.97 A0.16 0.16 0 0 1 6.07 8.82 M6.07 10.80 L15.70 10.80 A0.16 0.16 0 0 1 15.86 10.96 L15.86 11.60 A0.16 0.16 0 0 1 15.70 11.76 L6.07 11.76 A0.16 0.16 0 0 1 5.92 11.60 L5.92 10.96 A0.16 0.16 0 0 1 6.07 10.80 M6.07 12.79 L15.70 12.79 A0.16 0.16 0 0 1 15.86 12.95 L15.86 13.59 A0.16 0.16 0 0 1 15.70 13.75 L6.07 13.75 A0.16 0.16 0 0 1 5.92 13.59 L5.92 12.95 A0.16 0.16 0 0 1 6.07 12.79 M6.07 14.78 L15.70 14.78 A0.16 0.16 0 0 1 15.86 14.94 L15.86 15.58 A0.16 0.16 0 0 1 15.70 15.74 L6.07 15.74 A0.16 0.16 0 0 1 5.92 15.58 L5.92 14.94 A0.16 0.16 0 0 1 6.07 14.78 M6.07 16.77 L15.70 16.77 A0.16 0.16 0 0 1 15.86 16.93 L15.86 17.57 A0.16 0.16 0 0 1 15.70 17.72 L6.07 17.72 A0.16 0.16 0 0 1 5.92 17.57 L5.92 16.93 A0.16 0.16 0 0 1 6.07 16.77"/></svg>
   </button>
+  <button type="button" class="tab" role="tab" id="tab-portal" data-tab="portal" aria-label="پورتال آنلاین" aria-selected="false" aria-controls="pane-portal">
+  <svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M12 2.2 A9.8 9.8 0 1 0 12 21.8 A9.8 9.8 0 1 0 12 2.2 Z M12 4.2 A7.8 7.8 0 1 1 12 19.8 A7.8 7.8 0 1 1 12 4.2 Z"/><path fill-rule="evenodd" d="M12 2.2 A4.4 9.8 0 1 0 12 21.8 A4.4 9.8 0 1 0 12 2.2 Z M12 4.2 A2.4 7.8 0 1 1 12 19.8 A2.4 7.8 0 1 1 12 4.2 Z"/><path d="M2.8 11h18.4v2H2.8z"/></svg>
+  </button>
 </nav>
 </div>
 
 <script>
-/* ===== Moein Box web app: password lock + first-run defaults ===== */
+/* ===== Moein Box web app: first-run defaults (written only when a key is absent) ===== */
 (function () {
   'use strict';
-
-  var AUTH_HASH = 'd7b85378a02b6eaab2fb656f139011ef3727212a40684fb540d046bb2c287040';
-  var AUTH_KEY = 'auth.unlocked';
-
-  /* ---------- first-run defaults (written only when a key is absent) ---------- */
   var DEFAULTS = {"set.laserRate":"3000","set.assembly":"2500","set.profit":"0","fixed.rent":"15000000","fixed.electricity":"5000000","fixed.operator":"130000","fixed.operatorMode":"hourly4","fixed.basis":"hours","fixed.hoursPerMonth":"600","mat.mdf3.w":"121","mat.mdf3.h":"91","mat.mdf3.price":"1400000","mat.mdf3.unit":"sheet","mat.multi.h":"60","mat.multi.price":"600000","mat.custom":"[\"cmy4wi428\"]","mat.cmy4wi428.name":"mdf سه میل یک رو","mat.cmy4wi428.w":"120","mat.cmy4wi428.h":"90","mat.cmy4wi428.price":"1150000","mat.cmy4wi428.unit":"sheet","model.spring.parts":"[{\"count\":98,\"mat\":\"mdf3\",\"sheetMin\":65},{\"count\":420,\"mat\":\"mdf3\",\"sheetMin\":160},{\"count\":1400,\"mat\":\"mdf3\",\"sheetMin\":40},{\"count\":229,\"mat\":\"multi\",\"sheetMin\":180},{\"count\":2000,\"mat\":\"multi\",\"sheetMin\":180}]","model.spring.extras":"[{\"name\":\"چسب ۱۲۳\",\"price\":200000,\"pack\":1,\"perBox\":500},{\"name\":\"سلفون ۲۰×۳۰\",\"price\":650000,\"pack\":300,\"perBox\":12}]","model.spring.areaMode":"parts","model.springpack.areaMode":"parts","model.springpack.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.springpack.assembly":"5000","model.crescent.areaMode":"parts","model.crescent.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.crescent.assembly":"9000","model.agate.areaMode":"parts","model.agate.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.agate.assembly":"5000","model.turquoise.areaMode":"parts","model.turquoise.parts":"[{\"count\":null,\"mat\":\"mdf3\",\"sheetMin\":null}]","model.turquoise.assembly":"2500","plan.qty.spring":"10000","inv.shopName":"تولیدی محصولات فرهنگی معین","inv.shopPhone":"09127502680"};
-
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(store, k, v) { try { store.setItem(k, v); return true; } catch (e) { return false; } }
-  function safeDel(store, k) { try { store.removeItem(k); } catch (e) {} }
-
-  function seedDefaults() {
-    for (var k in DEFAULTS) {
-      if (Object.prototype.hasOwnProperty.call(DEFAULTS, k) && lsGet(k) === null) {
-        safeSet(localStorage, k, DEFAULTS[k]);
-      }
-    }
-  }
-  seedDefaults();
-
-  /* ---------- SHA-256 (crypto.subtle with pure-JS fallback) ---------- */
-  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-  function sha256Fallback(bytes) {
-    var K = [
-      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-    ];
-    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    var len = bytes.length;
-    var total = ((len + 9 + 63) >> 6) << 6;
-    var m = new Uint8Array(total);
-    m.set(bytes);
-    m[len] = 0x80;
-    var bitsHi = Math.floor((len * 8) / 4294967296);
-    var bitsLo = (len * 8) >>> 0;
-    m[total - 8] = (bitsHi >>> 24) & 255;
-    m[total - 7] = (bitsHi >>> 16) & 255;
-    m[total - 6] = (bitsHi >>> 8) & 255;
-    m[total - 5] = bitsHi & 255;
-    m[total - 4] = (bitsLo >>> 24) & 255;
-    m[total - 3] = (bitsLo >>> 16) & 255;
-    m[total - 2] = (bitsLo >>> 8) & 255;
-    m[total - 1] = bitsLo & 255;
-    var w = new Int32Array(64);
-    for (var off = 0; off < total; off += 64) {
-      for (var i = 0; i < 16; i++) {
-        w[i] = (m[off + i * 4] << 24) | (m[off + i * 4 + 1] << 16) | (m[off + i * 4 + 2] << 8) | m[off + i * 4 + 3];
-      }
-      for (var j = 16; j < 64; j++) {
-        var x15 = w[j - 15], x2 = w[j - 2];
-        var s0 = rotr(x15, 7) ^ rotr(x15, 18) ^ (x15 >>> 3);
-        var s1 = rotr(x2, 17) ^ rotr(x2, 19) ^ (x2 >>> 10);
-        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
-      }
-      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-      for (var t = 0; t < 64; t++) {
-        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-        var ch = (e & f) ^ (~e & g);
-        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
-        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-        var maj = (a & b) ^ (a & c) ^ (b & c);
-        var t2 = (S0 + maj) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0;
-        d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-    }
-    var out = new Uint8Array(32);
-    for (var q = 0; q < 8; q++) {
-      out[q * 4] = (H[q] >>> 24) & 255;
-      out[q * 4 + 1] = (H[q] >>> 16) & 255;
-      out[q * 4 + 2] = (H[q] >>> 8) & 255;
-      out[q * 4 + 3] = H[q] & 255;
-    }
-    return out;
-  }
-
-  function utf8Bytes(str) {
-    if (typeof TextEncoder !== 'undefined') {
-      try { return new TextEncoder().encode(str); } catch (e) {}
-    }
-    var out = [];
-    for (var i = 0; i < str.length; i++) {
-      var c = str.charCodeAt(i);
-      if (c < 0x80) out.push(c);
-      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
-      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
-        var c2 = str.charCodeAt(++i);
-        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
-        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
-      } else {
-        out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      }
-    }
-    return new Uint8Array(out);
-  }
-
-  function toHex(bytes) {
-    var s = '';
-    for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
-    return s;
-  }
-
-  function sha256Hex(str) {
-    var bytes = utf8Bytes(str);
-    var subtle = (typeof crypto !== 'undefined' && crypto && crypto.subtle && crypto.subtle.digest) ? crypto.subtle : null;
-    if (subtle) {
-      try {
-        return Promise.resolve(subtle.digest('SHA-256', bytes)).then(function (buf) {
-          return toHex(new Uint8Array(buf));
-        }, function () {
-          return toHex(sha256Fallback(bytes));
-        });
-      } catch (e) {}
-    }
-    return Promise.resolve(toHex(sha256Fallback(bytes)));
-  }
-
-  /* ---------- gate ---------- */
-  var lockScreen = document.getElementById('lockScreen');
-  var appRoot = document.getElementById('appRoot');
-  var card = document.getElementById('lockForm');
-  var passEl = document.getElementById('lockPass');
-  var rememberEl = document.getElementById('lockRemember');
-  var errEl = document.getElementById('lockErr');
-  var btnEl = document.getElementById('lockBtn');
-  var busy = false;
-
-  function unlock() {
-    if (lockScreen) lockScreen.hidden = true;
-    if (appRoot) appRoot.style.display = '';
-  }
-
-  function isUnlocked() {
-    if (lsGet(AUTH_KEY) === AUTH_HASH) return true;
-    if (ssGet(AUTH_KEY) === AUTH_HASH) return true;
-    return false;
-  }
-
-  function showError(msg) {
-    if (!errEl) return;
-    errEl.textContent = msg;
-    errEl.hidden = false;
-  }
-  function clearError() { if (errEl) errEl.hidden = true; }
-
-  if (isUnlocked()) {
-    unlock();
-  } else {
-    if (lockScreen) lockScreen.hidden = false;
-    if (appRoot) appRoot.style.display = 'none';
-    if (passEl) {
-      try { passEl.focus(); } catch (e) {}
-      passEl.addEventListener('input', clearError);
-    }
-    if (card) card.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (busy) return;
-      var value = passEl ? passEl.value : '';
-      if (!value) {
-        showError('رمز عبور را وارد کنید.');
-        if (passEl) passEl.focus();
-        return;
-      }
-      busy = true;
-      if (btnEl) btnEl.disabled = true;
-      sha256Hex(value).then(function (h) {
-        busy = false;
-        if (btnEl) btnEl.disabled = false;
-        if (h === AUTH_HASH) {
-          var remember = !!(rememberEl && rememberEl.checked);
-          if (remember) {
-            if (safeSet(localStorage, AUTH_KEY, h)) safeDel(sessionStorage, AUTH_KEY);
-            else safeSet(sessionStorage, AUTH_KEY, h);
-          } else {
-            safeSet(sessionStorage, AUTH_KEY, h);
-            safeDel(localStorage, AUTH_KEY);
-          }
-          unlock();
-        } else {
-          showError('رمز عبور اشتباه است. دوباره امتحان کنید.');
-          if (passEl) { passEl.value = ''; passEl.focus(); }
-          if (card) {
-            card.classList.remove('shake');
-            void card.offsetWidth;
-            card.classList.add('shake');
-          }
-        }
-      });
-    });
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  for (var k in DEFAULTS) {
+    if (Object.prototype.hasOwnProperty.call(DEFAULTS, k) && lsGet(k) === null) safeSet(k, DEFAULTS[k]);
   }
 })();
 </script>
@@ -1875,10 +1676,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 
   /* ================= data defaults ================= */
   const MAT_DEFAULTS = [
-    { id: 'mdf3', name: 'MDF ۳ میل دو رو', unit: 'sheet', price: 1150000, w: 120, h: 90 },
-    { id: 'multi', name: 'مولتی استایل', unit: 'sheet', price: 1450000, w: 120, h: 90 },
-    { id: 'leather', name: 'چرم', unit: 'sheet', price: 600000, w: 60, h: 90 },
-    { id: 'fabric', name: 'پارچه', unit: 'sheet', price: 250000, w: 100, h: 150 }
+    { id: 'mdf3', name: 'MDF ۳ میل دو رو', unit: 'sheet', price: 1150000, w: 120, h: 90, laserSpeed: 300, laserPower: 60 },
+    { id: 'multi', name: 'مولتی استایل', unit: 'sheet', price: 1450000, w: 120, h: 90, laserSpeed: 220, laserPower: 55 },
+    { id: 'leather', name: 'چرم', unit: 'sheet', price: 600000, w: 60, h: 90, laserSpeed: 150, laserPower: 40 },
+    { id: 'fabric', name: 'پارچه', unit: 'sheet', price: 250000, w: 100, h: 150, laserSpeed: 400, laserPower: 30 }
   ];
   const MODEL_DEFAULTS = [
     { id: 'spring', name: 'جعبه فنری', assembly: 2500,
@@ -1899,7 +1700,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     { id: 'turquoise', name: 'جعبه فیروزه', assembly: 2500 }
   ];
   const DEFAULT_MODEL_IDS = MODEL_DEFAULTS.map(m => m.id);
-  const DEF = { 'set.laserRate': '3000', 'set.assembly': '2500' };
+  const DEF = { 'set.laserRate': '3000', 'set.assembly': '2500', 'set.headSpacing': '10' };
   const FIXED_DEF = {
     'fixed.rent': '15000000',
     'fixed.electricity': '5000000',
@@ -1940,6 +1741,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       price: parseNum(LS.get('mat.' + id + '.price', b ? String(b.price) : '0')),
       w: parseNum(LS.get('mat.' + id + '.w', b ? String(b.w) : '120')),
       h: parseNum(LS.get('mat.' + id + '.h', b ? String(b.h) : '90')),
+      laserSpeed: parseNum(LS.get('mat.' + id + '.laserSpeed', b && b.laserSpeed > 0 ? String(b.laserSpeed) : '300')),
+      laserPower: parseNum(LS.get('mat.' + id + '.laserPower', b && b.laserPower > 0 ? String(b.laserPower) : '60')),
       builtin: !!b
     };
   }
@@ -1964,6 +1767,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     LS.set('mat.' + id + '.price', '0');
     LS.set('mat.' + id + '.w', '120');
     LS.set('mat.' + id + '.h', '90');
+    LS.set('mat.' + id + '.laserSpeed', '300');
+    LS.set('mat.' + id + '.laserPower', '60');
     return id;
   }
 
@@ -1996,10 +1801,19 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (x && typeof x === 'object') {
       const c = parseNum(x.count);
       const sm = parseNum(x.sheetMin);
-      return { count: c > 0 ? c : null, mat: (typeof x.mat === 'string' && x.mat) ? x.mat : null, sheetMin: sm > 0 ? sm : null };
+      const sp = parseNum(x.speed);
+      const pw = parseNum(x.power);
+      return {
+        name: typeof x.name === 'string' ? x.name : '',
+        count: c > 0 ? c : null,
+        mat: (typeof x.mat === 'string' && x.mat) ? x.mat : null,
+        sheetMin: sm > 0 ? sm : null,
+        speed: sp > 0 ? sp : null,
+        power: pw > 0 ? pw : null
+      };
     }
     const c = parseNum(x);
-    return { count: c > 0 ? c : null, mat: null, sheetMin: null };
+    return { name: '', count: c > 0 ? c : null, mat: null, sheetMin: null, speed: null, power: null };
   }
   function getModel(id) {
     const b = MODEL_DEFAULTS.find(m => m.id === id);
@@ -2027,6 +1841,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       minutes: LS.get('model.' + id + '.minutes', ''),
       area: LS.get('model.' + id + '.area', ''),
       assembly: LS.get('model.' + id + '.assembly', b ? String(b.assembly) : LS.get('set.assembly', DEF['set.assembly'])),
+      headSpacing: LS.get('model.' + id + '.headSpacing', ''),
       areaMode: LS.get('model.' + id + '.areaMode', 'cm2') === 'parts' ? 'parts' : 'cm2',
       parts: parts,
       extras: extras
@@ -2078,9 +1893,12 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   }
   function saveParts(parts) {
     const out = parts.map(p => ({
+      name: (p && typeof p.name === 'string') ? p.name : '',
       count: (p && p.count > 0) ? p.count : null,
       mat: partMatId(p || {}),
-      sheetMin: (p && p.sheetMin > 0) ? p.sheetMin : null
+      sheetMin: (p && p.sheetMin > 0) ? p.sheetMin : null,
+      speed: (p && p.speed > 0) ? p.speed : null,
+      power: (p && p.power > 0) ? p.power : null
     }));
     LS.set('model.' + state.modelId + '.parts', JSON.stringify(out));
   }
@@ -2158,6 +1976,11 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('inMinutes').value = m.minutes === '' ? '' : fmtNum(parseNum(m.minutes));
     $('inArea').value = m.area === '' ? '' : fmtNum(parseNum(m.area));
     $('inAssembly').value = fmtNum(parseNum(m.assembly));
+    const hs = $('inHeadSpacing');
+    if (hs) {
+      hs.value = m.headSpacing === '' ? '' : fmtNum(parseNum(m.headSpacing));
+      hs.placeholder = fmtNum(getDefaultHeadSpacing());
+    }
     $('modelDelBtn').hidden = getModelIds().length <= 1;
     $('modelDelBar').hidden = true;
   }
@@ -2210,19 +2033,26 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 
   function renderParts() {
     const m = getModel(state.modelId);
-    const parts = m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }];
+    const parts = m.parts.length ? m.parts : [blankPart()];
     let html = '';
     parts.forEach((p, i) => {
       const mid = partMatId(p);
+      const mat = getMat(mid);
+      const label = partLabel(p, i);
       html += '<div class="part-row">'
         + '<div class="part-top">'
-        + '<span class="part-name">قطعه‌ی ' + toFa(i + 1) + '</span>'
-        + '<button type="button" class="iconbtn" data-remove-part="' + i + '" aria-label="حذف قطعه‌ی ' + toFa(i + 1) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>'
+        + '<span class="part-name">' + esc(label) + '</span>'
+        + '<button type="button" class="iconbtn" data-remove-part="' + i + '" aria-label="حذف ' + esc(label) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>'
         + '</div>'
+        + '<label class="mini part-nameline"><span class="mini-label">نام قطعه</span><div class="box"><input data-part-name="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="مثلاً کفی، فنر، چوبک، مولتی" value="' + esc(p && p.name ? p.name : '') + '" aria-label="نام قطعه‌ی ' + toFa(i + 1) + '"></div></label>'
         + '<div class="fgrid three">'
         + '<label class="mini"><span class="mini-label">تعداد در صفحه</span><div class="box"><input data-part="' + i + '" inputmode="numeric" autocomplete="off" placeholder="۰" value="' + (p && p.count ? fmtNum(p.count) : '') + '" aria-label="تعداد قطعه‌ی ' + toFa(i + 1) + ' در هر صفحه"></div></label>'
         + '<label class="mini"><span class="mini-label">جنس</span><div class="sel part-mat"><select data-part-mat="' + i + '" aria-label="جنس قطعه‌ی ' + toFa(i + 1) + '">' + partMatOptions(mid) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></label>'
         + '<label class="mini"><span class="mini-label">دقیقه‌ی صفحه (دوهد)</span><div class="box"><input data-part-min="' + i + '" inputmode="decimal" autocomplete="off" placeholder="۰" value="' + (p && p.sheetMin ? fmtNum(p.sheetMin) : '') + '" aria-label="دقیقه‌ی برش کل صفحه (دوهد) قطعه‌ی ' + toFa(i + 1) + '"></div></label>'
+        + '</div>'
+        + '<div class="fgrid two">'
+        + '<label class="mini"><span class="mini-label">سرعت لیزر <small>پیش‌فرض ' + fmtNum(mat.laserSpeed) + '</small></span><div class="box"><input data-part-speed="' + i + '" inputmode="decimal" autocomplete="off" placeholder="' + fmtNum(mat.laserSpeed) + '" value="' + (p && p.speed ? fmtNum(p.speed) : '') + '" aria-label="سرعت لیزر قطعه‌ی ' + toFa(i + 1) + '"><span class="suffix">mm/s</span></div></label>'
+        + '<label class="mini"><span class="mini-label">قدرت لیزر <small>پیش‌فرض ' + fmtNum(mat.laserPower) + '</small></span><div class="box"><input data-part-power="' + i + '" inputmode="decimal" autocomplete="off" placeholder="' + fmtNum(mat.laserPower) + '" value="' + (p && p.power ? fmtNum(p.power) : '') + '" aria-label="قدرت لیزر قطعه‌ی ' + toFa(i + 1) + '"><span class="suffix">٪</span></div></label>'
         + '</div>'
         + '<div class="part-share" data-part-share="' + i + '"></div>'
         + '</div>';
@@ -2274,7 +2104,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       totalArea += pa;
       totalCost += pc;
       totalLaserMin += pm;
-      let line = 'قطعه‌ی ' + toFa(i + 1) + ' (' + (mat.name || 'جنس') + '): ' + fmtT(pc) + ' تومان';
+      let line = partLabel(p, i) + ' (' + (mat.name || 'جنس') + '): ' + fmtT(pc) + ' تومان';
       if (mat.unit === 'cm2') line += ' برای ' + fmtNum(Math.round(pa * 10) / 10) + ' سانتی‌متر مربع';
       if (pm > 0) line += ' + ' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه لیزر (' + fmtT(pm * getLaserRate()) + ' تومان)';
       lines.push(line);
@@ -2365,6 +2195,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
             + '</div></div>'
           : '')
         + '<div class="hint percm2" data-mat="' + esc(id) + '">' + esc(matHintText(m)) + '</div>'
+        + '<div class="fgrid two">'
+        + '<label class="mini"><span class="mini-label">سرعت لیزر</span><div class="box"><input data-mat="' + esc(id) + '" data-prop="laserSpeed" inputmode="decimal" autocomplete="off" value="' + fmtNum(m.laserSpeed) + '" aria-label="سرعت لیزر ' + esc(m.name) + '"><span class="suffix">mm/s</span></div></label>'
+        + '<label class="mini"><span class="mini-label">قدرت لیزر</span><div class="box"><input data-mat="' + esc(id) + '" data-prop="laserPower" inputmode="decimal" autocomplete="off" value="' + fmtNum(m.laserPower) + '" aria-label="قدرت لیزر ' + esc(m.name) + '"><span class="suffix">٪</span></div></label>'
+        + '</div>'
         + '</div>';
     });
     $('matList').innerHTML = html;
@@ -2436,7 +2270,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       const terms = [];
       m.parts.forEach((p, i) => {
         const pm = partLaserMin(p);
-        if (pm > 0) terms.push('قطعه‌ی ' + toFa(i + 1) + ': (' + fmtNum(p.sheetMin) + ' × ۲) ÷ ' + fmtNum(p.count) + ' = ' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه');
+        if (pm > 0) terms.push(partLabel(p, i) + ': (' + fmtNum(p.sheetMin) + ' × ۲) ÷ ' + fmtNum(p.count) + ' = ' + fmtNum(Math.round(pm * 100) / 100) + ' دقیقه');
       });
       minHint.hidden = false;
       minHint.textContent = 'دقیقه‌ی لیزر خودکار از روی «دقیقه‌ی صفحه (دوهد)» قطعات حساب شد — ' + terms.join(' · ');
@@ -3535,10 +3369,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       + '<text x="60" y="101" text-anchor="middle" font-size="8.5" font-weight="600" fill="#16181D">' + esc(sub) + '</text>'
       + '</svg>';
   }
-  function renderInvoicePreview() {
-    const el = $('invPreview');
-    if (!el) return;
-    const d = getInvoiceData();
+  function invoicePreviewHtml(d) {
     let rowsHtml = '';
     if (!d.rows.length) {
       rowsHtml = '<tr class="pv-empty-row"><td colspan="5">هنوز ردیفی اضافه نشده؛ از بالا مدل را انتخاب کن یا «افزودن ردیف» را بزن.</td></tr>';
@@ -3614,8 +3445,14 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       + '<div class="pv-foot-col"><div class="pv-foot-label">امضای فروشنده</div><div class="pv-foot-marks">' + marks.join('') + '</div></div>'
       + '<div class="pv-foot-col"><div class="pv-foot-thanks">' + esc(d.footerText || '') + '</div></div>'
       + '</div>';
-    el.innerHTML = html;
-    return un;
+    return html;
+  }
+  function renderInvoicePreview() {
+    const el = $('invPreview');
+    if (!el) return { count: 0, sum: 0 };
+    const d = getInvoiceData();
+    el.innerHTML = invoicePreviewHtml(d);
+    return d.unsettled || { count: 0, sum: 0 };
   }
 
   /* ---- invoice canvas PNG ---- */
@@ -3991,8 +3828,17 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     ctx.restore();
   }
   const INV_SCALE = 2;
-  function drawInvoiceCanvas() {
-    const d = getInvoiceData();
+  function invImgFromSrc(src) {
+    if (!src) return null;
+    try {
+      const img = new Image();
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) return img;
+    } catch (e) {}
+    return null;
+  }
+  function drawInvoiceCanvas(override) {
+    const d = override || getInvoiceData();
     const W = 1000, M = 40, cw = W - 2 * M;
     const xRight = W - M, xLeft = M;
     const INK = '#14181F', INK2 = '#3A3F47', MUTED = '#5B6169';
@@ -4000,9 +3846,9 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     const scratch = document.createElement('canvas').getContext('2d');
     const font = (ctx, w, s) => { ctx.font = w + ' ' + s + 'px ' + INV_C_FONT; };
 
-    const logoImg = currentInvLogoImg();
-    const stampImg = currentInvImage('stamp');
-    const signImg = currentInvImage('sign');
+    const logoImg = override ? invImgFromSrc(d.logo) : currentInvLogoImg();
+    const stampImg = override ? invImgFromSrc(d.stamp) : currentInvImage('stamp');
+    const signImg = override ? invImgFromSrc(d.sign) : currentInvImage('sign');
     const qrM = invoiceQrMatrix(d);
 
     /* ---------- heights / layout ---------- */
@@ -4264,8 +4110,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 
     return canvas;
   }
-  function invFileName() {
-    const d = getInvoiceData();
+  function invFileName(override) {
+    const d = override || getInvoiceData();
     let core = fromFa(String(d.number || '')).replace(/[^0-9A-Za-z_-]+/g, '-').replace(/^-+|-+$/g, '');
     if (!core) core = fromFa(d.date).replace(/[^0-9A-Za-z_-]+/g, '-');
     return 'moein-invoice-' + (core || 'invoice') + '.png';
@@ -4316,16 +4162,16 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (modal) modal.hidden = true;
     if (img) { try { img.removeAttribute('src'); } catch (e) {} }
   }
-  function downloadInvoicePng() {
-    const msg = $('invExportMsg');
+  function downloadInvoicePng(override, msgEl) {
+    const msg = msgEl || $('invExportMsg');
     let dataUrl, fileName;
     try {
-      const canvas = drawInvoiceCanvas();
+      const canvas = drawInvoiceCanvas(override);
       if (!canvas || typeof canvas.toDataURL !== 'function') throw new Error('canvas');
       dataUrl = canvas.toDataURL('image/png');
       if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0) throw new Error('png');
-      fileName = invFileName();
-      try { saveInvoiceLog(getInvoiceData()); } catch (e) {}
+      fileName = invFileName(override);
+      if (!override) { try { saveInvoiceLog(getInvoiceData()); } catch (e) {} }
     } catch (err) {
       if (msg) msg.textContent = 'ساخت تصویر فاکتور ممکن نشد. یک بار صفحه را ببند و باز کن، یا دوباره امتحان کن.';
       try { console.error('invoice png error', err); } catch (e) {}
@@ -4615,7 +4461,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       if (last) last.focus();
     });
 
-    $('invPngBtn').addEventListener('click', downloadInvoicePng);
+    $('invPngBtn').addEventListener('click', function () { downloadInvoicePng(); });
     (function () {
       const modal = $('invImgModal');
       const closeBtn = $('invImgModalClose');
@@ -4651,15 +4497,18 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('pane-calc').hidden = state.tab !== 'calc';
     $('pane-ledger').hidden = state.tab !== 'ledger';
     $('pane-invoice').hidden = state.tab !== 'invoice';
+    const pp = $('pane-portal');
+    if (pp) pp.hidden = state.tab !== 'portal';
     const strip = $('modelStrip');
     if (strip) strip.hidden = state.tab !== 'calc';
     syncTabPill();
   }
   function setTab(t) {
-    state.tab = (t === 'ledger' || t === 'invoice') ? t : 'calc';
+    state.tab = (t === 'ledger' || t === 'invoice' || t === 'portal') ? t : 'calc';
     SS.set('ui.tab', state.tab);
     applyTab();
     if (state.tab === 'invoice') refreshInvoiceTab();
+    if (state.tab === 'portal') renderPortal();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -4674,7 +4523,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     if (mids.indexOf(mat) === -1) mat = 'mdf3';
     state.matId = mat;
     const savedTab = SS.get('ui.tab', 'calc');
-    state.tab = (savedTab === 'ledger' || savedTab === 'invoice') ? savedTab : 'calc';
+    state.tab = (savedTab === 'ledger' || savedTab === 'invoice' || savedTab === 'portal') ? savedTab : 'calc';
     state.filter = 'all';
     state.formType = 'sale';
     state.editId = null;
@@ -4902,7 +4751,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       const del = state.modelId;
       ids = ids.filter(x => x !== del);
       saveModelIds(ids);
-      ['name', 'minutes', 'area', 'assembly', 'areaMode', 'parts', 'extras'].forEach(p => LS.del('model.' + del + '.' + p));
+      ['name', 'minutes', 'area', 'assembly', 'areaMode', 'parts', 'extras', 'headSpacing'].forEach(p => LS.del('model.' + del + '.' + p));
       state.modelId = ids[0];
       LS.set('calc.model', ids[0]);
       loadModelInputs();
@@ -4926,6 +4775,20 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     bindModelNum('inMinutes', 'minutes', true);
     bindModelNum('inArea', 'area', true);
     bindModelNum('inAssembly', 'assembly', false);
+
+    (function () {
+      const el = $('inHeadSpacing');
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const v = el.value.trim();
+        LS.set('model.' + state.modelId + '.headSpacing', v === '' ? '' : String(parseNum(el.value)));
+        updateCalc();
+      });
+      el.addEventListener('blur', () => {
+        const mm = getModel(state.modelId);
+        el.value = mm.headSpacing === '' ? '' : fmtNum(parseNum(mm.headSpacing));
+      });
+    })();
 
     /* ---- calculator: fixed workshop costs ---- */
     document.querySelectorAll('input[data-bind-fixed]').forEach(inp => {
@@ -5009,19 +4872,40 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
 
     $('partsList').addEventListener('input', e => {
-      const inp = e.target.closest('input[data-part], input[data-part-min]');
+      const inp = e.target.closest('input[data-part], input[data-part-min], input[data-part-name], input[data-part-speed], input[data-part-power]');
       if (!inp) return;
-      const isMin = inp.dataset.partMin !== undefined;
-      const idx = +(isMin ? inp.dataset.partMin : inp.dataset.part);
       const m = getModel(state.modelId);
-      const parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
-      while (parts.length <= idx) parts.push({ count: null, mat: null, sheetMin: null });
-      const cur = parts[idx] || { count: null, mat: null, sheetMin: null };
-      const n = parseNum(inp.value);
-      parts[idx] = isMin
-        ? { count: cur.count, mat: partMatId(cur), sheetMin: n > 0 ? n : null }
-        : { count: n > 0 ? n : null, mat: partMatId(cur), sheetMin: cur.sheetMin > 0 ? cur.sheetMin : null };
+      const parts = (m.parts.length ? m.parts : [blankPart()]).slice();
+      let idx, patch;
+      if (inp.dataset.partName !== undefined) {
+        idx = +inp.dataset.partName;
+        patch = { name: inp.value };
+      } else if (inp.dataset.partSpeed !== undefined) {
+        idx = +inp.dataset.partSpeed;
+        const n = parseNum(inp.value);
+        patch = { speed: n > 0 ? n : null };
+      } else if (inp.dataset.partPower !== undefined) {
+        idx = +inp.dataset.partPower;
+        const n = parseNum(inp.value);
+        patch = { power: n > 0 ? n : null };
+      } else if (inp.dataset.partMin !== undefined) {
+        idx = +inp.dataset.partMin;
+        const n = parseNum(inp.value);
+        patch = { sheetMin: n > 0 ? n : null };
+      } else {
+        idx = +inp.dataset.part;
+        const n = parseNum(inp.value);
+        patch = { count: n > 0 ? n : null };
+      }
+      while (parts.length <= idx) parts.push(blankPart());
+      const cur = parts[idx] || blankPart();
+      parts[idx] = patchPart(cur, patch);
       saveParts(parts);
+      if (inp.dataset.partName !== undefined) {
+        const row = inp.closest ? inp.closest('.part-row') : null;
+        const nameEl = row ? row.querySelector('.part-name') : null;
+        if (nameEl) nameEl.textContent = partLabel(parts[idx], idx);
+      }
       updatePartsHint();
       updateCalc();
     });
@@ -5030,16 +4914,17 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       if (!sel) return;
       const idx = +sel.dataset.partMat;
       const m = getModel(state.modelId);
-      const parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
-      while (parts.length <= idx) parts.push({ count: null, mat: null, sheetMin: null });
-      const cur = parts[idx] || { count: null, mat: null, sheetMin: null };
-      parts[idx] = { count: cur.count, mat: sel.value, sheetMin: cur.sheetMin > 0 ? cur.sheetMin : null };
+      const parts = (m.parts.length ? m.parts : [blankPart()]).slice();
+      while (parts.length <= idx) parts.push(blankPart());
+      const cur = parts[idx] || blankPart();
+      parts[idx] = patchPart(cur, { mat: sel.value });
       saveParts(parts);
+      renderParts();
       updatePartsHint();
       updateCalc();
     });
     $('partsList').addEventListener('focusout', e => {
-      const inp = e.target.closest ? e.target.closest('input[data-part], input[data-part-min]') : null;
+      const inp = e.target.closest ? e.target.closest('input[data-part], input[data-part-min], input[data-part-speed], input[data-part-power]') : null;
       if (!inp) return;
       const n = parseNum(inp.value);
       inp.value = n > 0 ? fmtNum(n) : '';
@@ -5049,8 +4934,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       if (!btn) return;
       const idx = +btn.dataset.removePart;
       const m = getModel(state.modelId);
-      let parts = (m.parts.length ? m.parts : [{ count: null, mat: null, sheetMin: null }]).slice();
-      if (parts.length <= 1) parts = [{ count: null, mat: partMatId(parts[0]), sheetMin: null }]; else parts.splice(idx, 1);
+      let parts = (m.parts.length ? m.parts : [blankPart()]).slice();
+      if (parts.length <= 1) parts = [patchPart(blankPart(), { mat: partMatId(parts[0]) })]; else parts.splice(idx, 1);
       saveParts(parts);
       renderParts();
       updatePartsHint();
@@ -5059,7 +4944,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('addPartBtn').addEventListener('click', () => {
       const m = getModel(state.modelId);
       const parts = (m.parts.length ? m.parts : []).slice();
-      parts.push({ count: null, mat: state.matId, sheetMin: null });
+      parts.push(patchPart(blankPart(), { mat: state.matId }));
       saveParts(parts);
       renderParts();
       updatePartsHint();
@@ -5168,7 +5053,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       if (rm) {
         const id = rm.dataset.removeMat;
         LS.set('mat.custom', JSON.stringify(getCustomMatIds().filter(x => x !== id)));
-        ['name', 'unit', 'price', 'w', 'h'].forEach(p => LS.del('mat.' + id + '.' + p));
+        ['name', 'unit', 'price', 'w', 'h', 'laserSpeed', 'laserPower'].forEach(p => LS.del('mat.' + id + '.' + p));
         if (state.matId === id) { state.matId = 'mdf3'; LS.set('calc.mat', 'mdf3'); loadMatInputs(); }
         renderMatChips();
         renderMatList();
@@ -5311,10 +5196,1507 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
   }
 
+  /* ================= online portal (Supabase · 4 roles · 1:1 chat) ================= */
+  const SB_URL = 'https://ufcyexcuqreeypctmcsm.supabase.co';
+  const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmY3lleGN1cXJlZXlwY3RtY3NtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMzA1MTcsImV4cCI6MjExMzkwNjUxN30.CEwYRxaGw7N12xWvWcDN7ZxWIz6J-7vbVWMd56z-OFA';
+  const SB_SESSION_KEY = 'moein.sb.session';
+  const MOEIN_MODE = 'web'; /* built by build_moein.py for GitHub Pages */
+
+  const PT_ROLE_LABELS = { admin: 'مدیر', customer: 'سفارش‌دهنده', assembler: 'مونتاژکار', operator: 'اپراتور لیزر' };
+  const PT_ORDER_STATUS = { pending: 'در انتظار بررسی', approved: 'تایید شده', in_production: 'در حال تولید', ready: 'آماده تحویل', delivered: 'تحویل شده' };
+  const PT_TASK_STATUS = { pending: 'در انتظار', cutting: 'در حال برش', done: 'انجام شد' };
+  const PT_SETTLE_STATUS = { unpaid: 'تسویه نشده', partial: 'تسویه جزئی', settled: 'تسویه شده' };
+  const PT_ITEM_TYPES = { part: 'قطعه', glue: 'چسب ۱۲۳', cellophane: 'سلفون', other: 'سایر' };
+  const PT_SECTIONS = {
+    admin: [
+      { key: 'users', label: 'کاربران' },
+      { key: 'products', label: 'محصولات' },
+      { key: 'orders', label: 'سفارش‌ها' },
+      { key: 'assembly', label: 'مونتاژ' },
+      { key: 'operator', label: 'اپراتور لیزر' },
+      { key: 'chat', label: 'چت کاربران' }
+    ],
+    customer: [
+      { key: 'catalog', label: 'محصولات و ثبت سفارش' },
+      { key: 'orders', label: 'سفارش‌های من' },
+      { key: 'chat', label: 'چت با مدیریت' }
+    ],
+    assembler: [
+      { key: 'jobs', label: 'کارهای من' },
+      { key: 'shortage', label: 'اعلام کسری' },
+      { key: 'chat', label: 'چت با مدیریت' }
+    ],
+    operator: [
+      { key: 'tasks', label: 'دستور کارهای برش' },
+      { key: 'shifts', label: 'شیفت‌های من' },
+      { key: 'chat', label: 'چت با مدیریت' }
+    ]
+  };
+
+  const portal = {
+    session: null, profile: null,
+    authTab: 'login', authMsg: '', authMsgKind: 'err', authEmail: '', authName: '', authPhone: '',
+    section: '', msg: '', msgKind: 'ok', chatWith: null, invoiceOrderId: null, orderProduct: '',
+    editingProduct: null, shType: 'part', busy: false,
+    orderModels: {}, orderOperators: {},
+    users: [], products: [], orders: [], jobs: [], shortages: [], tasks: [], shifts: [],
+    messages: [], thread: []
+  };
+
+  /* ---- helpers shared with the calculator (part names, laser speed/power, head spacing) ---- */
+  function partLabel(p, i) {
+    const n = (p && typeof p.name === 'string') ? p.name.trim() : '';
+    return n || ('قطعه‌ی ' + toFa(i + 1));
+  }
+  function blankPart() { return { name: '', count: null, mat: null, sheetMin: null, speed: null, power: null }; }
+  function patchPart(cur, patch) {
+    const c = cur || blankPart();
+    return {
+      name: patch.name !== undefined ? patch.name : (c.name || ''),
+      count: patch.count !== undefined ? patch.count : c.count,
+      mat: patch.mat !== undefined ? patch.mat : c.mat,
+      sheetMin: patch.sheetMin !== undefined ? patch.sheetMin : c.sheetMin,
+      speed: patch.speed !== undefined ? patch.speed : c.speed,
+      power: patch.power !== undefined ? patch.power : c.power
+    };
+  }
+  function getDefaultHeadSpacing() {
+    const v = parseNum(LS.get('set.headSpacing', DEF['set.headSpacing']));
+    return v > 0 ? v : 10;
+  }
+  function modelHeadSpacing(m) {
+    const v = parseNum(m && m.headSpacing);
+    return v > 0 ? v : getDefaultHeadSpacing();
+  }
+  function partLaserSpeed(p) {
+    const v = parseNum(p && p.speed);
+    if (v > 0) return v;
+    const mat = getMat(partMatId(p || {}));
+    return mat.laserSpeed > 0 ? mat.laserSpeed : 0;
+  }
+  function partLaserPower(p) {
+    const v = parseNum(p && p.power);
+    if (v > 0) return v;
+    const mat = getMat(partMatId(p || {}));
+    return mat.laserPower > 0 ? mat.laserPower : 0;
+  }
+
+  /* ---- Jalali <-> Gregorian helpers for the portal date fields ---- */
+  function j2d(jy, jm, jd) {
+    const r = jalCal(jy, true);
+    return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+  }
+  function parseDateInputToIso(v) {
+    const s = fromFa(String(v == null ? '' : v)).replace(/[\/\.\-]+/g, '-').replace(/\s+/g, '');
+    const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (!m) return '';
+    const y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return '';
+    if (y < 1700) {
+      const g = d2g(j2d(y, mo, d));
+      return g.gy + '-' + pad2(g.gm) + '-' + pad2(g.gd);
+    }
+    return y + '-' + pad2(mo) + '-' + pad2(d);
+  }
+  function gregIsoDateToJalaliStr(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return jDateStr(d2j(g2d(+m[1], +m[2], +m[3])));
+  }
+  function jalaliStrToInput(iso) {
+    const s = gregIsoDateToJalaliStr(iso);
+    return s ? toFa(s.replace(/-/g, '/')) : '';
+  }
+  function ptJalaliFromDateObj(dt) {
+    if (!dt || isNaN(dt.getTime())) return '';
+    return jDateStr(d2j(g2d(dt.getFullYear(), dt.getMonth() + 1, dt.getDate())));
+  }
+  function ptDateFromIso(iso) {
+    if (!iso) return '—';
+    const dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '—';
+    return dateFa(ptJalaliFromDateObj(dt));
+  }
+  function ptTimeFromIso(iso) {
+    if (!iso) return '';
+    const dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    return toFa(pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()));
+  }
+  function ptDateTimeFromIso(iso) {
+    if (!iso) return '—';
+    return ptDateFromIso(iso) + ' · ' + ptTimeFromIso(iso);
+  }
+  function ptDurationText(inIso, outIso) {
+    if (!outIso) return 'در حال کار';
+    const a = new Date(inIso).getTime(), b = new Date(outIso).getTime();
+    if (!(b >= a)) return '—';
+    const mins = Math.round((b - a) / 60000);
+    return toFa(Math.floor(mins / 60)) + ' ساعت و ' + toFa(mins % 60) + ' دقیقه';
+  }
+
+  /* ---- automatic sheet calculation from an order + calculator box model ---- */
+  function ptMatchModelForProduct(name) {
+    const n = String(name || '').trim();
+    if (!n) return '';
+    const ids = getModelIds();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(getModel(ids[i]).name || '').trim() === n) return ids[i];
+    }
+    return '';
+  }
+  function computeOrderCutTasks(modelId, qty) {
+    const m = getModel(modelId);
+    const boxes = parseNum(qty);
+    const out = [];
+    if (!(boxes > 0)) return out;
+    const head = modelHeadSpacing(m);
+    m.parts.forEach((p, i) => {
+      if (!(p && p.count > 0)) return;
+      const mat = getMat(partMatId(p));
+      const sheets = boxes / p.count;
+      const label = partLabel(p, i);
+      out.push({
+        part_name: label,
+        file_name: (m.name || 'مدل') + ' — ' + label,
+        material: mat.name || 'جنس',
+        sheets_needed: Math.round(sheets * 100) / 100,
+        sheet_qty: Math.max(1, Math.ceil(sheets - 1e-9)),
+        laser_speed: partLaserSpeed(p),
+        laser_power: partLaserPower(p),
+        head_spacing_cm: head,
+        notes: 'سفارش ' + fmtNum(boxes) + ' عددی ' + (m.name || '') + ' · هر ورق ' + fmtNum(p.count) + ' عدد' + (p.sheetMin > 0 ? ' · ' + fmtNum(p.sheetMin) + ' دقیقه دوهد هر ورق' : '')
+      });
+    });
+    return out;
+  }
+
+  /* ---- tiny Supabase client (pure fetch: Auth /auth/v1 + REST /rest/v1) ---- */
+  function sbReadSession() {
+    try {
+      const raw = LS.get(SB_SESSION_KEY, '');
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (s && s.access_token && s.user && s.user.id) return s;
+    } catch (e) {}
+    return null;
+  }
+  function sbSaveSession(s) {
+    portal.session = s || null;
+    if (s) LS.set(SB_SESSION_KEY, JSON.stringify(s));
+    else LS.del(SB_SESSION_KEY);
+  }
+  function sbToken() { return (portal.session && portal.session.access_token) ? portal.session.access_token : SB_ANON; }
+  function sbParseResponse(res) {
+    return res.text().then(function (t) {
+      let j = null;
+      try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+      if (!res.ok) {
+        const m = (j && (j.message || j.error_description || j.msg || j.error)) || ('خطای سرور (' + res.status + ')');
+        const err = new Error(m);
+        err.status = res.status;
+        err.body = j;
+        throw err;
+      }
+      return j;
+    });
+  }
+  function sbAuthPost(path, body) {
+    return fetch(SB_URL + path, {
+      method: 'POST',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(sbParseResponse);
+  }
+  function sbRaw(method, path, body) {
+    const init = {
+      method: method,
+      headers: {
+        'apikey': SB_ANON,
+        'Authorization': 'Bearer ' + sbToken(),
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      }
+    };
+    if (body !== undefined && body !== null) init.body = JSON.stringify(body);
+    return fetch(SB_URL + '/rest/v1/' + path, init).then(sbParseResponse);
+  }
+  function sbRefreshSession() {
+    const s = portal.session;
+    if (!s || !s.refresh_token) return Promise.reject(new Error('نشست منقضی شده؛ دوباره وارد شوید.'));
+    return sbAuthPost('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function (r) {
+      if (!r || !r.access_token) throw new Error('نشست منقضی شده؛ دوباره وارد شوید.');
+      const ns = {
+        access_token: r.access_token,
+        refresh_token: r.refresh_token || s.refresh_token,
+        expires_at: r.expires_at || (Math.floor(Date.now() / 1000) + (r.expires_in || 3600)),
+        user: r.user || s.user
+      };
+      sbSaveSession(ns);
+      return ns;
+    }, function (err) {
+      if (err && (err.status === 400 || err.status === 401 || err.status === 403)) sbSaveSession(null);
+      throw err;
+    });
+  }
+  function sbEnsureSession() {
+    const s = portal.session;
+    if (!s || !s.access_token) return Promise.resolve(null);
+    const now = Math.floor(Date.now() / 1000);
+    if (!s.expires_at || (s.expires_at - 60) > now) return Promise.resolve(s);
+    return sbRefreshSession().catch(function () { return s; });
+  }
+  function sbRest(method, path, body) {
+    return sbEnsureSession().then(function () { return sbRaw(method, path, body); }).catch(function (err) {
+      if (err && err.status === 401 && portal.session && portal.session.refresh_token) {
+        return sbRefreshSession().then(function () { return sbRaw(method, path, body); });
+      }
+      throw err;
+    });
+  }
+  function sbTranslateAuthError(msg) {
+    const m = String(msg || '');
+    const low = m.toLowerCase();
+    if (low.indexOf('invalid login credentials') !== -1) return 'ایمیل یا رمز عبور اشتباه است.';
+    if (low.indexOf('email not confirmed') !== -1) return 'ایمیل شما هنوز تأیید نشده است؛ لینک تأیید را از ایمیل باز کن.';
+    if (low.indexOf('user already registered') !== -1 || low.indexOf('already been registered') !== -1) return 'این ایمیل قبلاً ثبت شده است؛ از بخش «ورود» وارد شو.';
+    if (low.indexOf('password should be at least') !== -1) return 'رمز عبور باید حداقل ۶ کاراکتر باشد.';
+    if (low.indexOf('unable to validate email') !== -1 || low.indexOf('invalid email') !== -1) return 'ایمیل معتبر نیست.';
+    if (low.indexOf('signups not allowed') !== -1) return 'ثبت‌نام در حال حاضر بسته است.';
+    if (low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1) return 'تعداد تلاش‌ها زیاد بود؛ کمی بعد دوباره امتحان کن.';
+    return m || 'خطای ناشناخته';
+  }
+  function ptErrText(err) {
+    const m = String((err && err.message) || err || '');
+    if ((err && err.name === 'TypeError') || /fetch|network|networkerror|failed to fetch|load failed|offline/i.test(m)) {
+      return 'اتصال به سرور ممکن نشد؛ اینترنت را بررسی کن و دوباره امتحان کن.';
+    }
+    const tr = sbTranslateAuthError(m);
+    return tr || 'خطای ناشناخته';
+  }
+  function ptApproved() {
+    return !!(portal.profile && (portal.profile.role === 'admin' || portal.profile.approved === true));
+  }
+
+  /* ---- auth actions ---- */
+  function ptDoLogin(email, password) {
+    portal.authMsg = ''; portal.authMsgKind = 'err';
+    return sbAuthPost('/auth/v1/token?grant_type=password', { email: email, password: password }).then(function (r) {
+      if (!r || !r.access_token) throw new Error('ورود ناموفق بود.');
+      sbSaveSession({
+        access_token: r.access_token, refresh_token: r.refresh_token,
+        expires_at: r.expires_at || (Math.floor(Date.now() / 1000) + (r.expires_in || 3600)),
+        user: r.user
+      });
+      return ptAfterAuth(false);
+    });
+  }
+  function ptDoSignup(email, password, fullName, phone) {
+    portal.authMsg = ''; portal.authMsgKind = 'err';
+    return sbAuthPost('/auth/v1/signup', { email: email, password: password, data: { full_name: fullName, phone: phone } }).then(function (r) {
+      if (r && r.access_token && r.user) {
+        sbSaveSession({
+          access_token: r.access_token, refresh_token: r.refresh_token,
+          expires_at: r.expires_at || (Math.floor(Date.now() / 1000) + (r.expires_in || 3600)),
+          user: r.user
+        });
+        return ptAfterAuth(true);
+      }
+      portal.authTab = 'login';
+      portal.authMsg = 'حساب شما ثبت شد و منتظر تایید مدیریت است. اگر ایمیل تأیید برایتان آمد، لینک آن را هم باز کنید و بعد وارد شوید.';
+      portal.authMsgKind = 'ok';
+    });
+  }
+  function ptAfterAuth(fromSignup) {
+    return ptLoadProfile().then(function () {
+      if (fromSignup && portal.profile && !ptApproved()) {
+        portal.msg = 'حساب شما ثبت شد و منتظر تایید مدیریت است.';
+        portal.msgKind = 'ok';
+      }
+      if (ptApproved()) {
+        portal.section = ''; portal.chatWith = null; portal.invoiceOrderId = null; portal.orderProduct = '';
+        return ptLoadSection();
+      }
+      return null;
+    });
+  }
+  function ptLoadProfile() {
+    const uid = portal.session && portal.session.user ? portal.session.user.id : '';
+    if (!uid) return Promise.resolve(null);
+    return sbRest('GET', 'profiles?select=*&id=eq.' + encodeURIComponent(uid)).then(function (rows) {
+      portal.profile = (rows && rows.length) ? rows[0] : null;
+      if (!portal.profile) {
+        const meta = (portal.session.user && portal.session.user.user_metadata) || {};
+        portal.profile = { id: uid, full_name: meta.full_name || '', phone: meta.phone || '', role: 'customer', approved: false };
+      }
+      return portal.profile;
+    });
+  }
+  function ptDoLogout() {
+    const tok = portal.session && portal.session.access_token;
+    function done() {
+      sbSaveSession(null);
+      portal.profile = null; portal.section = ''; portal.chatWith = null; portal.invoiceOrderId = null; portal.orderProduct = '';
+      portal.authTab = 'login'; portal.authMsg = ''; portal.msg = ''; portal.editingProduct = null;
+      portal.users = []; portal.products = []; portal.orders = []; portal.jobs = []; portal.shortages = [];
+      portal.tasks = []; portal.shifts = []; portal.messages = []; portal.thread = [];
+      portal.orderModels = {}; portal.orderOperators = {};
+      renderPortal();
+    }
+    if (tok) {
+      return fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + tok } }).then(done, done);
+    }
+    done();
+    return Promise.resolve();
+  }
+  function ptLoadMyThread() {
+    const uid = portal.profile.id;
+    return sbRest('GET', 'messages?select=*&user_id=eq.' + encodeURIComponent(uid) + '&order=created_at.asc&limit=200').then(function (r) {
+      portal.thread = r || [];
+      const hasUnread = portal.thread.some(function (m) { return m.sender_role === 'admin' && !m.read_by_user; });
+      if (!hasUnread) return null;
+      return sbRest('PATCH', 'messages?user_id=eq.' + encodeURIComponent(uid) + '&sender_role=eq.admin&read_by_user=eq.false', { read_by_user: true }).then(function () {
+        portal.thread.forEach(function (m) { if (m.sender_role === 'admin') m.read_by_user = true; });
+      }, function () {});
+    });
+  }
+  function ptAdminOpenThread(uid) {
+    portal.chatWith = uid;
+    portal.thread = portal.messages.filter(function (m) { return m.user_id === uid; });
+    const hasUnread = portal.thread.some(function (m) { return m.sender_role !== 'admin' && !m.read_by_admin; });
+    if (!hasUnread) { renderPortal(); return Promise.resolve(); }
+    return sbRest('PATCH', 'messages?user_id=eq.' + encodeURIComponent(uid) + '&read_by_admin=eq.false&sender_role=neq.admin', { read_by_admin: true }).then(function () {
+      portal.messages.forEach(function (m) { if (m.user_id === uid && m.sender_role !== 'admin') m.read_by_admin = true; });
+      renderPortal();
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptLoadSection() {
+    if (!ptApproved()) return Promise.resolve();
+    const role = portal.profile.role;
+    const secs = PT_SECTIONS[role] || [];
+    if (!portal.section || !secs.some(function (s) { return s.key === portal.section; })) {
+      portal.section = secs.length ? secs[0].key : '';
+    }
+    const sec = portal.section;
+    const jobs = [];
+    const uid = portal.profile.id;
+    const grab = (path, key) => sbRest('GET', path).then(function (r) { portal[key] = r || []; });
+    if (role === 'admin') {
+      jobs.push(grab('profiles?select=*&order=created_at.desc', 'users'));
+      jobs.push(grab('products?select=*&order=sort_order.asc,created_at.asc', 'products'));
+      jobs.push(grab('customer_orders?select=*&order=created_at.desc', 'orders'));
+      jobs.push(grab('operator_tasks?select=*&order=created_at.desc', 'tasks'));
+      jobs.push(grab('assembly_jobs?select=*&order=created_at.desc', 'jobs'));
+      jobs.push(grab('shortage_reports?select=*&order=created_at.desc', 'shortages'));
+      jobs.push(grab('operator_shifts?select=*&order=clock_in.desc&limit=80', 'shifts'));
+      jobs.push(grab('messages?select=*&order=created_at.asc', 'messages'));
+    } else if (role === 'customer') {
+      if (sec === 'catalog') jobs.push(grab('products?select=*&active=eq.true&order=sort_order.asc,created_at.asc', 'products'));
+      else if (sec === 'orders') jobs.push(grab('customer_orders?select=*&customer_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'orders'));
+      else if (sec === 'chat') jobs.push(ptLoadMyThread());
+    } else if (role === 'assembler') {
+      if (sec === 'jobs') jobs.push(grab('assembly_jobs?select=*&assembler_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'jobs'));
+      else if (sec === 'shortage') {
+        jobs.push(grab('assembly_jobs?select=*&assembler_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'jobs'));
+        jobs.push(grab('shortage_reports?select=*&assembler_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'shortages'));
+      } else if (sec === 'chat') jobs.push(ptLoadMyThread());
+    } else if (role === 'operator') {
+      if (sec === 'tasks') jobs.push(grab('operator_tasks?select=*&operator_id=eq.' + encodeURIComponent(uid) + '&order=created_at.desc', 'tasks'));
+      else if (sec === 'shifts') jobs.push(grab('operator_shifts?select=*&operator_id=eq.' + encodeURIComponent(uid) + '&order=clock_in.desc&limit=80', 'shifts'));
+      else if (sec === 'chat') jobs.push(ptLoadMyThread());
+    }
+    return Promise.all(jobs).then(function () { renderPortal(); }, function (err) {
+      portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal();
+    });
+  }
+  function ptAfter(msg, kind) {
+    portal.msg = msg || '';
+    portal.msgKind = kind || 'ok';
+    return ptLoadSection();
+  }
+
+  /* ================= portal rendering ================= */
+  function ptGateVisible() { return MOEIN_MODE === 'web' && !(portal.session && portal.profile && ptApproved()); }
+  function ptApplyTabs() {
+    const loggedIn = !!(portal.session && portal.profile);
+    const admin = loggedIn && portal.profile.role === 'admin';
+    const restrict = loggedIn && !admin;
+    ['calc', 'ledger', 'invoice'].forEach(function (k) {
+      const b = $('tab-' + k);
+      if (b) b.hidden = restrict;
+    });
+    if (restrict && state.tab !== 'portal') {
+      state.tab = 'portal';
+      SS.set('ui.tab', state.tab);
+    }
+    applyTab();
+  }
+  function renderPortal() {
+    const inGate = ptGateVisible();
+    const host = inGate ? $('webGateBody') : $('portalBody');
+    if (MOEIN_MODE === 'web') {
+      const gate = $('webGate'), root = $('appRoot');
+      if (gate) gate.hidden = !inGate;
+      if (root) root.style.display = inGate ? 'none' : '';
+    }
+    if (host) {
+      let html = '';
+      if (!portal.session) html = portalAuthHtml();
+      else if (!portal.profile) html = portalLoadingHtml();
+      else if (!ptApproved()) html = portalWaitingHtml();
+      else html = portalAppHtml();
+      host.innerHTML = html;
+    }
+    ptApplyTabs();
+    syncTabPill();
+  }
+  function portalLoadingHtml() {
+    return '<div class="card pt-card"><div class="pt-title">پورتال آنلاین معین</div><div class="pt-sub">در حال بررسی حساب...</div></div>';
+  }
+  function portalAuthHtml() {
+    const tab = portal.authTab === 'signup' ? 'signup' : 'login';
+    const flash = portal.authMsg ? '<div class="pt-flash ' + (portal.authMsgKind === 'err' ? 'err' : 'ok') + '">' + esc(portal.authMsg) + '</div>' : '';
+    return '<div class="card pt-card">'
+      + '<div class="pt-hero">'
+      + '<svg class="pt-hero-logo" viewBox="0 0 180 180" aria-hidden="true"><rect width="180" height="180" rx="40" fill="#14181F"/><polygon points="90,32 142,62 90,92 38,62" fill="#FFD27A"/><polygon points="38,62 90,92 90,148 38,118" fill="#2B3445"/><polygon points="90,92 142,62 142,118 90,148" fill="#1F2735"/><path d="M90 32 L142 62 L142 118 L90 148 L38 118 L38 62 Z M38 62 L90 92 L142 62 M90 92 L90 148" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+      + '<div><div class="pt-title">پورتال آنلاین معین</div><div class="pt-sub">ورود برای مدیر، سفارش‌دهنده، مونتاژکار و اپراتور لیزر</div></div>'
+      + '</div>'
+      + '<div class="chips two" role="group" aria-label="ورود یا ثبت‌نام">'
+      + '<button type="button" class="chip" data-pt-auth-tab="login" aria-pressed="' + (tab === 'login') + '">ورود</button>'
+      + '<button type="button" class="chip" data-pt-auth-tab="signup" aria-pressed="' + (tab === 'signup') + '">ثبت‌نام</button>'
+      + '</div>'
+      + flash
+      + '<label class="inv-field"><span class="inv-field-label">ایمیل</span><div class="box grow"><input id="ptEmail" class="ltr-input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" value="' + esc(portal.authEmail || '') + '"></div></label>'
+      + (tab === 'signup'
+        ? '<label class="inv-field"><span class="inv-field-label">نام کامل</span><div class="box grow"><input id="ptName" type="text" maxlength="60" autocomplete="name" placeholder="مثلاً علی رضایی" value="' + esc(portal.authName || '') + '"></div></label>'
+          + '<label class="inv-field"><span class="inv-field-label">شماره تماس</span><div class="box grow"><input id="ptPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="۰۹۱۲..." value="' + esc(portal.authPhone || '') + '"></div></label>'
+        : '')
+      + '<label class="inv-field"><span class="inv-field-label">رمز عبور</span><div class="box grow"><input id="ptPass" class="ltr-input" type="password" autocomplete="' + (tab === 'signup' ? 'new-password' : 'current-password') + '" placeholder="حداقل ۶ کاراکتر"></div></label>'
+      + '<button type="button" class="btn primary" id="ptAuthBtn" data-pt-auth-submit="1">' + (tab === 'signup' ? 'ثبت‌نام' : 'ورود') + '</button>'
+      + '<div class="hint">' + (tab === 'signup'
+        ? 'بعد از ثبت‌نام، حساب شما توسط مدیریت تایید می‌شود و بعد از آن می‌توانید وارد شوید.'
+        : 'ایمیل و رمز عبور حسابتان را وارد کنید.') + '</div>'
+      + '</div>';
+  }
+  function portalWaitingHtml() {
+    const p = portal.profile || {};
+    const flash = portal.msg ? '<div class="pt-flash ' + (portal.msgKind === 'err' ? 'err' : 'ok') + '">' + esc(portal.msg) + '</div>' : '';
+    return '<div class="card pt-card">'
+      + '<div class="pt-title">حساب شما ثبت شد و منتظر تایید مدیریت است</div>'
+      + '<div class="pt-sub">' + esc(p.full_name || 'کاربر') + (p.phone ? ' · ' + esc(toFa(p.phone)) : '') + ' · نقش فعلی: ' + esc(PT_ROLE_LABELS[p.role] || 'سفارش‌دهنده') + '</div>'
+      + flash
+      + '<div class="hint">بعد از اینکه مدیریت حساب شما را تایید کرد، دکمه‌ی «بررسی وضعیت تایید» را بزنید.</div>'
+      + '<button type="button" class="btn primary" data-pt="recheck">بررسی وضعیت تایید</button>'
+      + '<button type="button" class="btn ghost" data-pt="logout">خروج از حساب</button>'
+      + '</div>';
+  }
+  function ptSectionBadges(role) {
+    const b = {};
+    if (role === 'admin') {
+      b.users = portal.users.filter(function (u) { return !u.approved && u.role !== 'admin'; }).length;
+      b.orders = portal.orders.filter(function (o) { return o.status === 'pending'; }).length;
+      b.assembly = portal.shortages.filter(function (s) { return !s.resolved; }).length;
+      b.chat = portal.messages.filter(function (m) { return m.sender_role !== 'admin' && !m.read_by_admin; }).length;
+    }
+    return b;
+  }
+  function portalAppHtml() {
+    const p = portal.profile;
+    const role = p.role;
+    const secs = PT_SECTIONS[role] || [];
+    if (!portal.section || !secs.some(function (s) { return s.key === portal.section; })) portal.section = secs.length ? secs[0].key : '';
+    const badges = ptSectionBadges(role);
+    let html = '<div class="card pt-head">'
+      + '<div class="pt-head-main"><b>' + esc(p.full_name || (portal.session && portal.session.user ? portal.session.user.email : 'کاربر')) + '</b>'
+      + '<span class="pt-role">' + esc(PT_ROLE_LABELS[role] || role) + (role !== 'admin' && p.phone ? ' · ' + esc(toFa(p.phone)) : '') + '</span></div>'
+      + '<div class="pt-head-actions">'
+      + '<button type="button" class="chip sm" data-pt="refresh">به‌روزرسانی</button>'
+      + '<button type="button" class="chip sm" data-pt="logout">خروج</button>'
+      + '</div></div>';
+    html += '<div class="chips scroll pt-sections" role="tablist">';
+    secs.forEach(function (s) {
+      const n = badges[s.key] || 0;
+      html += '<button type="button" class="chip" role="tab" data-pt-sec="' + s.key + '" aria-pressed="' + (portal.section === s.key) + '">' + esc(s.label) + (n > 0 ? '<span class="pt-badge">' + toFa(n) + '</span>' : '') + '</button>';
+    });
+    html += '</div>';
+    if (portal.msg) html += '<div class="pt-flash ' + (portal.msgKind === 'err' ? 'err' : 'ok') + '">' + esc(portal.msg) + '</div>';
+    if (role === 'admin') html += ptAdminSectionHtml(portal.section);
+    else if (role === 'customer') html += ptCustomerSectionHtml(portal.section);
+    else if (role === 'assembler') html += ptAssemblerSectionHtml(portal.section);
+    else if (role === 'operator') html += ptOperatorSectionHtml(portal.section);
+    return html;
+  }
+  function ptOrderPillClass(st) {
+    if (st === 'delivered' || st === 'ready') return 'good';
+    if (st === 'pending') return 'warn';
+    return '';
+  }
+  function ptUserName(id) {
+    const u = portal.users.filter(function (x) { return x.id === id; })[0];
+    return u ? (u.full_name || 'کاربر') : '—';
+  }
+
+  /* ---- admin sections ---- */
+  function ptAdminSectionHtml(sec) {
+    if (sec === 'users') return ptAdminUsersHtml();
+    if (sec === 'products') return ptAdminProductsHtml();
+    if (sec === 'orders') return ptAdminOrdersHtml();
+    if (sec === 'assembly') return ptAdminAssemblyHtml();
+    if (sec === 'operator') return ptAdminOperatorHtml();
+    if (sec === 'chat') return ptAdminChatHtml();
+    return '';
+  }
+  function ptUserRowHtml(u) {
+    const role = u.role || 'customer';
+    let opts = '';
+    ['customer', 'assembler', 'operator', 'admin'].forEach(function (r) {
+      opts += '<option value="' + r + '"' + (r === role ? ' selected' : '') + '>' + esc(PT_ROLE_LABELS[r]) + '</option>';
+    });
+    const isMe = portal.profile && u.id === portal.profile.id;
+    const approved = u.approved || role === 'admin';
+    return '<div class="pt-item" data-user-id="' + esc(u.id) + '">'
+      + '<div class="pt-item-head"><span class="pt-item-title">' + esc(u.full_name || 'بدون نام') + (isMe ? ' <span class="pt-pill">شما</span>' : '') + '</span>'
+      + (approved ? '<span class="pt-pill good">تایید شده</span>' : '<span class="pt-pill warn">در انتظار تایید</span>')
+      + '</div>'
+      + '<div class="pt-item-meta">تلفن: ' + esc(u.phone ? toFa(u.phone) : '—') + ' · عضویت: ' + esc(ptDateFromIso(u.created_at)) + '<br><span dir="ltr" style="font-size:11px;opacity:.75">' + esc(u.id) + '</span></div>'
+      + '<div class="pt-row">'
+      + '<div class="sel grow"><select data-pt-user-role="' + esc(u.id) + '" aria-label="نقش کاربر">' + opts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>'
+      + '<button type="button" class="chip key" data-pt="approve" data-id="' + esc(u.id) + '">تایید و ذخیره‌ی نقش</button>'
+      + (role !== 'admin' ? '<button type="button" class="chip danger" data-pt="reject" data-id="' + esc(u.id) + '">' + (u.approved ? 'رد / لغو تایید' : 'رد') + '</button>' : '')
+      + '</div></div>';
+  }
+  function ptAdminUsersHtml() {
+    const pending = portal.users.filter(function (u) { return !u.approved && u.role !== 'admin'; });
+    const approved = portal.users.filter(function (u) { return u.approved || u.role === 'admin'; });
+    let html = '<div class="card pt-card"><div class="pt-row"><b class="pt-item-title">تایید کاربران جدید</b><span class="pt-pill warn">' + toFa(pending.length) + ' در انتظار</span></div>';
+    if (!pending.length) html += '<div class="pt-empty">کاربر جدیدی در انتظار تایید نیست.</div>';
+    pending.forEach(function (u) { html += ptUserRowHtml(u); });
+    html += '</div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">کاربران تاییدشده (' + toFa(approved.length) + ')</b>';
+    if (!approved.length) html += '<div class="pt-empty">هنوز کاربر تاییدشده‌ای نیست.</div>';
+    approved.forEach(function (u) { html += ptUserRowHtml(u); });
+    html += '</div>';
+    return html;
+  }
+  function ptAdminProductsHtml() {
+    const ed = portal.editingProduct;
+    let html = '<div class="card pt-card">'
+      + '<b class="pt-item-title">' + (ed ? 'ویرایش محصول: ' + esc(ed.name || '') : 'افزودن محصول جدید') + '</b>'
+      + '<label class="inv-field"><span class="inv-field-label">نام محصول</span><div class="box grow"><input id="ptProdName" type="text" maxlength="80" placeholder="مثلاً جعبه فنری" value="' + esc(ed ? (ed.name || '') : '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">مشخصات</span><textarea id="ptProdSpecs" class="inv-note-input" rows="3" placeholder="جنس، ابعاد، توضیحات...">' + esc(ed ? (ed.specs || '') : '') + '</textarea></label>'
+      + '<label class="inv-field"><span class="inv-field-label">قیمت فروش (تومان)</span><div class="box grow"><input id="ptProdPrice" inputmode="numeric" placeholder="۰" value="' + (ed && parseNum(ed.sell_price) > 0 ? fmtNum(parseNum(ed.sell_price)) : '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">عکس محصول (لینک یا فایل زیر)</span><div class="box grow"><input id="ptProdImage" class="ltr-input" type="text" placeholder="https://... یا فایل انتخاب‌شده" value="' + esc(ed ? (ed.image_url || '') : '') + '"></div></label>'
+      + '<div class="pt-row"><label class="btn ghost inv-upload"><span>انتخاب عکس از گوشی</span><input id="ptProdFile" type="file" accept="image/*" aria-label="انتخاب عکس محصول"></label><span class="hint" id="ptProdImgMsg"></span></div>'
+      + '<div class="fgrid two">'
+      + '<label class="mini"><span class="mini-label">ترتیب نمایش</span><div class="box"><input id="ptProdSort" inputmode="numeric" placeholder="۰" value="' + fmtNum(ed ? parseNum(ed.sort_order) : 0) + '"></div></label>'
+      + '<label class="inv-check"><input type="checkbox" id="ptProdActive"' + ((!ed || ed.active) ? ' checked' : '') + '><span>فعال (نمایش در کاتالوگ)</span></label>'
+      + '</div>'
+      + '<button type="button" class="btn primary" data-pt="save-product">' + (ed ? 'ذخیره‌ی ویرایش' : 'افزودن محصول') + '</button>'
+      + (ed ? '<button type="button" class="btn ghost" data-pt="cancel-product-edit">لغو ویرایش</button>' : '')
+      + '</div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">محصولات (' + toFa(portal.products.length) + ')</b>';
+    if (!portal.products.length) html += '<div class="pt-empty">هنوز محصولی ثبت نشده.</div>';
+    portal.products.forEach(function (pr) {
+      html += '<div class="pt-item" data-product-id="' + esc(pr.id) + '">'
+        + '<div class="pt-row">'
+        + (pr.image_url ? '<img class="pt-thumb" src="' + esc(pr.image_url) + '" alt="' + esc(pr.name || 'محصول') + '">' : '')
+        + '<div class="pt-head-main"><span class="pt-item-title">' + esc(pr.name || '') + '</span>'
+        + '<span class="pt-item-meta">' + fmtT(parseNum(pr.sell_price)) + ' تومان · ترتیب ' + fmtNum(parseNum(pr.sort_order)) + '</span></div>'
+        + '<span class="pt-pill ' + (pr.active ? 'good' : 'bad') + '">' + (pr.active ? 'فعال' : 'غیرفعال') + '</span>'
+        + '</div>'
+        + (pr.specs ? '<div class="pt-item-meta">' + esc(pr.specs) + '</div>' : '')
+        + '<div class="pt-row">'
+        + '<button type="button" class="chip sm" data-pt="edit-product" data-id="' + esc(pr.id) + '">ویرایش</button>'
+        + '<button type="button" class="chip sm" data-pt="toggle-product" data-id="' + esc(pr.id) + '">' + (pr.active ? 'غیرفعال کن' : 'فعال کن') + '</button>'
+        + '</div></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+  function ptCutPreviewHtml(orderId) {
+    const o = portal.orders.filter(function (x) { return x.id === orderId; })[0];
+    if (!o) return '';
+    const modelId = portal.orderModels[orderId] !== undefined ? portal.orderModels[orderId] : ptMatchModelForProduct(o.product_name);
+    if (!modelId) return '<div class="hint">مدل جعبه‌ای با نام «' + esc(o.product_name || '') + '» پیدا نشد؛ از فهرست انتخاب کن.</div>';
+    const m = getModel(modelId);
+    const tasks = computeOrderCutTasks(modelId, parseNum(o.qty));
+    if (!tasks.length) return '<div class="hint">برای مدل «' + esc(m.name) + '» قطعه‌ای با «تعداد در صفحه» ثبت نشده؛ در تب حساب‌گر قطعات را کامل کن.</div>';
+    let html = '<div class="pt-item-meta"><b>پیش‌نمایش دستور برش برای ' + fmtNum(parseNum(o.qty)) + ' جعبه «' + esc(m.name) + '»:</b></div>';
+    tasks.forEach(function (t) {
+      html += '<div class="pt-item-meta">• ' + esc(t.part_name) + ' — ' + esc(t.material) + ' — <b>' + fmtNum(t.sheet_qty) + ' ورق</b> (دقیق: ' + fmtNum(t.sheets_needed) + ' ورق)'
+        + ' · سرعت ' + fmtNum(t.laser_speed) + ' · قدرت ' + fmtNum(t.laser_power) + '٪ · فاصله دو هد ' + fmtNum(t.head_spacing_cm) + ' cm</div>';
+    });
+    return html;
+  }
+  function ptAdminOrdersHtml() {
+    let html = '<div class="card pt-card"><b class="pt-item-title">سفارش‌های مشتریان (' + toFa(portal.orders.length) + ')</b>'
+      + '<div class="hint">از هر سفارش می‌توانی مستقیم دستور برش اپراتور بسازی؛ ورق‌های لازم از روی قطعات مدل جعبه در حساب‌گر حساب می‌شود.</div></div>';
+    if (!portal.orders.length) { html += '<div class="card pt-card"><div class="pt-empty">هنوز سفارشی ثبت نشده.</div></div>'; return html; }
+    const opUsers = portal.users.filter(function (u) { return u.role === 'operator' && u.approved; });
+    portal.orders.forEach(function (o) {
+      const st = o.status || 'pending';
+      let statusOpts = '';
+      ['pending', 'approved', 'in_production', 'ready', 'delivered'].forEach(function (k) {
+        statusOpts += '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + esc(PT_ORDER_STATUS[k]) + '</option>';
+      });
+      const modelId = portal.orderModels[o.id] !== undefined ? portal.orderModels[o.id] : ptMatchModelForProduct(o.product_name);
+      let modelOpts = '<option value="">— انتخاب مدل جعبه —</option>';
+      getModelIds().forEach(function (mid) {
+        modelOpts += '<option value="' + esc(mid) + '"' + (mid === modelId ? ' selected' : '') + '>' + esc(getModel(mid).name || mid) + '</option>';
+      });
+      const selOp = portal.orderOperators[o.id] !== undefined ? portal.orderOperators[o.id] : (opUsers.length === 1 ? opUsers[0].id : '');
+      let opOpts = '<option value="">— بدون اپراتور —</option>';
+      opUsers.forEach(function (u) {
+        opOpts += '<option value="' + esc(u.id) + '"' + (u.id === selOp ? ' selected' : '') + '>' + esc(u.full_name || 'اپراتور') + '</option>';
+      });
+      const existing = portal.tasks.filter(function (t) { return t.order_id === o.id; });
+      html += '<div class="pt-item" data-order-id="' + esc(o.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(o.product_name || 'محصول') + ' × ' + fmtNum(parseNum(o.qty)) + '</span>'
+        + '<span class="pt-pill ' + ptOrderPillClass(st) + '">' + esc(PT_ORDER_STATUS[st] || st) + '</span></div>'
+        + '<div class="pt-item-meta">جمع: <b>' + fmtT(parseNum(o.total_price)) + ' تومان</b> · فی: ' + fmtT(parseNum(o.unit_price)) + ' · ثبت: ' + esc(ptDateTimeFromIso(o.created_at)) + '</div>'
+        + '<div class="pt-item-meta">خریدار: <b>' + esc(o.buyer_name || '—') + '</b> · تلفن: ' + esc(o.buyer_phone ? toFa(o.buyer_phone) : '—') + (o.buyer_address ? '<br>آدرس: ' + esc(o.buyer_address) : '') + '</div>'
+        + (o.notes ? '<div class="pt-item-meta">توضیحات: ' + esc(o.notes) + '</div>' : '')
+        + '<div class="fgrid two">'
+        + '<div class="inv-field"><span class="inv-field-label">وضعیت</span><div class="sel"><select data-pt-order-status="' + esc(o.id) + '" aria-label="وضعیت سفارش">' + statusOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+        + '<label class="inv-field"><span class="inv-field-label">شماره فاکتور</span><div class="box grow"><input data-pt-order-invoiceno="' + esc(o.id) + '" class="ltr-input" type="text" maxlength="24" value="' + esc(o.invoice_no || '') + '" placeholder="1405-201"></div></label>'
+        + '<label class="inv-field"><span class="inv-field-label">تاریخ شروع تولید</span><div class="box grow"><input data-pt-order-start="' + esc(o.id) + '" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۰۵" value="' + esc(jalaliStrToInput(o.production_start_date)) + '"></div></label>'
+        + '<label class="inv-field"><span class="inv-field-label">تاریخ تحویل</span><div class="box grow"><input data-pt-order-delivery="' + esc(o.id) + '" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۵" value="' + esc(jalaliStrToInput(o.delivery_date)) + '"></div></label>'
+        + '</div>'
+        + '<button type="button" class="btn ghost" data-pt="save-order" data-id="' + esc(o.id) + '">ذخیره‌ی وضعیت و تاریخ‌ها</button>'
+        + '<div class="group"><div class="group-label">تبدیل خودکار به دستور برش اپراتور</div>'
+        + '<div class="fgrid two">'
+        + '<div class="inv-field"><span class="inv-field-label">مدل جعبه (از حساب‌گر)</span><div class="sel"><select data-pt-order-model="' + esc(o.id) + '" aria-label="مدل جعبه">' + modelOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+        + '<div class="inv-field"><span class="inv-field-label">اپراتور</span><div class="sel"><select data-pt-order-operator="' + esc(o.id) + '" aria-label="اپراتور">' + opOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+        + '</div>'
+        + '<div id="ptCutPreview_' + esc(o.id) + '">' + ptCutPreviewHtml(o.id) + '</div>'
+        + '<button type="button" class="btn primary" data-pt="convert-order" data-id="' + esc(o.id) + '">تبدیل خودکار به دستور برش اپراتور</button>'
+        + (existing.length ? '<div class="hint">قبلاً ' + toFa(existing.length) + ' دستور کار برای این سفارش ساخته شده.</div>' : '')
+        + '</div>'
+        + '</div>';
+    });
+    return html;
+  }
+  function ptSettleOptions(sel) {
+    let s = '';
+    ['unpaid', 'partial', 'settled'].forEach(function (k) {
+      s += '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(PT_SETTLE_STATUS[k]) + '</option>';
+    });
+    return s;
+  }
+  function ptAdminAssemblyHtml() {
+    const assemblers = portal.users.filter(function (u) { return u.role === 'assembler' && u.approved; });
+    const modelNames = getModelIds().map(function (id) { return getModel(id).name || ''; }).filter(Boolean);
+    const dl = '<datalist id="ptModelList">' + modelNames.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('') + '</datalist>';
+    let asmOpts = '<option value="">— انتخاب مونتاژکار —</option>';
+    assemblers.forEach(function (u) { asmOpts += '<option value="' + esc(u.id) + '">' + esc(u.full_name || 'مونتاژکار') + '</option>'; });
+    let html = '<div class="card pt-card"><b class="pt-item-title">ارسال کار جدید به مونتاژکار</b>'
+      + '<div class="inv-field"><span class="inv-field-label">مونتاژکار</span><div class="sel"><select id="ptJobAssembler">' + asmOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+      + '<div class="fgrid two">'
+      + '<label class="mini"><span class="mini-label">مدل جعبه</span><div class="box"><input id="ptJobModel" list="ptModelList" type="text" maxlength="60" placeholder="مثلاً جعبه فنری"></div></label>'
+      + '<label class="mini"><span class="mini-label">تعداد</span><div class="box"><input id="ptJobQty" inputmode="numeric" placeholder="۰"></div></label>'
+      + '<label class="mini"><span class="mini-label">دستمزد هر جعبه (تومان)</span><div class="box"><input id="ptJobWage" inputmode="numeric" placeholder="۰"></div></label>'
+      + '<label class="mini"><span class="mini-label">جمع دستمزد (خودکار)</span><div class="box"><input id="ptJobTotal" inputmode="numeric" placeholder="۰"></div></label>'
+      + '</div>'
+      + dl
+      + '<div class="fgrid two">'
+      + '<label class="mini"><span class="mini-label">تاریخ ورود انبار</span><div class="box"><input id="ptJobIn" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۰۵"></div></label>'
+      + '<label class="mini"><span class="mini-label">تاریخ خروج انبار</span><div class="box"><input id="ptJobOut" type="text" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۱۵"></div></label>'
+      + '</div>'
+      + '<label class="inv-field"><span class="inv-field-label">توضیحات تکمیلی</span><textarea id="ptJobNotes" class="inv-note-input" rows="2" placeholder="جزئیات کار..."></textarea></label>'
+      + '<div class="fgrid three">'
+      + '<div class="inv-field"><span class="inv-field-label">وضعیت تسویه</span><div class="sel"><select id="ptJobSettle">' + ptSettleOptions('unpaid') + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+      + '<label class="mini"><span class="mini-label">مبلغ تسویه‌شده</span><div class="box"><input id="ptJobSettled" inputmode="numeric" placeholder="۰"></div></label>'
+      + '<label class="mini"><span class="mini-label">ماه (مثلاً ۱۴۰۵/۱۰)</span><div class="box"><input id="ptJobMonth" type="text" inputmode="numeric" placeholder="' + esc(toFa(todayStr().slice(0, 7).replace('-', '/'))) + '"></div></label>'
+      + '</div>'
+      + '<label class="inv-field"><span class="inv-field-label">نحوه‌ی تسویه</span><div class="box grow"><input id="ptJobMethod" type="text" maxlength="60" placeholder="کارت به کارت / نقدی"></div></label>'
+      + '<button type="button" class="btn primary" data-pt="create-job">ارسال کار به مونتاژکار</button>'
+      + '</div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">کارهای مونتاژ (' + toFa(portal.jobs.length) + ')</b>';
+    if (!portal.jobs.length) html += '<div class="pt-empty">هنوز کار مونتاژی ثبت نشده.</div>';
+    portal.jobs.forEach(function (j) {
+      const ss = j.settlement_status || 'unpaid';
+      html += '<div class="pt-item" data-job-id="' + esc(j.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(ptUserName(j.assembler_id)) + ' — ' + esc(j.box_model || '') + ' × ' + fmtNum(parseNum(j.qty)) + '</span>'
+        + '<span class="pt-pill ' + (ss === 'settled' ? 'good' : (ss === 'partial' ? 'warn' : '')) + '">' + esc(PT_SETTLE_STATUS[ss] || ss) + '</span></div>'
+        + '<div class="pt-item-meta">دستمزد هر جعبه: ' + fmtT(parseNum(j.unit_wage)) + ' · جمع: <b>' + fmtT(parseNum(j.total_wage)) + ' تومان</b>'
+        + (j.month_key ? ' · ماه: ' + esc(toFa(j.month_key)) : '') + '</div>'
+        + '<div class="pt-item-meta">ورود انبار: ' + esc(j.warehouse_in_date ? dateFa(gregIsoDateToJalaliStr(j.warehouse_in_date)) : '—') + ' · خروج انبار: ' + esc(j.warehouse_out_date ? dateFa(gregIsoDateToJalaliStr(j.warehouse_out_date)) : '—') + '</div>'
+        + (j.notes ? '<div class="pt-item-meta">توضیحات: ' + esc(j.notes) + '</div>' : '')
+        + '<div class="fgrid three">'
+        + '<div class="inv-field"><span class="inv-field-label">تسویه</span><div class="sel"><select data-pt-job-status="' + esc(j.id) + '">' + ptSettleOptions(ss) + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+        + '<label class="mini"><span class="mini-label">تسویه‌شده</span><div class="box"><input data-pt-job-settled="' + esc(j.id) + '" inputmode="numeric" value="' + fmtNum(parseNum(j.settled_amount)) + '"></div></label>'
+        + '<label class="mini"><span class="mini-label">نحوه‌ی تسویه</span><div class="box"><input data-pt-job-method="' + esc(j.id) + '" type="text" value="' + esc(j.settlement_method || '') + '"></div></label>'
+        + '</div>'
+        + '<button type="button" class="btn ghost" data-pt="save-job" data-id="' + esc(j.id) + '">ذخیره‌ی تسویه</button>'
+        + '</div>';
+    });
+    html += '</div>';
+    const unresolved = portal.shortages.filter(function (s) { return !s.resolved; }).length;
+    html += '<div class="card pt-card"><div class="pt-row"><b class="pt-item-title">گزارش‌های کسری</b><span class="pt-pill bad">' + toFa(unresolved) + ' حل‌نشده</span></div>';
+    if (!portal.shortages.length) html += '<div class="pt-empty">گزارش کسری ثبت نشده.</div>';
+    portal.shortages.forEach(function (s) {
+      const job = portal.jobs.filter(function (j) { return j.id === s.job_id; })[0];
+      html += '<div class="pt-item" data-shortage-id="' + esc(s.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(ptUserName(s.assembler_id)) + ' — ' + esc(PT_ITEM_TYPES[s.item_type] || s.item_type) + (s.item_name ? ': ' + esc(s.item_name) : '') + '</span>'
+        + (s.resolved ? '<span class="pt-pill good">حل شد</span>' : '<span class="pt-pill bad">کسری</span>') + '</div>'
+        + '<div class="pt-item-meta">' + (s.missing_qty > 0 ? 'تعداد کم: <b>' + fmtNum(parseNum(s.missing_qty)) + '</b> · ' : '')
+        + 'کار: ' + esc(job ? ((job.box_model || '') + ' × ' + fmtNum(parseNum(job.qty))) : '—') + ' · ' + esc(ptDateTimeFromIso(s.created_at)) + '</div>'
+        + (s.note ? '<div class="pt-item-meta">یادداشت: ' + esc(s.note) + '</div>' : '')
+        + (s.resolved ? '' : '<button type="button" class="chip key" data-pt="resolve-shortage" data-id="' + esc(s.id) + '">حل شد</button>')
+        + '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+  function ptTaskCardHtml(t, showOperator) {
+    const st = t.status || 'pending';
+    return '<div class="pt-item" data-task-id="' + esc(t.id) + '">'
+      + '<div class="pt-item-head"><span class="pt-item-title">' + esc(t.file_name || t.part_name || 'دستور کار') + '</span>'
+      + '<span class="pt-pill ' + (st === 'done' ? 'good' : (st === 'cutting' ? 'warn' : '')) + '">' + esc(PT_TASK_STATUS[st] || st) + '</span></div>'
+      + '<div class="pt-item-meta">'
+      + (t.part_name ? 'قطعه: <b>' + esc(t.part_name) + '</b> · ' : '')
+      + 'جنس: <b>' + esc(t.material || '—') + '</b> · تعداد ورق: <b>' + fmtNum(parseNum(t.sheet_qty) || 1) + ' ورق</b>'
+      + (parseNum(t.sheets_needed) > 0 ? ' (دقیق: ' + fmtNum(parseNum(t.sheets_needed)) + ')' : '')
+      + '</div>'
+      + '<div class="pt-item-meta">سرعت: <b>' + (parseNum(t.laser_speed) > 0 ? fmtNum(parseNum(t.laser_speed)) : '—') + '</b> · قدرت: <b>' + (parseNum(t.laser_power) > 0 ? fmtNum(parseNum(t.laser_power)) + '٪' : '—')
+      + '</b> · فاصله دو هد: <b>' + fmtNum(parseNum(t.head_spacing_cm)) + ' cm</b></div>'
+      + (showOperator ? '<div class="pt-item-meta">اپراتور: ' + esc(t.operator_id ? ptUserName(t.operator_id) : 'بدون اپراتور') + ' · ' + esc(ptDateTimeFromIso(t.created_at)) + '</div>' : '')
+      + (t.notes ? '<div class="pt-item-meta">توضیحات: ' + esc(t.notes) + '</div>' : '')
+      + (t.completed_at ? '<div class="pt-item-meta">انجام شد: ' + esc(ptDateTimeFromIso(t.completed_at)) + '</div>' : '')
+      + '</div>';
+  }
+  function ptAdminOperatorHtml() {
+    const operators = portal.users.filter(function (u) { return u.role === 'operator' && u.approved; });
+    let opOpts = '<option value="">— بدون اپراتور —</option>';
+    operators.forEach(function (u) { opOpts += '<option value="' + esc(u.id) + '">' + esc(u.full_name || 'اپراتور') + '</option>'; });
+    let html = '<div class="card pt-card"><b class="pt-item-title">دستور کار جدید لیزر</b>'
+      + '<div class="inv-field"><span class="inv-field-label">اپراتور</span><div class="sel"><select id="ptTaskOperator">' + opOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+      + '<div class="fgrid two">'
+      + '<label class="mini"><span class="mini-label">نام قطعه / فایل</span><div class="box"><input id="ptTaskFile" type="text" maxlength="80" placeholder="مثلاً جعبه فنری — کفی"></div></label>'
+      + '<label class="mini"><span class="mini-label">نام قطعه</span><div class="box"><input id="ptTaskPart" type="text" maxlength="60" placeholder="کفی"></div></label>'
+      + '<label class="mini"><span class="mini-label">جنس مصرفی</span><div class="box"><input id="ptTaskMat" type="text" maxlength="60" placeholder="MDF ۳ میل دو رو"></div></label>'
+      + '<label class="mini"><span class="mini-label">تعداد ورق</span><div class="box"><input id="ptTaskSheets" inputmode="numeric" placeholder="۱"></div></label>'
+      + '<label class="mini"><span class="mini-label">سرعت</span><div class="box"><input id="ptTaskSpeed" inputmode="decimal" placeholder="' + fmtNum(300) + '"></div></label>'
+      + '<label class="mini"><span class="mini-label">قدرت (٪)</span><div class="box"><input id="ptTaskPower" inputmode="decimal" placeholder="' + fmtNum(60) + '"></div></label>'
+      + '<label class="mini"><span class="mini-label">فاصله دو هد (cm)</span><div class="box"><input id="ptTaskHead" inputmode="decimal" placeholder="' + fmtNum(getDefaultHeadSpacing()) + '"></div></label>'
+      + '</div>'
+      + '<label class="inv-field"><span class="inv-field-label">توضیحات</span><textarea id="ptTaskNotes" class="inv-note-input" rows="2"></textarea></label>'
+      + '<button type="button" class="btn primary" data-pt="create-task">افزودن دستور کار</button></div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">دستور کارها (' + toFa(portal.tasks.length) + ')</b>';
+    if (!portal.tasks.length) html += '<div class="pt-empty">هنوز دستور کاری ثبت نشده.</div>';
+    portal.tasks.forEach(function (t) {
+      html += ptTaskCardHtml(t, true)
+        .replace(/<\/div>$/, '<div class="pt-row"><button type="button" class="chip danger sm" data-pt="delete-task" data-id="' + esc(t.id) + '">حذف</button></div></div>');
+    });
+    html += '</div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">شیفت‌های ورود و خروج اپراتورها (' + toFa(portal.shifts.length) + ')</b>';
+    if (!portal.shifts.length) html += '<div class="pt-empty">هنوز شیفتی ثبت نشده.</div>';
+    portal.shifts.forEach(function (s) {
+      html += '<div class="pt-item" data-shift-id="' + esc(s.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(ptUserName(s.operator_id)) + '</span>'
+        + (s.clock_out ? '<span class="pt-pill">' + esc(ptDurationText(s.clock_in, s.clock_out)) + '</span>' : '<span class="pt-pill good">در حال کار</span>') + '</div>'
+        + '<div class="pt-item-meta">ورود: <b>' + esc(ptDateTimeFromIso(s.clock_in)) + '</b> · خروج: <b>' + (s.clock_out ? esc(ptDateTimeFromIso(s.clock_out)) : '—') + '</b></div>'
+        + '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+  function ptThreadHtml(thread, isAdminThread, title) {
+    let html = '<div class="card pt-card">';
+    html += '<div class="pt-row">' + (isAdminThread ? '<button type="button" class="chip sm" data-pt="chat-back">بازگشت به لیست</button>' : '') + '<b class="pt-item-title">' + esc(title) + '</b></div>';
+    html += '<div class="pt-thread" id="ptThread">';
+    if (!thread.length) html += '<div class="pt-empty">هنوز پیامی رد و بدل نشده؛ اولین پیام را بنویس.</div>';
+    thread.forEach(function (m) {
+      const mine = isAdminThread ? m.sender_role === 'admin' : m.sender_role !== 'admin';
+      const who = mine ? 'شما' : (isAdminThread ? 'کاربر' : 'مدیریت');
+      html += '<div class="pt-bubble ' + (mine ? 'me' : 'them') + '">' + esc(m.body) + '<span class="pt-bubble-time">' + esc(who) + ' · ' + esc(ptDateTimeFromIso(m.created_at)) + '</span></div>';
+    });
+    html += '</div>'
+      + '<div class="pt-chat-input"><div class="box"><input id="ptMsgInput" type="text" maxlength="1000" autocomplete="off" placeholder="پیامت را بنویس..."></div>'
+      + '<button type="button" class="btn primary" data-pt="send-msg">ارسال</button></div>'
+      + '</div>';
+    return html;
+  }
+  function ptAdminChatHtml() {
+    if (portal.chatWith) {
+      const u = portal.users.filter(function (x) { return x.id === portal.chatWith; })[0];
+      const thread = portal.messages.filter(function (m) { return m.user_id === portal.chatWith; });
+      const title = u ? ((u.full_name || 'کاربر') + ' · ' + (PT_ROLE_LABELS[u.role] || u.role || '')) : 'گفتگو';
+      return ptThreadHtml(thread, true, title);
+    }
+    const users = portal.users.filter(function (u) { return u.id !== portal.profile.id; });
+    let html = '<div class="card pt-card"><b class="pt-item-title">گفتگوی ۱به‌۱ با کاربران</b><div class="hint">پیام‌های خوانده‌نشده با شمارنده‌ی قرمز مشخص می‌شوند.</div></div>';
+    if (!users.length) html += '<div class="card pt-card"><div class="pt-empty">کاربری ثبت نشده.</div></div>';
+    users.forEach(function (u) {
+      const msgs = portal.messages.filter(function (m) { return m.user_id === u.id; });
+      const last = msgs.length ? msgs[msgs.length - 1] : null;
+      const unread = msgs.filter(function (m) { return m.sender_role !== 'admin' && !m.read_by_admin; }).length;
+      html += '<div class="pt-item" data-chat-user="' + esc(u.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(u.full_name || 'کاربر') + '</span>'
+        + '<span class="pt-pill">' + esc(PT_ROLE_LABELS[u.role] || u.role || '') + '</span>'
+        + (unread > 0 ? '<span class="pt-badge">' + toFa(unread) + '</span>' : '') + '</div>'
+        + '<div class="pt-item-meta">' + (last ? esc(String(last.body).slice(0, 90)) + ' · ' + esc(ptDateTimeFromIso(last.created_at)) : 'بدون پیام') + '</div>'
+        + '<button type="button" class="btn ghost" data-pt="chat-open" data-id="' + esc(u.id) + '">گفتگو</button>'
+        + '</div>';
+    });
+    return html;
+  }
+
+  /* ---- customer sections ---- */
+  function ptCustomerSectionHtml(sec) {
+    if (sec === 'catalog') return ptCustomerCatalogHtml();
+    if (sec === 'orders') return ptCustomerOrdersHtml();
+    if (sec === 'chat') return ptThreadHtml(portal.thread, false, 'چت با مدیریت');
+    return '';
+  }
+  function ptCustomerCatalogHtml() {
+    let html = '';
+    const pr = portal.orderProduct ? portal.products.filter(function (x) { return x.id === portal.orderProduct; })[0] : null;
+    if (pr) html += ptCustomerOrderFormHtml(pr);
+    html += '<div class="card pt-card"><b class="pt-item-title">محصولات معین</b>';
+    if (!portal.products.length) html += '<div class="pt-empty">هنوز محصول فعالی ثبت نشده.</div>';
+    html += '</div>';
+    portal.products.forEach(function (x) {
+      html += '<div class="card pt-card pt-item" data-product-id="' + esc(x.id) + '">'
+        + (x.image_url ? '<img class="pt-prod-img" src="' + esc(x.image_url) + '" alt="' + esc(x.name || 'محصول') + '">' : '')
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(x.name || '') + '</span><span class="pt-pill">' + fmtT(parseNum(x.sell_price)) + ' تومان</span></div>'
+        + (x.specs ? '<div class="pt-item-meta">' + esc(x.specs) + '</div>' : '')
+        + '<button type="button" class="btn primary" data-pt="order-product" data-id="' + esc(x.id) + '">ثبت سفارش</button>'
+        + '</div>';
+    });
+    return html;
+  }
+  function ptCustomerOrderFormHtml(pr) {
+    const p = portal.profile;
+    return '<div class="card pt-card" id="ptOrderFormCard">'
+      + '<div class="pt-item-head"><span class="pt-item-title">ثبت سفارش: ' + esc(pr.name || '') + '</span><button type="button" class="chip sm" data-pt="cancel-order">بستن</button></div>'
+      + '<div class="fgrid two">'
+      + '<label class="mini"><span class="mini-label">تعداد (جعبه)</span><div class="box"><input id="ptOrdQty" inputmode="numeric" placeholder="۱" value="۱"></div></label>'
+      + '<label class="mini"><span class="mini-label">فی هر عدد (تومان)</span><div class="box"><input id="ptOrdUnit" inputmode="numeric" value="' + fmtNum(parseNum(pr.sell_price)) + '"></div></label>'
+      + '</div>'
+      + '<div class="hint" id="ptOrdTotalHint"></div>'
+      + '<label class="inv-field"><span class="inv-field-label">نام خریدار</span><div class="box grow"><input id="ptOrdName" type="text" maxlength="60" value="' + esc(p.full_name || '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">تلفن</span><div class="box grow"><input id="ptOrdPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" value="' + esc(p.phone || '') + '"></div></label>'
+      + '<label class="inv-field"><span class="inv-field-label">آدرس</span><textarea id="ptOrdAddr" class="inv-note-input" rows="2" placeholder="آدرس تحویل"></textarea></label>'
+      + '<label class="inv-field"><span class="inv-field-label">توضیحات اضافه</span><textarea id="ptOrdNotes" class="inv-note-input" rows="2" placeholder="مثلاً رنگ یا زمان تحویل"></textarea></label>'
+      + '<button type="button" class="btn primary" data-pt="submit-order">ثبت سفارش</button>'
+      + '</div>';
+  }
+  function buildOrderInvoiceData(order) {
+    const shop = invShop();
+    const qty = parseNum(order.qty) || 1;
+    const unit = parseNum(order.unit_price);
+    const total = parseNum(order.total_price) || Math.round(qty * unit);
+    let dateStr = order.created_at ? ptJalaliFromDateObj(new Date(order.created_at)) : todayStr();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) dateStr = todayStr();
+    const st = order.status === 'delivered' ? 'paid' : 'unpaid';
+    const num = String(order.invoice_no || '').trim() || ('سفارش-' + String(order.id || '').slice(0, 6));
+    const deliveryFa = order.delivery_date ? dateFa(gregIsoDateToJalaliStr(order.delivery_date)) : '';
+    const startFa = order.production_start_date ? dateFa(gregIsoDateToJalaliStr(order.production_start_date)) : '';
+    const noteParts = [];
+    if (order.buyer_address) noteParts.push('آدرس: ' + order.buyer_address);
+    if (startFa) noteParts.push('شروع تولید: ' + startFa);
+    if (order.notes) noteParts.push(order.notes);
+    const rows = [{ name: order.product_name || 'کالا', qty: qty, unitPrice: unit, total: total }];
+    return {
+      docType: 'sale', docLabel: 'فاکتور فروش', customerLabel: 'خریدار',
+      shopName: shop.name || INV_DEF.shopName, shopPhone: shop.phone || '', shopAddress: shop.address || '',
+      cardNumber: shop.cardNumber || '', accountNumber: shop.accountNumber || '',
+      footerText: shop.footerText || INV_DEF.footerText,
+      logo: shop.logo || '', stamp: shop.stamp || '', sign: shop.sign || '', stampAuto: shop.stampAuto,
+      number: num, date: dateStr, dateLabel: dateFa(dateStr), dateSlash: invPrintDate(dateStr),
+      status: st, statusLabel: INV_STATUS_LABELS[st] || INV_STATUS_LABELS.unpaid,
+      settleDue: deliveryFa ? ('تحویل: ' + deliveryFa) : '',
+      customer: order.buyer_name || '', customerPhone: order.buyer_phone || '',
+      note: noteParts.join(' · '),
+      rows: rows, subtotal: total, discount: 0, roundOff: 0, cheque: 0, cash: 0, payable: total,
+      unsettled: { count: 0, sum: 0 }
+    };
+  }
+  function ptCustomerOrdersHtml() {
+    let html = '';
+    if (portal.invoiceOrderId) {
+      const invOrder = portal.orders.filter(function (o) { return o.id === portal.invoiceOrderId; })[0];
+      if (invOrder) {
+        const d = buildOrderInvoiceData(invOrder);
+        html += '<section class="card preview-card" id="portalInvoiceCard">'
+          + '<div class="pt-row"><b class="pt-item-title">فاکتور اختصاصی سفارش</b><button type="button" class="chip sm" data-pt="close-invoice">بستن</button></div>'
+          + '<div class="inv-preview" id="portalInvPreview">' + invoicePreviewHtml(d) + '</div>'
+          + '<button type="button" class="btn primary" data-pt="download-invoice" data-id="' + esc(invOrder.id) + '"><svg class="gico" aria-hidden="true"><use href="#gi-download"></use></svg>دانلود تصویر فاکتور (PNG)</button>'
+          + '<div class="hint" id="portalInvMsg"></div>'
+          + '</section>';
+      }
+    }
+    html += '<div class="card pt-card"><b class="pt-item-title">سفارش‌های من</b>';
+    if (!portal.orders.length) html += '<div class="pt-empty">هنوز سفارشی ثبت نکرده‌اید.</div>';
+    html += '</div>';
+    portal.orders.forEach(function (o) {
+      const st = o.status || 'pending';
+      html += '<div class="pt-item" data-order-id="' + esc(o.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(o.product_name || 'محصول') + ' × ' + fmtNum(parseNum(o.qty)) + '</span>'
+        + '<span class="pt-pill ' + ptOrderPillClass(st) + '">' + esc(PT_ORDER_STATUS[st] || st) + '</span></div>'
+        + '<div class="pt-item-meta">جمع: <b>' + fmtT(parseNum(o.total_price)) + ' تومان</b> · ثبت: ' + esc(ptDateFromIso(o.created_at)) + '</div>'
+        + '<div class="pt-item-meta">تاریخ شروع تولید: <b>' + esc(o.production_start_date ? dateFa(gregIsoDateToJalaliStr(o.production_start_date)) : 'تعیین نشده') + '</b>'
+        + ' · تاریخ تحویل: <b>' + esc(o.delivery_date ? dateFa(gregIsoDateToJalaliStr(o.delivery_date)) : 'تعیین نشده') + '</b></div>'
+        + (o.invoice_no ? '<div class="pt-item-meta">شماره فاکتور: <b>' + esc(toFa(o.invoice_no)) + '</b></div>' : '')
+        + (o.notes ? '<div class="pt-item-meta">توضیحات: ' + esc(o.notes) + '</div>' : '')
+        + '<button type="button" class="btn ghost" data-pt="show-invoice" data-id="' + esc(o.id) + '">مشاهده و دانلود فاکتور اختصاصی</button>'
+        + '</div>';
+    });
+    return html;
+  }
+
+  /* ---- assembler sections ---- */
+  function ptAssemblerSectionHtml(sec) {
+    if (sec === 'jobs') return ptAssemblerJobsHtml();
+    if (sec === 'shortage') return ptAssemblerShortageHtml();
+    if (sec === 'chat') return ptThreadHtml(portal.thread, false, 'چت با مدیریت');
+    return '';
+  }
+  function ptAssemblerJobsHtml() {
+    const months = {};
+    portal.jobs.forEach(function (j) {
+      const mk = j.month_key || (j.created_at ? ptJalaliFromDateObj(new Date(j.created_at)).slice(0, 7) : '');
+      if (!months[mk]) months[mk] = { wage: 0, settled: 0, count: 0 };
+      months[mk].wage += parseNum(j.total_wage);
+      months[mk].settled += parseNum(j.settled_amount);
+      months[mk].count++;
+    });
+    const mkeys = Object.keys(months);
+    let html = '<div class="card pt-card"><b class="pt-item-title">حساب ماهانه</b>';
+    if (!mkeys.length) html += '<div class="pt-empty">هنوز کاری برای شما ثبت نشده.</div>';
+    mkeys.forEach(function (mk) {
+      const x = months[mk];
+      const label = /^\d{4}-\d{2}$/.test(mk) ? monthLabel(mk) : (toFa(mk) || '—');
+      html += '<div class="pt-item-meta"><b>' + esc(label) + '</b>: دستمزد ' + fmtT(x.wage) + ' · تسویه‌شده ' + fmtT(x.settled)
+        + ' · باقی‌مانده <b>' + fmtT(Math.max(0, x.wage - x.settled)) + ' تومان</b>' + (x.settled > 0 ? '' : '') + '</div>';
+    });
+    html += '</div>';
+    if (!portal.jobs.length) return html;
+    portal.jobs.forEach(function (j) {
+      const ss = j.settlement_status || 'unpaid';
+      html += '<div class="pt-item" data-job-id="' + esc(j.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(j.box_model || '') + ' × ' + fmtNum(parseNum(j.qty)) + '</span>'
+        + '<span class="pt-pill ' + (ss === 'settled' ? 'good' : (ss === 'partial' ? 'warn' : '')) + '">' + esc(PT_SETTLE_STATUS[ss] || ss) + '</span></div>'
+        + '<div class="pt-item-meta">دستمزد هر جعبه: ' + fmtT(parseNum(j.unit_wage)) + ' · جمع: <b>' + fmtT(parseNum(j.total_wage)) + ' تومان</b></div>'
+        + '<div class="pt-item-meta">تاریخ ورود انبار: <b>' + esc(j.warehouse_in_date ? dateFa(gregIsoDateToJalaliStr(j.warehouse_in_date)) : '—')
+        + '</b> · تاریخ خروج انبار: <b>' + esc(j.warehouse_out_date ? dateFa(gregIsoDateToJalaliStr(j.warehouse_out_date)) : '—') + '</b></div>'
+        + '<div class="pt-item-meta">تسویه‌شده: ' + fmtT(parseNum(j.settled_amount)) + ' تومان' + (j.settlement_method ? ' · نحوه‌ی تسویه: ' + esc(j.settlement_method) : '') + '</div>'
+        + (j.notes ? '<div class="pt-item-meta">توضیحات: ' + esc(j.notes) + '</div>' : '')
+        + '</div>';
+    });
+    return html;
+  }
+  function ptAssemblerShortageHtml() {
+    const shType = portal.shType || 'part';
+    let jobOpts = '<option value="">— بدون کار مشخص —</option>';
+    portal.jobs.forEach(function (j) {
+      jobOpts += '<option value="' + esc(j.id) + '">' + esc((j.box_model || 'کار') + ' × ' + fmtNum(parseNum(j.qty))) + '</option>';
+    });
+    let typeChips = '';
+    ['part', 'glue', 'cellophane', 'other'].forEach(function (k) {
+      typeChips += '<button type="button" class="chip sm" data-pt="sh-type" data-id="' + k + '" aria-pressed="' + (shType === k) + '">' + esc(PT_ITEM_TYPES[k]) + '</button>';
+    });
+    let html = '<div class="card pt-card"><b class="pt-item-title">اعلام کسری به مدیریت</b>'
+      + '<div class="inv-field"><span class="inv-field-label">کار</span><div class="sel"><select id="ptShJob">' + jobOpts + '</select><svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div></div>'
+      + '<div class="group"><div class="group-label">نوع کسری</div><div class="chips">' + typeChips + '</div></div>'
+      + (shType === 'part' || shType === 'other'
+        ? '<div class="fgrid two">'
+          + '<label class="mini"><span class="mini-label">نام قطعه</span><div class="box"><input id="ptShName" type="text" maxlength="40" placeholder="مثلاً کفی"></div></label>'
+          + '<label class="mini"><span class="mini-label">تعداد کم</span><div class="box"><input id="ptShQty" inputmode="numeric" placeholder="۰"></div></label>'
+          + '</div>'
+        : '')
+      + '<label class="inv-field"><span class="inv-field-label">توضیحات (اختیاری)</span><div class="box grow"><input id="ptShNote" type="text" maxlength="120" placeholder="مثلاً برای کار ۵۰۰۰ عددی"></div></label>'
+      + '<div class="pt-row">'
+      + '<button type="button" class="btn primary" data-pt="send-shortage">ارسال گزارش کسری</button>'
+      + '<button type="button" class="chip danger sm" data-pt="quick-shortage" data-id="glue">چسب ۱۲۳ تمام شد</button>'
+      + '<button type="button" class="chip danger sm" data-pt="quick-shortage" data-id="cellophane">سلفون تمام شد</button>'
+      + '</div></div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">گزارش‌های کسری من (' + toFa(portal.shortages.length) + ')</b>';
+    if (!portal.shortages.length) html += '<div class="pt-empty">هنوز گزارش کسری نفرستاده‌اید.</div>';
+    portal.shortages.forEach(function (s) {
+      html += '<div class="pt-item" data-shortage-id="' + esc(s.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(PT_ITEM_TYPES[s.item_type] || s.item_type) + (s.item_name ? ': ' + esc(s.item_name) : '') + (s.missing_qty > 0 ? ' × ' + fmtNum(parseNum(s.missing_qty)) : '') + '</span>'
+        + (s.resolved ? '<span class="pt-pill good">حل شد</span>' : '<span class="pt-pill bad">در انتظار بررسی</span>') + '</div>'
+        + '<div class="pt-item-meta">' + esc(ptDateTimeFromIso(s.created_at)) + (s.note ? ' · ' + esc(s.note) : '') + '</div>'
+        + '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  /* ---- operator sections ---- */
+  function ptOperatorSectionHtml(sec) {
+    if (sec === 'tasks') return ptOperatorTasksHtml();
+    if (sec === 'shifts') return ptOperatorShiftsHtml();
+    if (sec === 'chat') return ptThreadHtml(portal.thread, false, 'چت با مدیریت');
+    return '';
+  }
+  function ptOperatorTasksHtml() {
+    let html = '<div class="card pt-card"><b class="pt-item-title">دستور کارهای برش من (' + toFa(portal.tasks.length) + ')</b>'
+      + '<div class="hint">فاصله‌ی دو هد و سرعت و قدرت هر کار از حساب‌گر کارگاه آمده است.</div></div>';
+    if (!portal.tasks.length) html += '<div class="card pt-card"><div class="pt-empty">هنوز دستور کاری برای شما ثبت نشده.</div></div>';
+    portal.tasks.forEach(function (t) {
+      const st = t.status || 'pending';
+      let extra = '';
+      if (st === 'pending') extra += '<button type="button" class="btn primary" data-pt="task-start" data-id="' + esc(t.id) + '">شروع برش</button>';
+      if (st !== 'done') extra += '<button type="button" class="btn ghost" data-pt="task-done" data-id="' + esc(t.id) + '">انجام شد</button>';
+      html += ptTaskCardHtml(t, false).replace(/<\/div>$/, '<div class="pt-row">' + extra + '</div></div>');
+    });
+    return html;
+  }
+  function ptOperatorShiftsHtml() {
+    let open = null;
+    portal.shifts.forEach(function (s) { if (!s.clock_out) open = s; });
+    let html = '<div class="card pt-card"><b class="pt-item-title">ثبت ساعت کار</b>'
+      + '<div class="pt-sub">' + (open ? ('شیفت باز از ' + esc(ptDateTimeFromIso(open.clock_in)) + ' — موقع رفتن «ثبت ساعت خروج» را بزن.') : 'الان شیفت بازی نداری؛ موقع شروع کار «ثبت ساعت ورود» را بزن.') + '</div>'
+      + '<div class="fgrid two">'
+      + '<button type="button" class="btn primary" data-pt="clock-in">ثبت ساعت ورود</button>'
+      + '<button type="button" class="btn ghost" data-pt="clock-out">ثبت ساعت خروج</button>'
+      + '</div>'
+      + '<div class="hint">زمان ثبت‌شده: ' + esc(ptDateTimeFromIso(new Date().toISOString())) + '</div>'
+      + '</div>';
+    html += '<div class="card pt-card"><b class="pt-item-title">شیفت‌های من (' + toFa(portal.shifts.length) + ')</b>';
+    if (!portal.shifts.length) html += '<div class="pt-empty">هنوز شیفتی ثبت نشده.</div>';
+    portal.shifts.forEach(function (s) {
+      html += '<div class="pt-item" data-shift-id="' + esc(s.id) + '">'
+        + '<div class="pt-item-head"><span class="pt-item-title">' + esc(ptDateFromIso(s.clock_in)) + '</span>'
+        + (s.clock_out ? '<span class="pt-pill">' + esc(ptDurationText(s.clock_in, s.clock_out)) + '</span>' : '<span class="pt-pill good">در حال کار</span>') + '</div>'
+        + '<div class="pt-item-meta">ورود: <b>' + esc(ptTimeFromIso(s.clock_in)) + '</b> · خروج: <b>' + (s.clock_out ? esc(ptTimeFromIso(s.clock_out)) : '—') + '</b></div>'
+        + '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  /* ================= portal actions ================= */
+  function ptSubmitAuth() {
+    if (portal.busy) return;
+    const email = String(($('ptEmail') && $('ptEmail').value) || '').trim();
+    const pass = String(($('ptPass') && $('ptPass').value) || '');
+    portal.authEmail = email;
+    if (!email || !pass) { portal.authMsg = 'ایمیل و رمز عبور را وارد کن.'; portal.authMsgKind = 'err'; renderPortal(); return; }
+    if (portal.authTab === 'signup') {
+      const name = String(($('ptName') && $('ptName').value) || '').trim();
+      const phone = String(($('ptPhone') && $('ptPhone').value) || '').trim();
+      portal.authName = name; portal.authPhone = phone;
+      if (!name) { portal.authMsg = 'نام کامل را وارد کن.'; portal.authMsgKind = 'err'; renderPortal(); return; }
+      if (pass.length < 6) { portal.authMsg = 'رمز عبور باید حداقل ۶ کاراکتر باشد.'; portal.authMsgKind = 'err'; renderPortal(); return; }
+      portal.busy = true;
+      ptDoSignup(email, pass, name, phone).catch(function (err) {
+        portal.authMsg = ptErrText(err); portal.authMsgKind = 'err';
+      }).then(function () { portal.busy = false; renderPortal(); });
+    } else {
+      portal.busy = true;
+      ptDoLogin(email, pass).catch(function (err) {
+        portal.authMsg = ptErrText(err); portal.authMsgKind = 'err';
+      }).then(function () { portal.busy = false; renderPortal(); });
+    }
+  }
+  function ptSaveProduct() {
+    const name = String(($('ptProdName') && $('ptProdName').value) || '').trim();
+    if (!name) { portal.msg = 'نام محصول را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const payload = {
+      name: name,
+      specs: String(($('ptProdSpecs') && $('ptProdSpecs').value) || '').trim(),
+      image_url: String(($('ptProdImage') && $('ptProdImage').value) || '').trim(),
+      sell_price: parseNum($('ptProdPrice') ? $('ptProdPrice').value : ''),
+      active: !!($('ptProdActive') && $('ptProdActive').checked),
+      sort_order: Math.round(parseNum($('ptProdSort') ? $('ptProdSort').value : ''))
+    };
+    const ed = portal.editingProduct;
+    const req = ed ? sbRest('PATCH', 'products?id=eq.' + encodeURIComponent(ed.id), payload) : sbRest('POST', 'products', payload);
+    return req.then(function () {
+      portal.editingProduct = null;
+      return ptAfter(ed ? 'محصول ویرایش شد.' : 'محصول جدید اضافه شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptEditProduct(id) {
+    const pr = portal.products.filter(function (x) { return x.id === id; })[0];
+    if (!pr) return;
+    portal.editingProduct = pr;
+    renderPortal();
+  }
+  function ptToggleProduct(id) {
+    const pr = portal.products.filter(function (x) { return x.id === id; })[0];
+    if (!pr) return;
+    return sbRest('PATCH', 'products?id=eq.' + encodeURIComponent(id), { active: !pr.active }).then(function () {
+      return ptAfter(pr.active ? 'محصول غیرفعال شد.' : 'محصول فعال شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptProductImageFile(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const msg = $('ptProdImgMsg');
+    if (msg) msg.textContent = 'در حال کوچک کردن عکس...';
+    compressLogo(file, 480).then(function (dataUrl) {
+      const inp = $('ptProdImage');
+      if (inp) inp.value = dataUrl;
+      if (msg) msg.textContent = 'عکس کوچک شد و آماده‌ی ذخیره است.';
+      try { input.value = ''; } catch (e) {}
+    }, function () {
+      if (msg) msg.textContent = 'خواندن این عکس ممکن نشد؛ یک عکس دیگر انتخاب کن یا لینک بگذار.';
+    });
+  }
+  function ptApproveUser(uid, approve) {
+    const sel = document.querySelector('[data-pt-user-role="' + uid + '"]');
+    const role = sel ? sel.value : 'customer';
+    const payload = approve ? { approved: true, role: role } : { approved: false };
+    const u = portal.users.filter(function (x) { return x.id === uid; })[0];
+    const wasApproved = !!(u && u.approved);
+    return sbRest('PATCH', 'profiles?id=eq.' + encodeURIComponent(uid), payload).then(function () {
+      return ptAfter(approve ? ('کاربر تایید شد با نقش ' + (PT_ROLE_LABELS[role] || role) + '.') : (wasApproved ? 'تایید کاربر لغو شد.' : 'کاربر رد شد (تایید نشد).'));
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptSaveOrder(orderId) {
+    const stEl = document.querySelector('[data-pt-order-status="' + orderId + '"]');
+    const invEl = document.querySelector('[data-pt-order-invoiceno="' + orderId + '"]');
+    const startEl = document.querySelector('[data-pt-order-start="' + orderId + '"]');
+    const delEl = document.querySelector('[data-pt-order-delivery="' + orderId + '"]');
+    const startIso = parseDateInputToIso(startEl ? startEl.value : '');
+    const delIso = parseDateInputToIso(delEl ? delEl.value : '');
+    if (startEl && String(startEl.value || '').trim() && !startIso) { portal.msg = 'تاریخ شروع تولید را مثل ۱۴۰۵/۱۰/۰۵ وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    if (delEl && String(delEl.value || '').trim() && !delIso) { portal.msg = 'تاریخ تحویل را مثل ۱۴۰۵/۱۰/۱۵ وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const payload = {
+      status: stEl ? stEl.value : 'pending',
+      invoice_no: String(invEl ? invEl.value : '').trim() || null,
+      production_start_date: startIso || null,
+      delivery_date: delIso || null
+    };
+    return sbRest('PATCH', 'customer_orders?id=eq.' + encodeURIComponent(orderId), payload).then(function () {
+      return ptAfter('سفارش ذخیره شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptConvertOrder(orderId) {
+    const o = portal.orders.filter(function (x) { return x.id === orderId; })[0];
+    if (!o) return;
+    const sel = document.querySelector('[data-pt-order-model="' + orderId + '"]');
+    const modelId = (sel && sel.value) || portal.orderModels[orderId] || ptMatchModelForProduct(o.product_name);
+    if (!modelId) { portal.msg = 'مدل جعبه را انتخاب کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const opSel = document.querySelector('[data-pt-order-operator="' + orderId + '"]');
+    const operatorId = (opSel && opSel.value) ? opSel.value : null;
+    const cut = computeOrderCutTasks(modelId, parseNum(o.qty));
+    if (!cut.length) { portal.msg = 'برای این مدل قطعه‌ای با «تعداد در صفحه» در حساب‌گر ثبت نشده.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const rows = cut.map(function (t) {
+      return {
+        operator_id: operatorId, file_name: t.file_name, part_name: t.part_name, material: t.material,
+        head_spacing_cm: t.head_spacing_cm, sheets_needed: t.sheets_needed, sheet_qty: t.sheet_qty,
+        laser_speed: t.laser_speed, laser_power: t.laser_power, order_id: o.id, notes: t.notes
+      };
+    });
+    return sbRest('POST', 'operator_tasks', rows).then(function () {
+      return ptAfter(toFa(rows.length) + ' دستور برش برای اپراتور ساخته شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptSubmitOrder() {
+    const p = portal.profile;
+    const pr = portal.products.filter(function (x) { return x.id === portal.orderProduct; })[0];
+    if (!pr) { portal.msg = 'محصول را دوباره انتخاب کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const qty = parseNum($('ptOrdQty') ? $('ptOrdQty').value : '');
+    let unit = parseNum($('ptOrdUnit') ? $('ptOrdUnit').value : '');
+    if (!(qty > 0)) { portal.msg = 'تعداد را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    if (!(unit > 0)) unit = parseNum(pr.sell_price);
+    const buyerName = String($('ptOrdName') ? $('ptOrdName').value : '').trim();
+    if (!buyerName) { portal.msg = 'نام خریدار را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const payload = {
+      customer_id: p.id,
+      buyer_name: buyerName,
+      buyer_phone: String($('ptOrdPhone') ? $('ptOrdPhone').value : '').trim(),
+      buyer_address: String($('ptOrdAddr') ? $('ptOrdAddr').value : '').trim(),
+      product_id: pr.id,
+      product_name: pr.name,
+      qty: Math.round(qty),
+      unit_price: unit,
+      total_price: Math.round(qty * unit),
+      notes: String($('ptOrdNotes') ? $('ptOrdNotes').value : '').trim(),
+      status: 'pending'
+    };
+    return sbRest('POST', 'customer_orders', payload).then(function () {
+      portal.orderProduct = '';
+      portal.section = 'orders';
+      return ptAfter('سفارش شما ثبت شد؛ بعد از بررسی مدیریت، وضعیت و تاریخ‌ها اینجا نمایش داده می‌شود.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptDownloadOrderInvoice(orderId) {
+    const o = portal.orders.filter(function (x) { return x.id === orderId; })[0];
+    if (!o) return;
+    downloadInvoicePng(buildOrderInvoiceData(o), $('portalInvMsg'));
+  }
+  function ptCreateJob() {
+    const assemblerId = $('ptJobAssembler') ? $('ptJobAssembler').value : '';
+    const model = String($('ptJobModel') ? $('ptJobModel').value : '').trim();
+    const qty = parseNum($('ptJobQty') ? $('ptJobQty').value : '');
+    const wage = parseNum($('ptJobWage') ? $('ptJobWage').value : '');
+    if (!assemblerId) { portal.msg = 'مونتاژکار را انتخاب کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    if (!model) { portal.msg = 'مدل جعبه را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    if (!(qty > 0)) { portal.msg = 'تعداد جعبه را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const inIso = parseDateInputToIso($('ptJobIn') ? $('ptJobIn').value : '');
+    const outIso = parseDateInputToIso($('ptJobOut') ? $('ptJobOut').value : '');
+    const monthRaw = fromFa(String($('ptJobMonth') ? $('ptJobMonth').value : '')).replace(/[\/\.\s]+/g, '-');
+    const payload = {
+      assembler_id: assemblerId,
+      box_model: model,
+      qty: Math.round(qty),
+      unit_wage: wage,
+      total_wage: Math.round(qty * wage),
+      notes: String($('ptJobNotes') ? $('ptJobNotes').value : '').trim(),
+      warehouse_in_date: inIso || null,
+      warehouse_out_date: outIso || null,
+      settled_amount: parseNum($('ptJobSettled') ? $('ptJobSettled').value : ''),
+      settlement_status: $('ptJobSettle') ? $('ptJobSettle').value : 'unpaid',
+      settlement_method: String($('ptJobMethod') ? $('ptJobMethod').value : '').trim(),
+      month_key: monthRaw || todayStr().slice(0, 7)
+    };
+    return sbRest('POST', 'assembly_jobs', payload).then(function () {
+      return ptAfter('کار برای مونتاژکار ارسال شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptSaveJob(id) {
+    const stEl = document.querySelector('[data-pt-job-status="' + id + '"]');
+    const setEl = document.querySelector('[data-pt-job-settled="' + id + '"]');
+    const mEl = document.querySelector('[data-pt-job-method="' + id + '"]');
+    const payload = {
+      settlement_status: stEl ? stEl.value : 'unpaid',
+      settled_amount: parseNum(setEl ? setEl.value : ''),
+      settlement_method: String(mEl ? mEl.value : '').trim()
+    };
+    return sbRest('PATCH', 'assembly_jobs?id=eq.' + encodeURIComponent(id), payload).then(function () {
+      return ptAfter('تسویه‌ی کار ذخیره شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptResolveShortage(id) {
+    return sbRest('PATCH', 'shortage_reports?id=eq.' + encodeURIComponent(id), { resolved: true }).then(function () {
+      return ptAfter('گزارش کسری حل‌شده علامت خورد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptSendShortage(type) {
+    const p = portal.profile;
+    const jobId = $('ptShJob') ? $('ptShJob').value : '';
+    const note = String($('ptShNote') ? $('ptShNote').value : '').trim();
+    const name = String($('ptShName') ? $('ptShName').value : '').trim();
+    const qty = parseNum($('ptShQty') ? $('ptShQty').value : '');
+    if (type === 'part' && !name) { portal.msg = 'نام قطعه‌ای که کم آمده را بنویس.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const itemName = type === 'part' ? name : (type === 'glue' ? 'چسب ۱۲۳' : (type === 'cellophane' ? 'سلفون' : name));
+    const payload = {
+      assembler_id: p.id,
+      job_id: jobId || null,
+      item_type: type,
+      item_name: itemName || null,
+      missing_qty: type === 'part' ? Math.round(qty) : 0,
+      note: note,
+      resolved: false
+    };
+    return sbRest('POST', 'shortage_reports', payload).then(function () {
+      return ptAfter('گزارش کسری برای مدیریت ارسال شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptCreateTask() {
+    const operatorId = $('ptTaskOperator') ? $('ptTaskOperator').value : '';
+    const part = String($('ptTaskPart') ? $('ptTaskPart').value : '').trim();
+    let file = String($('ptTaskFile') ? $('ptTaskFile').value : '').trim();
+    if (!file) file = part;
+    if (!file) { portal.msg = 'نام قطعه یا فایل را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const mat = String($('ptTaskMat') ? $('ptTaskMat').value : '').trim();
+    if (!mat) { portal.msg = 'جنس مصرفی را وارد کن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    const sheets = Math.max(1, Math.round(parseNum($('ptTaskSheets') ? $('ptTaskSheets').value : '') || 1));
+    const payload = {
+      operator_id: operatorId || null,
+      file_name: file,
+      part_name: part || null,
+      material: mat,
+      head_spacing_cm: parseNum($('ptTaskHead') ? $('ptTaskHead').value : '') || getDefaultHeadSpacing(),
+      sheets_needed: null,
+      sheet_qty: sheets,
+      laser_speed: parseNum($('ptTaskSpeed') ? $('ptTaskSpeed').value : '') || null,
+      laser_power: parseNum($('ptTaskPower') ? $('ptTaskPower').value : '') || null,
+      notes: String($('ptTaskNotes') ? $('ptTaskNotes').value : '').trim()
+    };
+    return sbRest('POST', 'operator_tasks', payload).then(function () {
+      return ptAfter('دستور کار لیزر اضافه شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptDeleteTask(id) {
+    return sbRest('DELETE', 'operator_tasks?id=eq.' + encodeURIComponent(id)).then(function () {
+      return ptAfter('دستور کار حذف شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptTaskStatus(id, st) {
+    const payload = st === 'done' ? { status: 'done', completed_at: new Date().toISOString() } : { status: 'cutting' };
+    return sbRest('PATCH', 'operator_tasks?id=eq.' + encodeURIComponent(id), payload).then(function () {
+      return ptAfter(st === 'done' ? 'برش انجام‌شده ثبت شد.' : 'شروع برش ثبت شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptClockIn() {
+    return sbRest('POST', 'operator_shifts', { operator_id: portal.profile.id }).then(function () {
+      return ptAfter('ساعت ورود ثبت شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptClockOut() {
+    let open = null;
+    portal.shifts.forEach(function (s) { if (!s.clock_out) open = s; });
+    if (!open) { portal.msg = 'شیفت بازی برای ثبت خروج نیست؛ اول «ثبت ساعت ورود» را بزن.'; portal.msgKind = 'err'; renderPortal(); return; }
+    return sbRest('PATCH', 'operator_shifts?id=eq.' + encodeURIComponent(open.id), { clock_out: new Date().toISOString() }).then(function () {
+      return ptAfter('ساعت خروج ثبت شد.');
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptSendMessage(body) {
+    body = String(body || '').trim();
+    if (!body) return Promise.resolve();
+    const p = portal.profile;
+    let row;
+    if (p.role === 'admin') {
+      if (!portal.chatWith) return Promise.resolve();
+      row = { user_id: portal.chatWith, sender_id: p.id, sender_role: 'admin', body: body, read_by_admin: true };
+    } else {
+      row = { user_id: p.id, sender_id: p.id, sender_role: p.role, body: body };
+    }
+    return sbRest('POST', 'messages', row).then(function (rows) {
+      if (rows && rows[0]) portal.thread.push(rows[0]);
+      if (p.role === 'admin' && rows && rows[0]) portal.messages.push(rows[0]);
+      if (p.role === 'admin') return ptAdminOpenThread(portal.chatWith);
+      return ptLoadMyThread().then(function () { renderPortal(); });
+    }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+  }
+  function ptUpdateJobTotal() {
+    const q = parseNum($('ptJobQty') ? $('ptJobQty').value : '');
+    const w = parseNum($('ptJobWage') ? $('ptJobWage').value : '');
+    const el = $('ptJobTotal');
+    if (el) el.value = q > 0 && w > 0 ? fmtNum(Math.round(q * w)) : '';
+  }
+  function ptUpdateOrdTotal() {
+    const q = parseNum($('ptOrdQty') ? $('ptOrdQty').value : '');
+    const u = parseNum($('ptOrdUnit') ? $('ptOrdUnit').value : '');
+    const el = $('ptOrdTotalHint');
+    if (el) el.textContent = (q > 0 && u > 0) ? ('جمع سفارش: ' + fmtT(Math.round(q * u)) + ' تومان') : '';
+  }
+  function ptHandleSend() {
+    const inp = $('ptMsgInput');
+    const body = inp ? String(inp.value || '').trim() : '';
+    if (!body) return;
+    if (inp) inp.value = '';
+    return ptSendMessage(body);
+  }
+
+  /* ---- portal DOM events (event delegation on <body>) ---- */
+  function ptOnClick(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    let el;
+    if ((el = t.closest('[data-pt-auth-tab]'))) {
+      portal.authTab = el.dataset.ptAuthTab === 'signup' ? 'signup' : 'login';
+      portal.authMsg = '';
+      renderPortal();
+      return;
+    }
+    if (t.closest('[data-pt-auth-submit]')) { ptSubmitAuth(); return; }
+    if ((el = t.closest('[data-pt-sec]'))) {
+      portal.section = el.dataset.ptSec;
+      portal.msg = '';
+      portal.invoiceOrderId = null;
+      portal.orderProduct = '';
+      portal.chatWith = null;
+      ptLoadSection();
+      return;
+    }
+    if ((el = t.closest('[data-pt]'))) {
+      const act = el.dataset.pt;
+      const id = el.dataset.id || '';
+      if (act === 'logout') { ptDoLogout(); return; }
+      if (act === 'refresh') {
+        portal.msg = '';
+        ptLoadSection().then(function () { portal.msg = 'به‌روزرسانی شد.'; portal.msgKind = 'ok'; renderPortal(); });
+        return;
+      }
+      if (act === 'recheck') {
+        portal.msg = '';
+        ptLoadProfile().then(function () {
+          if (ptApproved()) return ptLoadSection();
+          portal.msg = 'هنوز منتظر تایید مدیریت است.'; portal.msgKind = 'ok'; renderPortal();
+        }, function (err) { portal.msg = ptErrText(err); portal.msgKind = 'err'; renderPortal(); });
+        return;
+      }
+      if (act === 'approve') { ptApproveUser(id, true); return; }
+      if (act === 'reject') { ptApproveUser(id, false); return; }
+      if (act === 'save-product') { ptSaveProduct(); return; }
+      if (act === 'edit-product') { ptEditProduct(id); return; }
+      if (act === 'toggle-product') { ptToggleProduct(id); return; }
+      if (act === 'cancel-product-edit') { portal.editingProduct = null; renderPortal(); return; }
+      if (act === 'save-order') { ptSaveOrder(id); return; }
+      if (act === 'convert-order') { ptConvertOrder(id); return; }
+      if (act === 'order-product') { portal.orderProduct = id; renderPortal(); return; }
+      if (act === 'cancel-order') { portal.orderProduct = ''; renderPortal(); return; }
+      if (act === 'submit-order') { ptSubmitOrder(); return; }
+      if (act === 'show-invoice') { portal.invoiceOrderId = id; renderPortal(); return; }
+      if (act === 'close-invoice') { portal.invoiceOrderId = null; renderPortal(); return; }
+      if (act === 'download-invoice') { ptDownloadOrderInvoice(id); return; }
+      if (act === 'create-job') { ptCreateJob(); return; }
+      if (act === 'save-job') { ptSaveJob(id); return; }
+      if (act === 'resolve-shortage') { ptResolveShortage(id); return; }
+      if (act === 'send-shortage') { ptSendShortage(portal.shType || 'part'); return; }
+      if (act === 'quick-shortage') { portal.shType = id; ptSendShortage(id); return; }
+      if (act === 'sh-type') { portal.shType = id; renderPortal(); return; }
+      if (act === 'create-task') { ptCreateTask(); return; }
+      if (act === 'delete-task') { ptDeleteTask(id); return; }
+      if (act === 'task-start') { ptTaskStatus(id, 'cutting'); return; }
+      if (act === 'task-done') { ptTaskStatus(id, 'done'); return; }
+      if (act === 'clock-in') { ptClockIn(); return; }
+      if (act === 'clock-out') { ptClockOut(); return; }
+      if (act === 'chat-open') { ptAdminOpenThread(id); return; }
+      if (act === 'chat-back') { portal.chatWith = null; portal.thread = []; renderPortal(); return; }
+      if (act === 'send-msg') { ptHandleSend(); return; }
+    }
+  }
+  function ptOnChange(e) {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === 'ptProdFile') { ptProductImageFile(t); return; }
+    if (t.dataset) {
+      if (t.dataset.ptOrderModel !== undefined) {
+        const oid = t.dataset.ptOrderModel;
+        portal.orderModels[oid] = t.value;
+        const pv = $('ptCutPreview_' + oid);
+        if (pv) pv.innerHTML = ptCutPreviewHtml(oid);
+        return;
+      }
+      if (t.dataset.ptOrderOperator !== undefined) {
+        portal.orderOperators[t.dataset.ptOrderOperator] = t.value;
+        return;
+      }
+    }
+  }
+  function ptOnInput(e) {
+    const t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'ptEmail') { portal.authEmail = t.value; return; }
+    if (t.id === 'ptJobQty' || t.id === 'ptJobWage') { ptUpdateJobTotal(); return; }
+    if (t.id === 'ptOrdQty' || t.id === 'ptOrdUnit') { ptUpdateOrdTotal(); return; }
+  }
+  function initPortalEvents() {
+    document.body.addEventListener('click', ptOnClick);
+    document.body.addEventListener('change', ptOnChange);
+    document.body.addEventListener('input', ptOnInput);
+  }
+  function initPortal() {
+    portal.session = sbReadSession();
+    if (portal.session) {
+      renderPortal();
+      ptLoadProfile().then(function () {
+        if (ptApproved()) return ptLoadSection();
+        renderPortal();
+      }, function (err) {
+        if (err && (err.status === 400 || err.status === 401 || err.status === 403)) sbSaveSession(null);
+        renderPortal();
+      });
+      return;
+    }
+    renderPortal();
+  }
+
   /* ================= go ================= */
   initState();
   bindEvents();
   bindInvoiceEvents();
+  initPortalEvents();
 
   $('setToggle').setAttribute('aria-expanded', 'false');
   $('setBody').hidden = true;
@@ -5341,6 +6723,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   renderLedger();
   fillInvDateSelects();
   refreshInvoiceTab();
+  initPortal();
 })();
 </script>
 </body>

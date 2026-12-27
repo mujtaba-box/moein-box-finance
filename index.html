@@ -3525,14 +3525,14 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   }
   function invStampSvg(shopName, phone) {
     const name = String(shopName || 'مهر کارگاه').trim();
-    const short = name.length > 16 ? name.slice(0, 15) + '…' : name;
-    const sub = phone ? ('تلفن: ' + toFa(phone)) : 'مهر کارگاه';
+    const short = name.length > 15 ? name.slice(0, 14) + '…' : name;
+    const sub = phone ? toFa(phone) : '';
     return '<svg viewBox="0 0 120 120" role="img" aria-label="مهر کارگاه" xmlns="http://www.w3.org/2000/svg">'
       + '<circle cx="60" cy="60" r="55" fill="none" stroke="#16181D" stroke-width="2.4"/>'
       + '<circle cx="60" cy="60" r="48" fill="none" stroke="#16181D" stroke-width="1.1"/>'
-      + '<text x="60" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16181D">' + esc(short) + '</text>'
-      + '<text x="60" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16181D">مهر کارگاه</text>'
-      + '<text x="60" y="84" text-anchor="middle" font-size="7.5" fill="#16181D">' + esc(sub) + '</text>'
+      + '<text x="60" y="23" text-anchor="middle" font-size="9" font-weight="700" fill="#16181D">مهر کارگاه</text>'
+      + '<text x="60" y="59" text-anchor="middle" font-size="10" font-weight="800" fill="#16181D">' + esc(short) + '</text>'
+      + '<text x="60" y="101" text-anchor="middle" font-size="8.5" font-weight="600" fill="#16181D">' + esc(sub) + '</text>'
       + '</svg>';
   }
   function renderInvoicePreview() {
@@ -3932,47 +3932,62 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     ctx.fillStyle = '#16181D';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const name = String(shopName || 'مهر کارگاه').trim();
-    invCanvasFont(ctx, 700, 12);
+    function arcText(text, radius, fontW, fontS, isTop) {
+      invCanvasFont(ctx, fontW, fontS);
+      const ws = [];
+      let total = 0;
+      for (let i = 0; i < text.length; i++) {
+        const w = ctx.measureText(text[i]).width + 0.6;
+        ws.push(w); total += w;
+      }
+      let ang;
+      if (isTop) {
+        ang = -Math.PI / 2 + (total / radius) / 2;
+        for (let i = 0; i < text.length; i++) {
+          const step = ws[i] / radius;
+          ang -= step / 2;
+          ctx.save();
+          ctx.translate(cx + radius * Math.cos(ang), cy + radius * Math.sin(ang));
+          ctx.rotate(ang + Math.PI / 2);
+          ctx.fillText(text[i], 0, 0);
+          ctx.restore();
+          ang -= step / 2;
+        }
+      } else {
+        ang = Math.PI / 2 + (total / radius) / 2;
+        for (let i = 0; i < text.length; i++) {
+          const step = ws[i] / radius;
+          ang -= step / 2;
+          ctx.save();
+          ctx.translate(cx + radius * Math.cos(ang), cy + radius * Math.sin(ang));
+          ctx.rotate(ang - Math.PI / 2);
+          ctx.fillText(text[i], 0, 0);
+          ctx.restore();
+          ang -= step / 2;
+        }
+      }
+    }
     const arcR = r - 14;
-    const widths = [];
-    let totalW = 0;
-    for (let i = 0; i < name.length; i++) {
-      const w = ctx.measureText(name[i]).width + 1.2;
-      widths.push(w); totalW += w;
+    arcText('مهر کارگاه', arcR, 700, 11.5, true);
+    if (phone) arcText(toFa(phone), arcR, 600, 10.5, false);
+    /* center: workshop name, wrapped inside the ring */
+    const name = String(shopName || 'مهر کارگاه').trim() || 'مهر کارگاه';
+    const maxW = (r - 20) * 2;
+    let fs = 11.5;
+    let lines = [name];
+    for (; fs >= 8; fs -= 0.5) {
+      invCanvasFont(ctx, 800, fs);
+      lines = invWrapLines(ctx, name, maxW);
+      if (lines.length <= 2) break;
     }
-    let ang = -Math.PI / 2 + (totalW / arcR) / 2;
-    for (let i = 0; i < name.length; i++) {
-      const step = widths[i] / arcR;
-      ang -= step / 2;
-      ctx.save();
-      ctx.translate(cx + arcR * Math.cos(ang), cy + arcR * Math.sin(ang));
-      ctx.rotate(ang + Math.PI / 2);
-      ctx.fillText(name[i], 0, 0);
-      ctx.restore();
-      ang -= step / 2;
+    if (lines.length > 2) {
+      lines = lines.slice(0, 2);
+      lines[1] = lines[1].slice(0, Math.max(1, lines[1].length - 1)) + '…';
     }
-    const bottom = phone ? ('تلفن: ' + toFa(phone)) : 'مهر کارگاه';
-    invCanvasFont(ctx, 600, 10.5);
-    const bw = [];
-    let bTotal = 0;
-    for (let i = 0; i < bottom.length; i++) {
-      const w = ctx.measureText(bottom[i]).width + 0.6;
-      bw.push(w); bTotal += w;
-    }
-    let bang = Math.PI / 2 + (bTotal / arcR) / 2;
-    for (let i = 0; i < bottom.length; i++) {
-      const step = bw[i] / arcR;
-      bang -= step / 2;
-      ctx.save();
-      ctx.translate(cx + arcR * Math.cos(bang), cy + arcR * Math.sin(bang));
-      ctx.rotate(bang - Math.PI / 2);
-      ctx.fillText(bottom[i], 0, 0);
-      ctx.restore();
-      bang -= step / 2;
-    }
-    invCanvasFont(ctx, 800, 13);
-    ctx.fillText('مهر کارگاه', cx, cy + 1);
+    invCanvasFont(ctx, 800, fs);
+    const lh = fs + 2.5;
+    const startY = cy - ((lines.length - 1) * lh) / 2;
+    lines.forEach((ln, i) => { ctx.fillText(ln, cx, startY + i * lh, maxW); });
     ctx.restore();
   }
   const INV_SCALE = 2;

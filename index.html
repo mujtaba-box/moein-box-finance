@@ -1477,6 +1477,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   <!-- ===== online portal (4 roles + 1:1 chat) ===== -->
   <section id="pane-portal" class="pane" role="tabpanel" aria-labelledby="tab-portal" hidden>
     <div id="portalBody"></div>
+    <div class="hint" id="portalBrowserHint" hidden>پورتال آنلاین در مرورگر گوشی هم باز می‌شود: <a href="https://mujtaba-box.github.io/moein-box-finance/">mujtaba-box.github.io/moein-box-finance</a></div>
   </section>
 </main>
 
@@ -6678,6 +6679,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   }
   function initPortal() {
     portal.session = sbReadSession();
+    const hint = $('portalBrowserHint');
+    if (hint && MOEIN_MODE !== 'web') hint.hidden = false;
     if (portal.session) {
       renderPortal();
       ptLoadProfile().then(function () {

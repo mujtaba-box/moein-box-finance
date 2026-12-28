@@ -1,0 +1,5 @@
+# Supabase Edge Functions config for moein-box-finance (ref ufcyexcuqreeypctmcsm)
+project_id = "ufcyexcuqreeypctmcsm"
+
+[functions.telegram-otp]
+verify_jwt = false

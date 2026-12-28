@@ -793,6 +793,9 @@ summary:active .gico, .btn:active .gico, summary.is-pressed .gico, .btn.is-press
 .pt-chat-input .btn{ flex:none; padding:0 16px; }
 .pt-gate{ position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding:calc(20px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom)); overflow-y:auto; background:var(--ground-grad); }
 .pt-gate-inner{ width:100%; max-width:440px; margin:auto 0; display:flex; flex-direction:column; gap:12px; }
+.pt-tg{ display:flex; flex-direction:column; gap:8px; margin-top:2px; padding-top:12px; border-top:1px solid var(--hair); }
+.pt-tg-title{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:800; color:var(--text); white-space:nowrap; }
+.pt-tg-title::before, .pt-tg-title::after{ content:''; flex:1 1 0; min-width:10px; height:1px; background:var(--hair); }
 .part-nameline{ margin:2px 0 6px; }
 
 /* ================= instant touch feedback: spring press + glass ripple =================
@@ -5428,6 +5431,7 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
     editingProduct: null, shType: 'part', busy: false, hashBusy: false,
     newUser: { full_name: '', phone: '', role: 'assembler', email: '', password: '', showPass: false },
     newUserResult: null, newUserBusy: false,
+    tgStage: 'phone', tgPhone: '', tgCode: '', tgMsg: '', tgMsgKind: 'ok', tgBusy: false, tgBotUrl: '',
     orderModels: {}, orderOperators: {},
     users: [], products: [], orders: [], jobs: [], shortages: [], tasks: [], shifts: [],
     messages: [], thread: []
@@ -5806,6 +5810,113 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
       portal.authMsgKind = 'ok';
     });
   }
+  /* ---- Telegram OTP login / signup (Supabase Edge Function telegram-otp) ---- */
+  const PT_TG_BOT_URL = 'https://t.me/moein_box_otp_bot';
+  function ptTgReset() {
+    portal.tgStage = 'phone'; portal.tgCode = ''; portal.tgMsg = ''; portal.tgMsgKind = 'ok';
+    portal.tgBotUrl = ''; portal.tgBusy = false;
+  }
+  function ptTgNormalizePhone(raw) {
+    let s = fromFa(String(raw == null ? '' : raw)).replace(/[^0-9]/g, '');
+    if (s.indexOf('0098') === 0) s = s.slice(4);
+    else if (s.indexOf('98') === 0 && s.length === 12) s = s.slice(2);
+    else if (s.charAt(0) === '0') s = s.slice(1);
+    if (!/^9\d{9}$/.test(s)) return '';
+    return '0' + s;
+  }
+  function ptTgApi(payload) {
+    return fetch(SB_URL + '/functions/v1/telegram-otp', {
+      method: 'POST',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        let j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+        if (!res.ok) {
+          const err = new Error((j && (j.message || j.error)) || ('خطای سرور (' + res.status + ')'));
+          err.status = res.status; err.body = j;
+          throw err;
+        }
+        return j || {};
+      });
+    });
+  }
+  function ptTgSendOtp() {
+    if (portal.tgBusy) return;
+    const raw = String(($('ptTgPhone') && $('ptTgPhone').value) || portal.tgPhone || '').trim();
+    portal.tgPhone = raw;
+    const phone = ptTgNormalizePhone(raw);
+    if (!phone) { portal.tgMsg = 'شماره موبایل معتبر نیست؛ مثل ۰۹۱۲۱۲۳۴۵۶۷ وارد کن.'; portal.tgMsgKind = 'err'; renderPortal(); return; }
+    portal.tgPhone = phone;
+    portal.tgBusy = true; portal.tgMsg = ''; portal.tgMsgKind = 'ok';
+    ptTgApi({ action: 'send_otp', phone: phone }).then(function (r) {
+      if (r && r.linked === true) {
+        portal.tgStage = 'code';
+        portal.tgMsg = 'کد ۶ رقمی به تلگرامت ارسال شد؛ کد را اینجا وارد کن.';
+        portal.tgMsgKind = 'ok';
+      } else {
+        portal.tgStage = 'link';
+        portal.tgBotUrl = (r && r.bot_url) || (PT_TG_BOT_URL + '?start=' + phone);
+        portal.tgMsg = 'شماره‌ی شما هنوز به ربات تلگرام وصل نیست. روی دکمه‌ی «باز کردن ربات تلگرام» بزن و در ربات، دکمه‌ی «📱 ارسال شماره موبایل برای دریافت کد ورود» را بزن تا کد ۶ رقمی برایتان بیاید؛ بعد کد را اینجا وارد کن.';
+        portal.tgMsgKind = 'ok';
+      }
+    }, function (err) {
+      const b = err && err.body;
+      portal.tgMsg = (b && b.message) || ptErrText(err);
+      portal.tgMsgKind = 'err';
+      if (b && b.error === 'telegram_send_failed') { portal.tgStage = 'link'; portal.tgBotUrl = PT_TG_BOT_URL; }
+      else if (b && b.error === 'invalid_phone') { portal.tgStage = 'phone'; }
+    }).then(function () { portal.tgBusy = false; renderPortal(); });
+  }
+  function ptTgVerifyOtp() {
+    if (portal.tgBusy) return;
+    const phone = ptTgNormalizePhone(portal.tgPhone || (($('ptTgPhone') && $('ptTgPhone').value) || ''));
+    const code = fromFa(String(($('ptTgCode') && $('ptTgCode').value) || portal.tgCode || '')).replace(/[^0-9]/g, '');
+    portal.tgCode = code;
+    if (!phone) { portal.tgStage = 'phone'; portal.tgMsg = 'شماره موبایل معتبر نیست؛ دوباره شماره را وارد کن.'; portal.tgMsgKind = 'err'; renderPortal(); return; }
+    if (!/^\d{6}$/.test(code)) { portal.tgMsg = 'کد ۶ رقمی را درست وارد کن.'; portal.tgMsgKind = 'err'; renderPortal(); return; }
+    portal.tgBusy = true; portal.tgMsg = ''; portal.tgMsgKind = 'ok';
+    ptTgApi({ action: 'verify_otp', phone: phone, code: code }).then(function (r) {
+      const s = r && r.session;
+      if (!s || !s.access_token || !s.user) throw new Error('ورود ناموفق بود؛ دوباره تلاش کن.');
+      sbSaveSession({
+        access_token: s.access_token,
+        refresh_token: s.refresh_token || '',
+        expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + Number(s.expires_in || 3600)),
+        user: s.user
+      });
+      portal.tgStage = 'phone'; portal.tgCode = ''; portal.tgMsg = ''; portal.tgBusy = false;
+      return ptAfterAuth(true);
+    }, function (err) {
+      const b = err && err.body;
+      portal.tgMsg = (b && b.message) || ptErrText(err);
+      portal.tgMsgKind = 'err';
+    }).then(function () { portal.tgBusy = false; renderPortal(); });
+  }
+  function portalTelegramHtml() {
+    const stage = (portal.tgStage === 'code' || portal.tgStage === 'link') ? portal.tgStage : 'phone';
+    const flash = portal.tgMsg ? '<div class="pt-flash ' + (portal.tgMsgKind === 'err' ? 'err' : 'ok') + '">' + esc(portal.tgMsg) + '</div>' : '';
+    let html = '<div class="pt-tg" id="ptTgBox">'
+      + '<div class="pt-tg-title"><span>ورود / ثبت‌نام سریع با تلگرام</span></div>'
+      + '<div class="hint">شماره موبایلت را وارد کن تا کد ورود ۶ رقمی در ربات تلگرام «تولیدی معین» برایت فرستاده شود. کاربر جدید هم همان‌جا حسابش ساخته می‌شود و بعد از تایید مدیریت وارد می‌شود.</div>'
+      + '<label class="inv-field"><span class="inv-field-label">شماره موبایل</span><div class="box grow"><input id="ptTgPhone" class="ltr-input" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="۰۹۱۲..." value="' + esc(portal.tgPhone || '') + '"></div></label>'
+      + flash;
+    if (stage === 'phone') {
+      html += '<button type="button" class="btn primary" id="ptTgSendBtn" data-pt="tg-send">' + (portal.tgBusy ? 'در حال ارسال کد...' : 'ارسال کد به تلگرام') + '</button>';
+    } else {
+      if (stage === 'link') {
+        html += '<a class="btn ghost" id="ptTgBotLink" href="' + esc(portal.tgBotUrl || PT_TG_BOT_URL) + '" target="_blank" rel="noopener">باز کردن ربات تلگرام («moein_box_otp_bot»)</a>'
+          + '<div class="hint">در ربات تلگرام دکمه‌ی «📱 ارسال شماره موبایل برای دریافت کد ورود» را بزنید تا کد ۶ رقمی برایتان بیاید.</div>';
+      }
+      html += '<label class="inv-field"><span class="inv-field-label">کد ۶ رقمی تلگرام</span><div class="box grow"><input id="ptTgCode" class="ltr-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="۱۲۳۴۵۶" value="' + esc(portal.tgCode || '') + '"></div></label>'
+        + '<button type="button" class="btn primary" id="ptTgVerifyBtn" data-pt="tg-verify">' + (portal.tgBusy ? 'در حال بررسی کد...' : 'تأیید و ورود') + '</button>'
+        + '<div class="pt-row"><button type="button" class="chip sm" data-pt="tg-resend">ارسال دوباره‌ی کد</button>'
+        + '<button type="button" class="chip sm" data-pt="tg-change-phone">تغییر شماره</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
   function ptAfterAuth(fromSignup) {
     return ptLoadProfile().then(function () {
       if (fromSignup && portal.profile && !ptApproved()) {
@@ -5841,6 +5952,7 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
       portal.tasks = []; portal.shifts = []; portal.messages = []; portal.thread = [];
       portal.orderModels = {}; portal.orderOperators = {};
       portal.newUserResult = null; portal.newUserBusy = false; ptNewUserReset();
+      ptTgReset(); portal.tgPhone = '';
       renderPortal();
     }
     if (tok) {
@@ -5976,6 +6088,7 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
       + '<div class="hint">' + (tab === 'signup'
         ? 'بعد از ثبت‌نام، حساب شما توسط مدیریت تایید می‌شود و بعد از آن می‌توانید وارد شوید.'
         : 'ایمیل و رمز عبور حسابتان را وارد کنید.') + '</div>'
+      + portalTelegramHtml()
       + '</div>';
   }
   function ptWaitingGuideHtml() {
@@ -6971,6 +7084,10 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
       return;
     }
     if (t.closest('[data-pt-auth-submit]')) { ptSubmitAuth(); return; }
+    if (t.closest('[data-pt="tg-send"]')) { ptTgSendOtp(); return; }
+    if (t.closest('[data-pt="tg-resend"]')) { ptTgSendOtp(); return; }
+    if (t.closest('[data-pt="tg-verify"]')) { ptTgVerifyOtp(); return; }
+    if (t.closest('[data-pt="tg-change-phone"]')) { portal.tgStage = 'phone'; portal.tgCode = ''; portal.tgMsg = ''; portal.tgMsgKind = 'ok'; portal.tgBotUrl = ''; renderPortal(); return; }
     if ((el = t.closest('[data-pt-sec]'))) {
       portal.section = el.dataset.ptSec;
       portal.msg = '';
@@ -7070,6 +7187,8 @@ input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipul
     const t = e.target;
     if (!t || !t.id) return;
     if (t.id === 'ptEmail') { portal.authEmail = t.value; return; }
+    if (t.id === 'ptTgPhone') { portal.tgPhone = t.value; return; }
+    if (t.id === 'ptTgCode') { portal.tgCode = t.value; return; }
     if (t.id === 'ptNewUserName') { portal.newUser.full_name = t.value; return; }
     if (t.id === 'ptNewUserPhone') { portal.newUser.phone = t.value; return; }
     if (t.id === 'ptNewUserEmail') { portal.newUser.email = t.value; return; }

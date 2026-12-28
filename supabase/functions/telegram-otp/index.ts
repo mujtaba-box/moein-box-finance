@@ -46,7 +46,11 @@ async function webhookSecret(): Promise<string> {
 // Normalize an Iranian mobile number to 09xxxxxxxxx. Returns null when invalid.
 function normalizePhone(raw: unknown): string | null {
   if (raw === null || raw === undefined) return null;
-  let digits = String(raw).replace(/[^0-9]/g, "");
+  const digitsOnly = String(raw)
+    .replace(/[\u06F0-\u06F9]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[\u0660-\u0669]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/[^0-9]/g, "");
+  let digits = digitsOnly;
   if (digits.startsWith("0098")) digits = digits.slice(4);
   else if (digits.startsWith("98") && digits.length === 12) digits = digits.slice(2);
   else if (digits.startsWith("0")) digits = digits.slice(1);

@@ -16,7 +16,7 @@
 /* ================= look & feel =================
    تم روشن، تمیز و تلگرامی با شیشه‌ی شفاف:
    آبی تلگرام (#54C4FF → #2AABEE → #229ED9) روی پس‌زمینه‌ی خیلی روشن (#F4F9FE → #FFFFFF)،
-   کارت‌های شیشه‌ای روشن rgba(255,255,255,.88) با backdrop-filter: blur(20px) saturate(180%)
+   کارت‌های شیشه‌ای روشن rgba(255,255,255,.88) با backdrop-filter: blur(14px) saturate(180%)
    و حاشیه‌ی سفید تمیز؛ آیکون‌های خطیِ گرد تلگرامی با پرشدنِ شیشه‌ای آبی و بازتاب سفید
    و انیمیشن نرم؛ فونت‌های بزرگ‌تر برای بخش‌های اصلی؛ و جزییاتِ بسته با دکمه‌ی «جزییات · ...»
    تا صفحه‌ها خلوت و کم‌حجم بمانند. در تم تاریک: سرمه‌ای تلگرامی.
@@ -67,6 +67,10 @@
   --c-worker:#A78BFA;
   --c-rentelec:#34C759;
   --c-asm:#FF9F0A;
+  /* touch feedback: ripple / glow painted from the touch point */
+  --tap-ripple:rgb(42 171 238 / .30);
+  --tap-ripple-on-key:rgb(255 255 255 / .42);
+  --tap-ring:rgb(42 171 238 / .30);
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -108,10 +112,13 @@
     --chip-shadow:0 2px 6px rgb(0 0 0 / .30);
     --key-shadow:0 6px 16px rgb(0 0 0 / .45);
     --hero-shadow:0 14px 34px rgb(0 0 0 / .40);
+    --tap-ripple:rgb(84 196 255 / .26);
+    --tap-ripple-on-key:rgb(17 24 39 / .22);
+    --tap-ring:rgb(84 196 255 / .30);
   }
 }
 *{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; background:var(--ground); }
+html{ -webkit-text-size-adjust:100%; background:var(--ground); touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 body{
   margin:0;
   min-height:100vh;
@@ -121,6 +128,7 @@ body{
   font-variant-numeric:tabular-nums;
   font-size:15.5px;
   line-height:1.55;
+  touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
   overflow-wrap:break-word;
   padding-bottom:calc(92px + env(safe-area-inset-bottom));
@@ -138,12 +146,8 @@ body::after{
     radial-gradient(40% 30% at 0% 8%, var(--glow-mint) 0%, transparent 72%),
     radial-gradient(46% 36% at 85% 100%, var(--glow-lav) 0%, transparent 72%);
   background-repeat:no-repeat;
-  animation:ambient 40s ease-in-out infinite alternate;
-  will-change:transform;
-}
-@keyframes ambient{
-  0%{ transform:translate3d(0,0,0) scale(1); }
-  100%{ transform:translate3d(-2%,2%,0) scale(1.06); }
+  /* static glow: an animated backdrop behind the frosted cards forced iOS to
+     re-run every backdrop-filter blur each frame and made taps feel sluggish. */
 }
 button, input, select, textarea{ font:inherit; color:inherit; }
 button{ border:0; background:none; padding:0; cursor:pointer; }
@@ -165,8 +169,8 @@ summary::-webkit-details-marker{ display:none; }
   z-index:30;
   padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
   background:var(--head-bg);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
   box-shadow:0 0.5px 0 var(--hair);
 }
 .head-row{ display:flex; align-items:center; gap:8px; max-width:560px; margin:0 auto; min-width:0; }
@@ -190,8 +194,8 @@ summary::-webkit-details-marker{ display:none; }
 .pane{ display:flex; flex-direction:column; gap:12px; }
 .card{
   background:var(--glass);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);
+  backdrop-filter:blur(14px) saturate(180%);
   border:1px solid var(--glass-border);
   border-radius:20px;
   padding:14px;
@@ -209,8 +213,8 @@ summary::-webkit-details-marker{ display:none; }
   color:var(--text);
   background:
     linear-gradient(135deg, rgb(84 196 255 / .34) 0%, rgb(42 171 238 / .18) 48%, rgb(255 255 255 / .80) 100%);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);
-  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
   border:1px solid rgb(255 255 255 / .95);
   box-shadow:var(--hero-shadow), var(--glass-inner), 0 0 0 1px rgb(42 171 238 / .10);
 }
@@ -272,15 +276,15 @@ summary::-webkit-details-marker{ display:none; }
   font-size:14.5px; font-weight:600;
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
   white-space:nowrap; flex:none; min-width:0;
-  transition:transform .12s ease-out;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
 }
 .chip[aria-pressed="true"]{ background:var(--key-grad); color:var(--on-key); border-color:transparent; box-shadow:var(--key-shadow); }
-.chip:active{ transform:scale(.97); }
+.chip:active, .chip.is-pressed{ transform:scale(.94); }
 .chip.sm{ padding:0 12px; font-size:13.5px; min-height:44px; }
 .chip.add{ color:var(--icon-ink); background:var(--fill); border-color:var(--fill-border); }
 .chip .glyph{ width:17px; height:17px; }
 .chip .gico{ width:18px; height:18px; }
-.chip:active .gico-plus{ transform:rotate(90deg) scale(.9); }
+.chip:active .gico-plus, .chip.is-pressed .gico-plus{ transform:rotate(90deg) scale(.9); }
 .chip.danger{ background:var(--red); color:var(--on-red); border-color:transparent; }
 .chip.key{ background:var(--key-grad); color:var(--on-key); border-color:transparent; }
 
@@ -341,9 +345,9 @@ summary::-webkit-details-marker{ display:none; }
   width:46px; height:46px; border-radius:14px; flex:none;
   background:var(--fill); border:1px solid var(--fill-border); color:var(--quiet);
   display:inline-flex; align-items:center; justify-content:center;
-  transition:transform .12s ease-out;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
 }
-.iconbtn:active{ transform:scale(.94); }
+.iconbtn:active, .iconbtn.is-pressed{ transform:scale(.92); }
 .iconbtn.danger{ color:var(--red); }
 
 .confirm-bar{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; }
@@ -359,11 +363,11 @@ details.card{ padding:0; overflow:hidden; }
 .more-toggle, .set-toggle{
   display:flex; align-items:center; gap:9px; width:100%; min-height:54px;
   padding:0 16px; text-align:start; font-size:15.5px; font-weight:700; color:var(--icon-ink); cursor:pointer;
-  transition:background .15s ease-out;
+  transition:background .1s ease-out, transform .18s cubic-bezier(.34,1.56,.64,1);
 }
-.more-toggle:active, .set-toggle:active{ background:var(--press); }
+.more-toggle:active, .set-toggle:active, .more-toggle.is-pressed, .set-toggle.is-pressed{ background:var(--press); transform:scale(.985); }
 .more-toggle .gico, .set-toggle .gico{ width:24px; height:24px; color:var(--icon-ink); }
-.more-toggle .chev, .set-toggle .chev{ margin-inline-start:auto; color:var(--icon-ink); transition:transform .18s ease-out; flex:none; }
+.more-toggle .chev, .set-toggle .chev{ margin-inline-start:auto; color:var(--icon-ink); transition:transform .15s cubic-bezier(.22,1,.36,1); flex:none; }
 details[open] > summary .chev{ transform:rotate(180deg); }
 details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-shadow:0 1px 0 var(--hair); }
 .more-body, .set-body{ display:flex; flex-direction:column; gap:12px; padding:12px 16px 16px; }
@@ -411,9 +415,9 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
   min-height:50px; border-radius:16px; padding:0 15px;
   font-size:16.5px; font-weight:700; text-decoration:none;
   display:flex; align-items:center; justify-content:center; gap:7px;
-  transition:transform .12s ease-out;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1);
 }
-.btn:active{ transform:scale(.97); }
+.btn:active, .btn.is-pressed{ transform:scale(.96); }
 .btn.primary{ background:var(--key-grad); color:var(--on-key); box-shadow:var(--key-shadow); font-size:17px; font-weight:800; }
 .btn.ghost{ background:var(--fill); border:1px solid var(--fill-border); color:var(--text); }
 .btn .glyph{ width:18px; height:18px; }
@@ -676,8 +680,8 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
   max-width:460px; margin:0 auto; padding:5px;
   border-radius:28px;
   background:rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter:blur(28px) saturate(210%);
-  backdrop-filter:blur(28px) saturate(210%);
+  -webkit-backdrop-filter:blur(22px) saturate(210%);
+  backdrop-filter:blur(22px) saturate(210%);
   border:1px solid rgba(255, 255, 255, 0.75);
   box-shadow:0 12px 36px rgba(15, 35, 65, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   touch-action:none;
@@ -689,9 +693,9 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
   background:var(--tab-capsule);
   border:1px solid rgba(255, 255, 255, 0.26);
   box-shadow:0 3px 10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.46);
-  -webkit-backdrop-filter:blur(12px) saturate(180%); backdrop-filter:blur(12px) saturate(180%);
+  -webkit-backdrop-filter:blur(10px) saturate(180%); backdrop-filter:blur(10px) saturate(180%);
   pointer-events:none; z-index:0; will-change:transform;
-  transition:transform .42s cubic-bezier(0.22, 1.25, 0.36, 1), width .32s ease;
+  transition:transform .28s cubic-bezier(0.22, 1.2, 0.36, 1), width .22s ease;
 }
 .tabbar.dragging .tab-pill{ transition:none; }
 .tab{
@@ -699,10 +703,10 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
   flex:1 1 0; min-width:0; min-height:46px; border-radius:23px;
   display:flex; flex-direction:row; align-items:center; justify-content:center; gap:0;
   color:var(--tab-idle); font-size:11px; font-weight:600; line-height:1.15;
-  transition:transform .12s ease-out, color .2s ease;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), color .12s ease-out;
 }
 .tab[aria-selected="true"]{ color:var(--tab-active); font-weight:600; }
-.tab:active{ transform:scale(.97); }
+.tab:active, .tab.is-pressed{ transform:scale(.94); }
 .tabbar.dragging .tab{ color:var(--tab-idle); }
 .tabbar.dragging .tab[data-drag-target="true"]{ color:var(--tab-active); }
 @media (prefers-color-scheme: dark){
@@ -721,14 +725,14 @@ details[open] > summary.more-toggle, details[open] > summary.set-toggle{ box-sha
 }
 
 /* ---- SF-Symbols-style monoline icons, two-tone fill on the active tab ---- */
-.gico{ width:24px; height:24px; flex:none; overflow:visible; color:inherit; transition:transform .22s cubic-bezier(.34,1.56,.64,1), opacity .2s ease, stroke-width .2s ease; }
+.gico{ width:24px; height:24px; flex:none; overflow:visible; color:inherit; transition:transform .18s cubic-bezier(.34,1.56,.64,1), opacity .14s ease, stroke-width .14s ease; }
 .tab .gico{ width:26px; height:26px; opacity:.88; }
 .tab[aria-selected="true"] .gico{ opacity:1; }
-.tab:active .gico{ transform:scale(.9); }
-.tab .icon-main{ transition:fill .2s ease, fill-opacity .2s ease; }
+.tab:active .gico, .tab.is-pressed .gico{ transform:scale(.9); }
+.tab .icon-main{ transition:fill .14s ease, fill-opacity .14s ease; }
 .tab[aria-selected="true"] .icon-main{ fill:currentColor; fill-opacity:0.14; }
-summary:active .gico, .btn:active .gico{ transform:scale(.88); }
-.btn:active .gico-plus{ transform:rotate(90deg) scale(.9); }
+summary:active .gico, .btn:active .gico, summary.is-pressed .gico, .btn.is-pressed .gico{ transform:scale(.88); }
+.btn:active .gico-plus, .btn.is-pressed .gico-plus{ transform:rotate(90deg) scale(.9); }
 
 #txFormCard, .calc-form, #mainInputsCard{ scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
 
@@ -792,6 +796,49 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
 .pt-gate{ position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding:calc(20px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom)); overflow-y:auto; background:var(--ground-grad); }
 .pt-gate-inner{ width:100%; max-width:440px; margin:auto 0; display:flex; flex-direction:column; gap:12px; }
 .part-nameline{ margin:2px 0 6px; }
+
+/* ================= instant touch feedback: spring press + glass ripple =================
+   یک listener سراسریِ passive روی <body> با pointerdown کلاس .is-pressed را
+   به نزدیک‌ترین کنترل می‌دهد؛ پس دکمه‌ها/چیپ‌ها/تب‌ها/جمع‌شدنی‌ها همان لحظه‌ی لمس
+   فنری جمع می‌شوند و یک موج شیشه‌ای از محل لمس (--tap-x / --tap-y) روی لایه‌ی ::after
+   پخش می‌شود. هنگام رها شدن، cubic-bezier فنری آن را با bounce برمی‌گرداند.
+   فقط transform و opacity حرکت می‌کنند تا iOS Safari و وب‌ویو پیکل آن را روی GPU بسازند. */
+button, summary, a.btn, .inv-check, .inv-upload, [role="button"]{
+  position:relative;
+  overflow:hidden;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none; user-select:none;
+  transition:transform .2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+button::after, summary::after, a.btn::after, .inv-check::after, .inv-upload::after, [role="button"]::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(circle at var(--tap-x, 50%) var(--tap-y, 50%), var(--tap-ripple) 0%, var(--tap-ripple) 18%, transparent 58%);
+  opacity:0;
+  transform:scale(.3);
+  transition:opacity .26s ease-out, transform .34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* روی دکمه‌های تیره/اصلی موج به‌جای آبی، درخشش روشن است */
+.chip[aria-pressed="true"]::after, .chip.key::after, .chip.danger::after, .btn.primary::after{
+  background:radial-gradient(circle at var(--tap-x, 50%) var(--tap-y, 50%), var(--tap-ripple-on-key) 0%, var(--tap-ripple-on-key) 18%, transparent 58%);
+}
+button.is-pressed, summary.is-pressed, .inv-check.is-pressed, .inv-upload.is-pressed, [role="button"].is-pressed{
+  transform:scale(.94);
+}
+.chip.is-pressed, .iconbtn.is-pressed, .btn.is-pressed, .tab.is-pressed, .more-toggle.is-pressed, .set-toggle.is-pressed,
+button.is-pressed, summary.is-pressed, .inv-check.is-pressed, .inv-upload.is-pressed, [role="button"].is-pressed{
+  transition:transform 70ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button.is-pressed::after, summary.is-pressed::after, a.btn.is-pressed::after, .inv-check.is-pressed::after, .inv-upload.is-pressed::after, [role="button"].is-pressed::after{
+  opacity:.95;
+  transform:scale(1);
+  transition:opacity .08s ease-out, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+input[type="checkbox"], input[type="radio"], select, label{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation:none !important; transition:none !important; }
@@ -1950,16 +1997,28 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
   }
 
   /* ================= calculator render ================= */
+  let _modelChipsKey = '';
   function renderModelChips(scrollToSel) {
     const ids = getModelIds();
+    let key = '';
     let html = '';
     ids.forEach(id => {
       const m = getModel(id);
-      html += '<button type="button" class="chip" data-model="' + esc(id) + '" aria-pressed="' + (id === state.modelId ? 'true' : 'false') + '">' + esc(m.name || 'بدون نام') + '</button>';
+      const nm = m.name || 'بدون نام';
+      key += id + '\u0001' + nm + '\u0002';
+      html += '<button type="button" class="chip" data-model="' + esc(id) + '" aria-pressed="' + (id === state.modelId ? 'true' : 'false') + '">' + esc(nm) + '</button>';
     });
     html += '<button type="button" class="chip add" id="addModelChip"><svg class="gico gico-plus" aria-hidden="true"><use href="#gi-plus"></use></svg>مدل جدید</button>';
     const wrap = $('modelChips');
-    wrap.innerHTML = html;
+    if (key !== _modelChipsKey) {
+      _modelChipsKey = key;
+      wrap.innerHTML = html;
+    } else {
+      /* همان چیپ‌ها هستند: به‌جای بازسازی DOM فقط وضعیت انتخاب را عوض کن (سریع‌تر) */
+      wrap.querySelectorAll('[data-model]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.model === state.modelId));
+      });
+    }
     if (scrollToSel) {
       const sel = wrap.querySelector('[aria-pressed="true"]');
       if (sel && sel.scrollIntoView) {
@@ -2076,7 +2135,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     m.parts.forEach((p, i) => {
       const el = document.querySelector('[data-part-share="' + i + '"]');
       if (!el) return;
-      el.innerHTML = partShareHtml(p);
+      const html = partShareHtml(p);
+      if (el._shareHtml === html) return;
+      el._shareHtml = html;
+      el.innerHTML = html;
     });
   }
 
@@ -2150,9 +2212,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       const el = document.querySelector('[data-extra-share="' + i + '"]');
       if (!el) return;
       if (!(x.price > 0)) {
-        el.textContent = 'قیمت خرید را وارد کن.';
+        if (el._shareHtml !== 'text:') { el._shareHtml = 'text:'; el.textContent = 'قیمت خرید را وارد کن.'; }
       } else {
-        el.innerHTML = '<b>' + fmtT(extraShare(x)) + ' تومان</b> برای هر جعبه';
+        const html = '<b>' + fmtT(extraShare(x)) + ' تومان</b> برای هر جعبه';
+        if (el._shareHtml !== html) { el._shareHtml = html; el.innerHTML = html; }
       }
     });
     const hint = $('extrasHint');
@@ -2570,6 +2633,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('monthChips').innerHTML = html;
   }
 
+  let _txListHtmlCache = null;
   function renderLedger() {
     const all = allTx();
     renderMonthChips(all);
@@ -2589,11 +2653,12 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     $('expVal').textContent = fmtT(exp);
     $('txCount').textContent = list.length ? fmtT(list.length) + ' مورد' : '';
     if (!list.length) {
-      $('txList').innerHTML = '';
+      if (_txListHtmlCache !== '') { _txListHtmlCache = ''; $('txList').innerHTML = ''; }
       $('txEmpty').hidden = false;
     } else {
       $('txEmpty').hidden = true;
-      $('txList').innerHTML = list.map(txRowHtml).join('');
+      const h = list.map(txRowHtml).join('');
+      if (h !== _txListHtmlCache) { _txListHtmlCache = h; $('txList').innerHTML = h; }
     }
   }
 
@@ -2735,20 +2800,22 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     return '<div class="plan-row' + (total ? ' total' : '') + '"><span>' + label + '</span><b>' + amount + '</b></div>';
   }
 
+  let _planResultsHtmlCache = '', _planSummaryHtmlCache = '';
   function renderPlanResults(p) {
     const el = $('planResults');
     const sumEl = $('planSummary');
     const moreEl = $('planSetDetails');
     if (!p.rows.length) {
-      el.innerHTML = '<div class="plan-empty">تعداد تولید ماهانه‌ی حداقل یکی از مدل‌های بالا را وارد کن تا مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب شود.</div>';
-      if (sumEl) sumEl.innerHTML = '';
+      const emptyHtml = '<div class="plan-empty">تعداد تولید ماهانه‌ی حداقل یکی از مدل‌های بالا را وارد کن تا مواد اولیه به تفکیک جنس، مصرفی و بسته‌بندی، کارگر پا دستگاه، مونتاژ و سود دقیقه‌ی لیزر زنده حساب شود.</div>';
+      if (emptyHtml !== _planResultsHtmlCache) { _planResultsHtmlCache = emptyHtml; el.innerHTML = emptyHtml; }
+      if (sumEl && _planSummaryHtmlCache !== '') { _planSummaryHtmlCache = ''; sumEl.innerHTML = ''; }
       if (moreEl) moreEl.hidden = true;
       return;
     }
     if (moreEl) moreEl.hidden = false;
     if (sumEl) {
       const netProfit = p.laserIncome - p.costTotal;
-      sumEl.innerHTML = '<div class="plan-stats">'
+      const sumHtml = '<div class="plan-stats">'
         + '<div class="plan-stat main"><span class="plan-stat-label">هزینه‌ی کل تولید (مواد، کارگر و مونتاژ)</span>'
         + '<b class="plan-stat-val">' + fmtT(p.costTotal) + '</b><span class="plan-stat-unit">تومان</span></div>'
         + '<div class="plan-stat"><span class="plan-stat-label">درآمد دقیقه‌ی لیزر</span>'
@@ -2759,6 +2826,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         + '<div class="plan-total-line">'
         + (p.totalMin > 0 ? '≈ ' + fmtPer(p.totalMin / (HEADS * 60)) + ' ساعت کار ۴ هد · ' : '')
         + fmtT(p.totalQty) + ' جعبه در ماه · ' + fmtPer(p.totalMin) + ' دقیقه-هد</div>';
+      if (sumHtml !== _planSummaryHtmlCache) { _planSummaryHtmlCache = sumHtml; sumEl.innerHTML = sumHtml; }
     }
     const capTxt = fmtT(p.capacityMin);
     let h = '';
@@ -2847,7 +2915,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
     h += '</ul></div>';
 
-    el.innerHTML = h;
+    if (h !== _planResultsHtmlCache) { _planResultsHtmlCache = h; el.innerHTML = h; }
   }
 
   function planTxList(p) {
@@ -3211,6 +3279,7 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     html += '<option value="custom"' + (custom ? ' selected' : '') + '>آیتم دلخواه</option>';
     return html;
   }
+  let _invItemsHtmlCache = null;
   function renderInvoiceItems() {
     const el = $('invItems');
     if (!el) return;
@@ -3235,6 +3304,8 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         + '<div class="hint" data-inv-live="' + i + '"' + (hasModel ? '' : ' hidden') + '></div>'
         + '</div>';
     });
+    if (html === _invItemsHtmlCache) return;
+    _invItemsHtmlCache = html;
     el.innerHTML = html;
     updateInvRowDisplays();
   }
@@ -3361,7 +3432,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     }
     return m;
   }
+  let _invQrKeyCache = null, _invQrSvgCache = '';
   function invQrSvg(d) {
+    const key = invQrPayload(d);
+    if (key === _invQrKeyCache) return _invQrSvgCache;
     const m = invoiceQrMatrix(d);
     if (!m) return '';
     const n = m.size, qz = 2, total = n + qz * 2;
@@ -3376,7 +3450,10 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
         c = c2;
       }
     }
-    return '<svg viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="QR فاکتور" xmlns="http://www.w3.org/2000/svg"><rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + path + '" fill="#111418"/></svg>';
+    const svg = '<svg viewBox="0 0 ' + total + ' ' + total + '" role="img" aria-label="QR فاکتور" xmlns="http://www.w3.org/2000/svg"><rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + path + '" fill="#111418"/></svg>';
+    _invQrKeyCache = key;
+    _invQrSvgCache = svg;
+    return svg;
   }
   function invStampSvg(shopName, phone) {
     const name = String(shopName || 'مهر کارگاه').trim();
@@ -3468,11 +3545,13 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
       + '</div>';
     return html;
   }
+  let _invPreviewHtmlCache = null;
   function renderInvoicePreview() {
     const el = $('invPreview');
     if (!el) return { count: 0, sum: 0 };
     const d = getInvoiceData();
-    el.innerHTML = invoicePreviewHtml(d);
+    const html = invoicePreviewHtml(d);
+    if (html !== _invPreviewHtmlCache) { _invPreviewHtmlCache = html; el.innerHTML = html; }
     return d.unsettled || { count: 0, sum: 0 };
   }
 
@@ -4569,7 +4648,100 @@ summary:active .gico, .btn:active .gico{ transform:scale(.88); }
     });
   }
 
+  /* ================= instant touch feedback (spring press + glass ripple) =================
+     یک listener سراسری و passive روی body: با pointerdown (یا touchstart/mousedown در
+     مرورگرهای قدیمی) نزدیک‌ترین دکمه/چیپ/تب/جمع‌شدنی کلاس is-pressed و مختصات لمس را
+     می‌گیرد، با pointerup/pointercancel/scroll برمی‌گردد. هیچ preventDefault و هیچ کار
+     سنگینی هنگام حرکت انگشت انجام نمی‌شود تا کلیک همان لحظه جواب بدهد. */
+  function bindTapFeedback() {
+    const TAP_SEL = 'button, summary, a.btn, .inv-check, .inv-upload, [role="button"]';
+    const root = (typeof document !== 'undefined' && document && document.body) ? document.body : null;
+    if (!root || !root.addEventListener) return;
+    let pressedEl = null;
+
+    function tapTarget(e) {
+      const t = e && e.target;
+      if (!t || typeof t.closest !== 'function') return null;
+      let el = null;
+      try { el = t.closest(TAP_SEL); } catch (err) { el = null; }
+      if (!el) return null;
+      if (el.disabled === true || (el.getAttribute && el.getAttribute('aria-disabled') === 'true')) return null;
+      return el;
+    }
+
+    function setOrigin(el, e) {
+      let x = 50, y = 50;
+      try {
+        if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number' && (e.clientX || e.clientY)
+            && typeof el.getBoundingClientRect === 'function') {
+          const r = el.getBoundingClientRect();
+          if (r && r.width > 0 && r.height > 0) {
+            x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+            y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+          }
+        }
+      } catch (err) {}
+      if (el.style && typeof el.style.setProperty === 'function') {
+        el.style.setProperty('--tap-x', (Math.round(x * 10) / 10) + '%');
+        el.style.setProperty('--tap-y', (Math.round(y * 10) / 10) + '%');
+      }
+    }
+
+    function press(el, e) {
+      if (!el || el === pressedEl) return;
+      if (pressedEl) release(pressedEl);
+      setOrigin(el, e);
+      el.classList.add('is-pressed');
+      pressedEl = el;
+    }
+
+    function release(el) {
+      const target = el || pressedEl;
+      if (!target) return;
+      if (pressedEl === target) pressedEl = null;
+      try { target.classList.remove('is-pressed'); } catch (err) {}
+    }
+
+    function onDown(e) {
+      if (e && typeof e.button === 'number' && e.button !== 0) return;
+      const el = tapTarget(e);
+      if (el) press(el, e);
+    }
+    function onUp() { if (pressedEl) release(pressedEl); }
+
+    const supportsPointer = typeof window !== 'undefined' && typeof window.PointerEvent !== 'undefined';
+    const passiveCapture = { passive: true, capture: true };
+    if (supportsPointer) {
+      root.addEventListener('pointerdown', onDown, passiveCapture);
+      root.addEventListener('pointerup', onUp, passiveCapture);
+      root.addEventListener('pointercancel', onUp, passiveCapture);
+    } else {
+      root.addEventListener('touchstart', onDown, passiveCapture);
+      root.addEventListener('touchend', onUp, passiveCapture);
+      root.addEventListener('touchcancel', onUp, passiveCapture);
+      root.addEventListener('mousedown', onDown, passiveCapture);
+      root.addEventListener('mouseup', onUp, passiveCapture);
+    }
+    /* صفحه‌کلید: Enter/Space هم همان حس فشردن را بدهد */
+    root.addEventListener('keydown', function (e) {
+      if (e && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) {
+        const el = tapTarget(e);
+        if (el) press(el, null);
+      }
+    }, passiveCapture);
+    root.addEventListener('keyup', function (e) {
+      if (e && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) onUp();
+    }, passiveCapture);
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('pointerup', onUp, { passive: true });
+      window.addEventListener('pointercancel', onUp, { passive: true });
+      window.addEventListener('scroll', function () { if (pressedEl) release(); }, { passive: true });
+    }
+  }
+
   function bindEvents() {
+    bindTapFeedback();
+
     /* tabs */
     document.querySelectorAll('.tab').forEach(b => {
       b.addEventListener('click', () => setTab(b.dataset.tab));
